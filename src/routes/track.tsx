@@ -38,8 +38,8 @@ function Track() {
       <PageHero eyebrow="Track" title="Track your booking">Enter your reference and the mobile number you used.</PageHero>
       <Section className="max-w-2xl">
         <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-card" noValidate>
-          <Field label="Reference" error={errors.reference}><Input name="reference" placeholder="PRJ-XXXX-XXXX" className="uppercase" /></Field>
-          <Field label="Mobile number" error={errors.phone}><Input name="phone" inputMode="tel" /></Field>
+          <Field label="Reference" error={errors["reference"]}><Input name="reference" placeholder="PRJ-XXXX-XXXX" className="uppercase" /></Field>
+          <Field label="Mobile number" error={errors["phone"]}><Input name="phone" inputMode="tel" /></Field>
           <Button type="submit" disabled={loading}>{loading ? "Checking..." : "Check status"}</Button>
         </form>
         {result === null && <p className="mt-6 rounded-xl bg-muted p-5 text-sm">No record matches that reference and mobile number.</p>}

@@ -14,7 +14,7 @@ const BOOKABLE = SERVICES.filter((s) => s.flow === "booking");
 
 export function BookingForm({ defaultService }: { defaultService?: string }) {
   const submit = useServerFn(submitBooking);
-  const [service, setService] = useState(defaultService && BOOKABLE.some((s) => s.slug === defaultService) ? defaultService : BOOKABLE[0].slug);
+  const [service, setService] = useState(defaultService && BOOKABLE.some((s) => s.slug === defaultService) ? defaultService : BOOKABLE[0]!.slug);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
@@ -66,19 +66,19 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field label="City" error={errors.city}><Input name="city" placeholder="e.g. Pune" /></Field>
-        <Field label="Pickup address" error={errors.pickup_address}><Input name="pickup_address" placeholder="House, street, area" /></Field>
+        <Field label="City" error={errors["city"]}><Input name="city" placeholder="e.g. Pune" /></Field>
+        <Field label="Pickup address" error={errors["pickup_address"]}><Input name="pickup_address" placeholder="House, street, area" /></Field>
         {needsDestination && (
-          <Field label="Destination" error={errors.destination}><Input name="destination" placeholder="Where are you going?" /></Field>
+          <Field label="Destination" error={errors["destination"]}><Input name="destination" placeholder="Where are you going?" /></Field>
         )}
-        <Field label="Date" error={errors.date}><Input type="date" name="date" min={today} /></Field>
-        <Field label="Start time" error={errors.time}><Input type="time" name="time" /></Field>
-        <Field label={svc.tripType === "outstation" ? "Trip length (hours)" : "Duration (hours)"} error={errors.duration_hours}>
+        <Field label="Date" error={errors["date"]}><Input type="date" name="date" min={today} /></Field>
+        <Field label="Start time" error={errors["time"]}><Input type="time" name="time" /></Field>
+        <Field label={svc.tripType === "outstation" ? "Trip length (hours)" : "Duration (hours)"} error={errors["duration_hours"]}>
           <select name="duration_hours" className={selectClass} defaultValue={svc.tripType === "full_day" ? 8 : 4}>
             {[2, 3, 4, 5, 6, 8, 10, 12, 24, 48, 72].map((h) => <option key={h} value={h}>{h} hours</option>)}
           </select>
         </Field>
-        <Field label="Car transmission" error={errors.transmission}>
+        <Field label="Car transmission" error={errors["transmission"]}>
           <select name="transmission" className={selectClass} defaultValue="manual">
             <option value="manual">Manual</option>
             <option value="automatic">Automatic</option>
@@ -86,8 +86,8 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
           </select>
         </Field>
         <Field label="Car model (optional)"><Input name="vehicle_type" placeholder="e.g. Hyundai Creta" /></Field>
-        <Field label="Your name" error={errors.customer_name}><Input name="customer_name" autoComplete="name" /></Field>
-        <Field label="Mobile number" error={errors.customer_phone}><Input name="customer_phone" inputMode="tel" placeholder="10-digit mobile" autoComplete="tel" /></Field>
+        <Field label="Your name" error={errors["customer_name"]}><Input name="customer_name" autoComplete="name" /></Field>
+        <Field label="Mobile number" error={errors["customer_phone"]}><Input name="customer_phone" inputMode="tel" placeholder="10-digit mobile" autoComplete="tel" /></Field>
       </div>
       <Field label="Notes for the driver (optional)"><Textarea name="notes" rows={3} placeholder="Landmark, special requirements..." /></Field>
       <div className="rounded-lg bg-muted p-4 text-sm">
@@ -100,7 +100,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
         <input type="checkbox" name="accept_terms" className="mt-1 accent-primary" />
         <span>I agree to the <Link to="/terms" className="underline">Terms</Link> and <Link to="/cancellation-policy" className="underline">Cancellation Policy</Link>.</span>
       </label>
-      {errors.accept_terms && <p className="text-xs font-medium text-destructive">{errors.accept_terms}</p>}
+      {errors["accept_terms"] && <p className="text-xs font-medium text-destructive">{errors["accept_terms"]}</p>}
       <Button type="submit" size="lg" className="w-full md:w-auto" disabled={loading}>{loading ? "Submitting..." : "Submit booking request"}</Button>
     </form>
   );

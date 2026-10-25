@@ -43,10 +43,10 @@ function Contact() {
           <div className="rounded-2xl border p-8 text-center"><h2 className="text-xl font-bold">Message sent</h2><p className="mt-2 text-muted-foreground">We'll get back to you soon.</p></div>
         ) : (
           <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border bg-card p-6 shadow-card" noValidate>
-            <Field label="Name" error={errors.name}><Input name="name" /></Field>
-            <Field label="Mobile number" error={errors.phone}><Input name="phone" inputMode="tel" /></Field>
-            <Field label="Email (optional)" error={errors.email}><Input name="email" type="email" /></Field>
-            <Field label="Message" error={errors.message}><Textarea name="message" rows={4} /></Field>
+            <Field label="Name" error={errors["name"]}><Input name="name" /></Field>
+            <Field label="Mobile number" error={errors["phone"]}><Input name="phone" inputMode="tel" /></Field>
+            <Field label="Email (optional)" error={errors["email"]}><Input name="email" type="email" /></Field>
+            <Field label="Message" error={errors["message"]}><Textarea name="message" rows={4} /></Field>
             <Button type="submit">Send message</Button>
           </form>
         )}

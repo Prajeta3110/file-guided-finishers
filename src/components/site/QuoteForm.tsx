@@ -49,11 +49,11 @@ export function QuoteForm({ defaultKind }: { defaultKind?: string }) {
           </select>
         </Field>
         <Field label="Company / society (optional)"><Input name="company" /></Field>
-        <Field label="Your name" error={errors.contact_name}><Input name="contact_name" /></Field>
-        <Field label="Mobile number" error={errors.phone}><Input name="phone" inputMode="tel" /></Field>
-        <Field label="Email (optional)" error={errors.email}><Input name="email" type="email" /></Field>
-        <Field label="City" error={errors.city}><Input name="city" /></Field>
-        <Field label="Drivers needed" error={errors.drivers_needed}><Input name="drivers_needed" type="number" min={1} defaultValue={1} /></Field>
+        <Field label="Your name" error={errors["contact_name"]}><Input name="contact_name" /></Field>
+        <Field label="Mobile number" error={errors["phone"]}><Input name="phone" inputMode="tel" /></Field>
+        <Field label="Email (optional)" error={errors["email"]}><Input name="email" type="email" /></Field>
+        <Field label="City" error={errors["city"]}><Input name="city" /></Field>
+        <Field label="Drivers needed" error={errors["drivers_needed"]}><Input name="drivers_needed" type="number" min={1} defaultValue={1} /></Field>
       </div>
       <Field label="Details (schedule, shift timings, car type)"><Textarea name="details" rows={4} /></Field>
       <Button type="submit" size="lg" disabled={loading}>{loading ? "Sending..." : "Request a quote"}</Button>
