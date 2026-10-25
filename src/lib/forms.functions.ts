@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { bookingSchema, contactSchema, driverSchema, normalizePhone, quoteSchema, trackSchema } from "./forms";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -7,6 +8,15 @@ function makeReference() {
   crypto.getRandomValues(bytes);
   const s = Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join("");
   return `PRJ-${s.slice(0, 4)}-${s.slice(4)}`;
+}
+
+// If the visitor is signed in, link the booking to their account (verified server-side).
+async function signedInUserId(db: Awaited<ReturnType<typeof admin>>) {
+  const auth = getRequestHeader("authorization");
+  const token = auth?.startsWith("Bearer ") ? auth.slice(7) : null;
+  if (!token) return null;
+  const { data } = await db.auth.getUser(token);
+  return data.user?.id ?? null;
 }
 
 async function admin() {
@@ -35,6 +45,7 @@ export const submitBooking = createServerFn({ method: "POST" })
       notes: data.notes || null,
       customer_name: data.customer_name,
       customer_phone: normalizePhone(data.customer_phone),
+      customer_user_id: await signedInUserId(db),
     });
     if (error) {
       console.error(error);

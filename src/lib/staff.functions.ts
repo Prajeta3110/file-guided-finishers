@@ -1,26 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { can } from "./permissions";
 
-type Ctx = { supabase: { rpc: (fn: "has_role", args: { _user_id: string; _role: "admin" | "staff" }) => PromiseLike<{ data: boolean | null }> }; userId: string };
+type Ctx = { supabase: unknown; userId: string };
 
 async function requireStaff(context: Ctx) {
-  const [a, s] = await Promise.all([
-    context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" }),
-    context.supabase.rpc("has_role", { _user_id: context.userId, _role: "staff" }),
-  ]);
-  if (!a.data && !s.data) throw new Error("Forbidden");
+  const sb = context.supabase as { from: (t: "user_roles") => { select: (c: string) => { eq: (k: string, v: string) => PromiseLike<{ data: { role: string }[] | null }> } } };
+  const { data } = await sb.from("user_roles").select("role").eq("user_id", context.userId);
+  if (!can((data ?? []).map((r) => r.role), "bookings.manage")) throw new Error("Forbidden");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
 }
-
-export const getStaffStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    const { data: staff } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "staff" });
-    return { isStaff: Boolean(data || staff) };
-  });
 
 export const listBookingsWithReplies = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
