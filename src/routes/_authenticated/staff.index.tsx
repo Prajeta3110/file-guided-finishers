@@ -50,7 +50,7 @@ function BookingCard({ b, drivers, canManage }: { b: Row; drivers: Data["drivers
   async function change(input: { status?: string; driverId?: string | null }) {
     try {
       const r = await update({ data: { bookingId: b.id, ...input } });
-      if (!r.ok) toast.error(r.error); else { toast.success("Booking updated"); qc.invalidateQueries({ queryKey: ["staff-bookings"] }); }
+      if (!r.ok) toast.error(r.error); else { await qc.refetchQueries({ queryKey: ["staff-bookings"] }); toast.success("Booking updated"); }
     } catch (e) { toast.error(e instanceof Error ? e.message : "Could not update"); }
   }
 
