@@ -14,7 +14,204 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          city: string
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          destination: string | null
+          duration_hours: number | null
+          id: string
+          notes: string | null
+          payment_status: string
+          pickup_address: string
+          reference: string
+          service_slug: string
+          start_at: string
+          status: string
+          transmission: string
+          trip_type: string | null
+          vehicle_type: string | null
+        }
+        Insert: {
+          city: string
+          created_at?: string
+          customer_name: string
+          customer_phone: string
+          destination?: string | null
+          duration_hours?: number | null
+          id?: string
+          notes?: string | null
+          payment_status?: string
+          pickup_address: string
+          reference: string
+          service_slug: string
+          start_at: string
+          status?: string
+          transmission?: string
+          trip_type?: string | null
+          vehicle_type?: string | null
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string
+          destination?: string | null
+          duration_hours?: number | null
+          id?: string
+          notes?: string | null
+          payment_status?: string
+          pickup_address?: string
+          reference?: string
+          service_slug?: string
+          start_at?: string
+          status?: string
+          transmission?: string
+          trip_type?: string | null
+          vehicle_type?: string | null
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          message: string
+          name: string
+          phone: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          message: string
+          name: string
+          phone: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+        }
+        Relationships: []
+      }
+      driver_applications: {
+        Row: {
+          availability: string | null
+          city: string
+          consent: boolean
+          created_at: string
+          email: string | null
+          experience_years: number
+          full_name: string
+          id: string
+          id_last4: string | null
+          id_type: string | null
+          licence_expiry: string | null
+          licence_number: string
+          phone: string
+          police_verification: string
+          preferred_areas: string | null
+          reference: string
+          services: string[]
+          status: string
+          transmissions: string[]
+        }
+        Insert: {
+          availability?: string | null
+          city: string
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          experience_years: number
+          full_name: string
+          id?: string
+          id_last4?: string | null
+          id_type?: string | null
+          licence_expiry?: string | null
+          licence_number: string
+          phone: string
+          police_verification?: string
+          preferred_areas?: string | null
+          reference: string
+          services?: string[]
+          status?: string
+          transmissions?: string[]
+        }
+        Update: {
+          availability?: string | null
+          city?: string
+          consent?: boolean
+          created_at?: string
+          email?: string | null
+          experience_years?: number
+          full_name?: string
+          id?: string
+          id_last4?: string | null
+          id_type?: string | null
+          licence_expiry?: string | null
+          licence_number?: string
+          phone?: string
+          police_verification?: string
+          preferred_areas?: string | null
+          reference?: string
+          services?: string[]
+          status?: string
+          transmissions?: string[]
+        }
+        Relationships: []
+      }
+      quote_requests: {
+        Row: {
+          city: string
+          company: string | null
+          contact_name: string
+          created_at: string
+          details: string | null
+          drivers_needed: number | null
+          email: string | null
+          id: string
+          kind: string
+          phone: string
+          reference: string
+          status: string
+        }
+        Insert: {
+          city: string
+          company?: string | null
+          contact_name: string
+          created_at?: string
+          details?: string | null
+          drivers_needed?: number | null
+          email?: string | null
+          id?: string
+          kind: string
+          phone: string
+          reference: string
+          status?: string
+        }
+        Update: {
+          city?: string
+          company?: string | null
+          contact_name?: string
+          created_at?: string
+          details?: string | null
+          drivers_needed?: number | null
+          email?: string | null
+          id?: string
+          kind?: string
+          phone?: string
+          reference?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
