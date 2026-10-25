@@ -92,7 +92,8 @@ function BookingCard({ b }: { b: Row }) {
     await navigator.clipboard.writeText(text); toast.success("Copied"); await save(true);
   }
   function whatsapp() {
-    const digits = b.customer_phone.replace(/\D/g, "");
+    const raw = b.customer_phone.replace(/\D/g, "");
+    const digits = raw.length === 10 ? `91${raw}` : raw;
     window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, "_blank");
     void save(true);
   }
@@ -120,7 +121,7 @@ function BookingCard({ b }: { b: Row }) {
             {drafting ? "Drafting…" : text ? "Redraft" : "Draft reply"}
           </Button>
         </div>
-        <Textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} placeholder="Tap “Draft reply” to have one written from the trip details." />
+        <Textarea rows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder="Tap “Draft reply” to have one written from the trip details." />
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={whatsapp} disabled={!text}>Open in WhatsApp</Button>
           <Button size="sm" variant="outline" onClick={copy} disabled={!text}>Copy</Button>
