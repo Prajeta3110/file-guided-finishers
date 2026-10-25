@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Public form writes (bookings, quotes, driver applications, contact) go through server functions in src/lib/forms.functions.ts using the admin client; tables have RLS with no public policies, so the browser never reads or writes them directly.
+- Booking tracking requires both reference and phone, so a leaked reference alone reveals nothing.
+- Business contact details and service catalogue live in src/lib/site.ts; tariffs are not hard-coded and will come from admin-managed tariff tables.
