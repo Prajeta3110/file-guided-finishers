@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { bookingSchema } from "@/lib/forms";
-import { submitBooking } from "@/lib/forms.functions";
+import { getTariff, submitBooking } from "@/lib/forms.functions";
+import { estimateFare } from "@/lib/pricing";
 import { SERVICES } from "@/lib/site";
 import { Confirmation, Field, fieldErrors, selectClass } from "./Field";
 
@@ -20,6 +21,21 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
   const [reference, setReference] = useState<string | null>(null);
   const svc = BOOKABLE.find((s) => s.slug === service)!;
   const needsDestination = svc.tripType === "outstation" || svc.tripType === "night";
+  const fetchTariff = useServerFn(getTariff);
+  const [city, setCity] = useState("");
+  const [time, setTime] = useState("");
+  const [hours, setHours] = useState(svc.tripType === "full_day" ? 8 : 4);
+  const [tariff, setTariff] = useState<Awaited<ReturnType<typeof getTariff>>>(null);
+  useEffect(() => {
+    const c = city.trim();
+    if (c.length < 2) { setTariff(null); return; }
+    let cancelled = false;
+    const id = setTimeout(() => {
+      fetchTariff({ data: { city: c, service_slug: service } }).then((t) => { if (!cancelled) setTariff(t); }).catch(() => { if (!cancelled) setTariff(null); });
+    }, 400);
+    return () => { cancelled = true; clearTimeout(id); };
+  }, [city, service, fetchTariff]);
+  const estimate = tariff ? estimateFare(tariff, hours, time ? Number(time.slice(0, 2)) : null, svc.tripType === "night") : null;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -66,15 +82,15 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <Field label="City" error={errors["city"]}><Input name="city" placeholder="e.g. Pune" /></Field>
+        <Field label="City" error={errors["city"]}><Input name="city" placeholder="e.g. Pune" value={city} onChange={(e) => setCity(e.target.value)} /></Field>
         <Field label="Pickup address" error={errors["pickup_address"]}><Input name="pickup_address" placeholder="House, street, area" /></Field>
         {needsDestination && (
           <Field label="Destination" error={errors["destination"]}><Input name="destination" placeholder="Where are you going?" /></Field>
         )}
         <Field label="Date" error={errors["date"]}><Input type="date" name="date" min={today} /></Field>
-        <Field label="Start time" error={errors["time"]}><Input type="time" name="time" /></Field>
+        <Field label="Start time" error={errors["time"]}><Input type="time" name="time" value={time} onChange={(e) => setTime(e.target.value)} /></Field>
         <Field label={svc.tripType === "outstation" ? "Trip length (hours)" : "Duration (hours)"} error={errors["duration_hours"]}>
-          <select name="duration_hours" className={selectClass} defaultValue={svc.tripType === "full_day" ? 8 : 4}>
+          <select name="duration_hours" className={selectClass} value={hours} onChange={(e) => setHours(Number(e.target.value))}>
             {[2, 3, 4, 5, 6, 8, 10, 12, 24, 48, 72].map((h) => <option key={h} value={h}>{h} hours</option>)}
           </select>
         </Field>
@@ -92,9 +108,23 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
       <Field label="Notes for the driver (optional)"><Textarea name="notes" rows={3} placeholder="Landmark, special requirements..." /></Field>
       <div className="rounded-lg bg-muted p-4 text-sm">
         <div className="font-semibold">Price</div>
-        <p className="mt-1 text-muted-foreground">
-          Estimated fare — <span className="font-medium text-foreground">quoted on confirmation</span>. Tariffs vary by city and are confirmed by our team before your booking is accepted. Night, waiting and outstation charges apply as per the city tariff.
-        </p>
+        {estimate ? (
+          <>
+            <dl className="mt-2 space-y-1">
+              {estimate.lines.map((l) => (
+                <div key={l.label} className="flex justify-between gap-4"><dt className="text-muted-foreground">{l.label}</dt><dd>₹{l.amount.toLocaleString("en-IN")}</dd></div>
+              ))}
+              <div className="flex justify-between gap-4 border-t pt-1 font-semibold"><dt>Estimated fare</dt><dd>₹{estimate.total.toLocaleString("en-IN")}{estimate.extraUnpriced ? " + extra hours" : ""}</dd></div>
+            </dl>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {estimate.extraUnpriced ? "Extra hours are quoted on confirmation. " : ""}Estimate for {svc.title.toLowerCase()} in {city.trim()}. Waiting, tolls, parking and outstation stay are extra where applicable; your final fare is confirmed before the booking is accepted.{tariff?.notes ? ` ${tariff.notes}` : ""}
+            </p>
+          </>
+        ) : (
+          <p className="mt-1 text-muted-foreground">
+            Estimated fare — <span className="font-medium text-foreground">quoted on confirmation</span>. Tariffs vary by city and are confirmed by our team before your booking is accepted.
+          </p>
+        )}
       </div>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="accept_terms" className="mt-1 accent-primary" />

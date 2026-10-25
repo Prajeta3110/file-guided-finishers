@@ -22,6 +22,13 @@
       "when": 1792953025632,
       "tag": "0002_phase2_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792953647178,
+      "tag": "0003_booking_estimated_fare",
+      "breakpoints": true
     }
   ]
 }

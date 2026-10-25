@@ -50,7 +50,7 @@ function BookingCard({ b, drivers, canManage }: { b: Row; drivers: Data["drivers
   async function change(input: { status?: string; driverId?: string | null }) {
     try {
       const r = await update({ data: { bookingId: b.id, ...input } });
-      if (!r.ok) toast.error(r.error); else { toast.success("Booking updated"); qc.invalidateQueries({ queryKey: ["staff-bookings"] }); }
+      if (!r.ok) toast.error(r.error); else { await qc.refetchQueries({ queryKey: ["staff-bookings"] }); toast.success("Booking updated"); }
     } catch (e) { toast.error(e instanceof Error ? e.message : "Could not update"); }
   }
 
@@ -69,6 +69,7 @@ function BookingCard({ b, drivers, canManage }: { b: Row; drivers: Data["drivers
         <p>Pickup: {b.pickup_address}</p>
         {b.destination && <p>Destination: {b.destination}</p>}
         <p>Car: {b.transmission}{b.vehicle_type ? ` · ${b.vehicle_type}` : ""}</p>
+        <p>Estimated fare: {b.estimated_fare != null ? `₹${Number(b.estimated_fare).toLocaleString("en-IN")}` : "To be quoted"}</p>
         {b.notes && <p className="text-muted-foreground">Notes: {b.notes}</p>}
         <p className="pt-2">Driver: <strong>{b.driver ? `${b.driver.full_name} · ${b.driver.phone}` : "Not assigned"}</strong></p>
         {canManage && (

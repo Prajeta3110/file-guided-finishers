@@ -100,6 +100,7 @@ export type Database = {
           destination: string | null
           driver_id: string | null
           duration_hours: number | null
+          estimated_fare: number | null
           id: string
           notes: string | null
           payment_status: string
@@ -122,6 +123,7 @@ export type Database = {
           destination?: string | null
           driver_id?: string | null
           duration_hours?: number | null
+          estimated_fare?: number | null
           id?: string
           notes?: string | null
           payment_status?: string
@@ -144,6 +146,7 @@ export type Database = {
           destination?: string | null
           driver_id?: string | null
           duration_hours?: number | null
+          estimated_fare?: number | null
           id?: string
           notes?: string | null
           payment_status?: string
