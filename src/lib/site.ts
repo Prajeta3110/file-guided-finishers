@@ -1,11 +1,11 @@
-// Business configuration. Contact details are placeholders until the business supplies real ones.
+// Business configuration. Contact details supplied by the business.
 export const SITE = {
   name: "Prajeta",
   tagline: "Trusted drivers for your own car, across India",
-  phone: "", // e.g. "+91XXXXXXXXXX" — not yet provided
-  whatsapp: "", // digits only, e.g. "91XXXXXXXXXX" — not yet provided
-  email: "", // not yet provided
-  address: "", // not yet provided
+  phone: "+918087222736",
+  whatsapp: "918087222736", // digits only
+  email: "nascentautoinfrasrtucture@gmail.com",
+  address: "Bopodi, Pune",
 };
 
 export const PLACEHOLDER = "To be announced";
