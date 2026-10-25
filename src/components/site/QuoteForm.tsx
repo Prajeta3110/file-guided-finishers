@@ -44,7 +44,7 @@ export function QuoteForm({ defaultKind }: { defaultKind?: string }) {
     <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border bg-card p-6 shadow-card md:p-8" noValidate>
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Requirement">
-          <select name="kind" className={selectClass} defaultValue={defaultKind ?? QUOTABLE[0].slug}>
+          <select name="kind" className={selectClass} defaultValue={defaultKind ?? QUOTABLE[0]!.slug}>
             {QUOTABLE.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
           </select>
         </Field>

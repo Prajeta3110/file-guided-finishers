@@ -51,7 +51,7 @@ function Track() {
             </div>
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
               <dt className="text-muted-foreground">Type</dt>
-              <dd>{result.kind === "booking" ? getService(result.service_slug)?.title ?? "Booking" : result.kind === "quote" ? getService(result.kind)?.title ?? "Quote request" : "Driver application"}</dd>
+              <dd>{result.kind === "booking" ? getService(result.service_slug)?.title ?? "Booking" : result.kind === "quote" ? getService(result.service)?.title ?? "Quote request" : "Driver application"}</dd>
               <dt className="text-muted-foreground">City</dt><dd>{result.city}</dd>
               {result.kind === "booking" && (<>
                 <dt className="text-muted-foreground">Scheduled</dt>

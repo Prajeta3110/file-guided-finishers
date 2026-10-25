@@ -74,6 +74,7 @@ export const submitDriverApplication = createServerFn({ method: "POST" })
       phone: normalizePhone(data.phone),
       email: data.email || null,
       preferred_areas: data.preferred_areas || null,
+      availability: data.availability ?? null,
       id_last4: data.id_last4.toUpperCase(),
       status: "SUBMITTED",
     });
@@ -109,20 +110,20 @@ export const trackReference = createServerFn({ method: "POST" })
       .eq("reference", data.reference)
       .eq("customer_phone", phone)
       .maybeSingle();
-    if (b.data) return { kind: "booking" as const, ...b.data };
+    if (b.data) return { ...b.data, kind: "booking" as const };
     const q = await db
       .from("quote_requests")
-      .select("reference, kind, city, status, created_at")
+      .select("reference, service:kind, city, status, created_at")
       .eq("reference", data.reference)
       .eq("phone", phone)
       .maybeSingle();
-    if (q.data) return { kind: "quote" as const, ...q.data };
+    if (q.data) return { ...q.data, kind: "quote" as const };
     const d = await db
       .from("driver_applications")
       .select("reference, city, status, created_at")
       .eq("reference", data.reference)
       .eq("phone", phone)
       .maybeSingle();
-    if (d.data) return { kind: "driver" as const, ...d.data };
+    if (d.data) return { ...d.data, kind: "driver" as const };
     return null;
   });
