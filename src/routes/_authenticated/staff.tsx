@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -65,6 +65,12 @@ function BookingCard({ b }: { b: Row }) {
   const [text, setText] = useState(b.reply?.draft ?? "");
   const [drafting, setDrafting] = useState(false);
   useEffect(() => { setText(b.reply?.draft ?? ""); }, [b.reply?.draft]);
+  // New bookings get a draft automatically the first time staff open the list.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (!b.reply && !autoRan.current) { autoRan.current = true; void draft(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [b.reply]);
 
   const service = SERVICES.find((s) => s.slug === b.service_slug)?.title ?? b.service_slug;
   const when = new Date(b.start_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
