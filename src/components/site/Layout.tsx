@@ -1,0 +1,145 @@
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { Menu, X, MessageCircle, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SITE, SERVICES, PLACEHOLDER, whatsappHref } from "@/lib/site";
+
+const NAV = [
+  { to: "/services", label: "Services" },
+  { to: "/safety", label: "Safety" },
+  { to: "/corporate", label: "Corporate" },
+  { to: "/track", label: "Track" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+      <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">P</span>
+      {SITE.name}
+    </Link>
+  );
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+      <div className="container-page flex h-16 items-center justify-between">
+        <Logo />
+        <nav className="hidden items-center gap-6 md:flex">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "text-foreground" }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden items-center gap-2 md:flex">
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/become-a-driver">Become a Driver</Link>
+          </Button>
+          <Button asChild size="sm">
+            <Link to="/book">Find a Driver</Link>
+          </Button>
+        </div>
+        <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+      {open && (
+        <div className="border-t md:hidden">
+          <div className="container-page flex flex-col gap-1 py-3">
+            {NAV.map((n) => (
+              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 font-medium hover:bg-muted">
+                {n.label}
+              </Link>
+            ))}
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <Button asChild variant="outline"><Link to="/become-a-driver" onClick={() => setOpen(false)}>Become a Driver</Link></Button>
+              <Button asChild><Link to="/book" onClick={() => setOpen(false)}>Find a Driver</Link></Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-ink text-ink-foreground">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
+        <div>
+          <div className="font-display text-xl font-bold">{SITE.name}</div>
+          <p className="mt-3 text-sm opacity-70">{SITE.tagline}.</p>
+          <p className="mt-4 flex items-center gap-2 text-xs opacity-60"><ShieldCheck className="h-4 w-4" /> Every driver is reviewed before approval.</p>
+        </div>
+        <FooterCol title="Services">
+          {SERVICES.map((s) => (
+            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="hover:opacity-100">{s.title}</Link>
+          ))}
+        </FooterCol>
+        <FooterCol title="Company">
+          <Link to="/about">About Us</Link>
+          <Link to="/safety">Safety & Verification</Link>
+          <Link to="/faqs">FAQs</Link>
+          <Link to="/become-a-driver">Become a Driver</Link>
+          <Link to="/corporate">Corporate Enquiry</Link>
+          <Link to="/track">Track Booking</Link>
+        </FooterCol>
+        <FooterCol title="Legal & contact">
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms & Conditions</Link>
+          <Link to="/cancellation-policy">Cancellation & Refunds</Link>
+          <Link to="/driver-terms">Driver Partner Terms</Link>
+          <span className="mt-2">Phone: {SITE.phone || PLACEHOLDER}</span>
+          <span>Email: {SITE.email || PLACEHOLDER}</span>
+        </FooterCol>
+      </div>
+      <div className="border-t border-charcoal">
+        <div className="container-page py-5 text-xs opacity-60">© {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <div className="text-sm font-semibold">{title}</div>
+      <div className="mt-3 flex flex-col gap-2 text-sm opacity-70">{children}</div>
+    </div>
+  );
+}
+
+export function WhatsAppFab() {
+  const href = whatsappHref();
+  if (!href) return null;
+  return (
+    <a href={href} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
+      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-success text-primary-foreground shadow-lift">
+      <MessageCircle />
+    </a>
+  );
+}
+
+export function PageHero({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
+  return (
+    <section className="bg-ink text-ink-foreground">
+      <div className="container-page py-16 md:py-20">
+        {eyebrow && <div className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</div>}
+        <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">{title}</h1>
+        {children && <div className="mt-4 max-w-2xl text-lg opacity-75">{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+export function Section({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <section className={`container-page py-16 md:py-20 ${className}`}>{children}</section>;
+}
