@@ -11,10 +11,10 @@ import { Section } from "@/components/site/Layout";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Staff sign in — Prajeta" },
-      { name: "description", content: "Sign in to the Prajeta staff area." },
-      { property: "og:title", content: "Staff sign in — Prajeta" },
-      { property: "og:description", content: "Sign in to the Prajeta staff area." },
+      { title: "Sign in — Prajeta" },
+      { name: "description", content: "Sign in to see your Prajeta bookings." },
+      { property: "og:title", content: "Sign in — Prajeta" },
+      { property: "og:description", content: "Sign in to see your Prajeta bookings." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -30,8 +30,8 @@ function AuthPage() {
   const [checkEmail, setCheckEmail] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => { if (data.user) navigate({ to: "/staff" }); });
-    const { data: sub } = supabase.auth.onAuthStateChange((e) => { if (e === "SIGNED_IN") navigate({ to: "/staff" }); });
+    supabase.auth.getUser().then(({ data }) => { if (data.user) navigate({ to: "/account" }); });
+    const { data: sub } = supabase.auth.onAuthStateChange((e) => { if (e === "SIGNED_IN") navigate({ to: "/account" }); });
     return () => sub.subscription.unsubscribe();
   }, [navigate]);
 
@@ -55,7 +55,7 @@ function AuthPage() {
 
   return (
     <Section className="max-w-md">
-      <h1 className="text-2xl font-bold">Staff {mode === "in" ? "sign in" : "sign up"}</h1>
+      <h1 className="text-2xl font-bold">{mode === "in" ? "Sign in" : "Create your account"}</h1>
       {checkEmail ? (
         <p className="mt-4 text-muted-foreground">Check your inbox and tap the confirmation link, then sign in.</p>
       ) : (
