@@ -69,6 +69,7 @@ function BookingCard({ b, drivers, canManage }: { b: Row; drivers: Data["drivers
         <p>Pickup: {b.pickup_address}</p>
         {b.destination && <p>Destination: {b.destination}</p>}
         <p>Car: {b.transmission}{b.vehicle_type ? ` · ${b.vehicle_type}` : ""}</p>
+        <p>Estimated fare: {b.estimated_fare != null ? `₹${Number(b.estimated_fare).toLocaleString("en-IN")}` : "To be quoted"}</p>
         {b.notes && <p className="text-muted-foreground">Notes: {b.notes}</p>}
         <p className="pt-2">Driver: <strong>{b.driver ? `${b.driver.full_name} · ${b.driver.phone}` : "Not assigned"}</strong></p>
         {canManage && (
