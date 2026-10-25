@@ -98,7 +98,7 @@ export function SiteFooter() {
           <Link to="/cancellation-policy">Cancellation & Refunds</Link>
           <Link to="/driver-terms">Driver Partner Terms</Link>
           <span className="mt-2">Phone: {SITE.phone || PLACEHOLDER}</span>
-          <span>Email: {SITE.email || PLACEHOLDER}</span>
+          <span>Email: {SITE.email ? <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> : PLACEHOLDER}</span>
         </FooterCol>
       </div>
       <div className="border-t border-charcoal">
