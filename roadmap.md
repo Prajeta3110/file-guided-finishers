@@ -7,3 +7,4 @@
 - [ ] Phase 3: driver document uploads (private), payments (Razorpay), invoices, support tickets
 - [ ] Phase 4: Expo Android apps for customers and drivers (separate repo)
 - [ ] Legal pages reviewed by a lawyer
+- [ ] Email owner on each new booking / quote request with details + staff dashboard link
