@@ -14,6 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      booking_events: {
+        Row: {
+          actor: string | null
+          booking_id: string
+          created_at: string
+          from_status: string | null
+          id: string
+          note: string | null
+          to_status: string
+        }
+        Insert: {
+          actor?: string | null
+          booking_id: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          to_status: string
+        }
+        Update: {
+          actor?: string | null
+          booking_id?: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string | null
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_events_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       booking_replies: {
         Row: {
           booking_id: string
@@ -58,7 +96,9 @@ export type Database = {
           created_at: string
           customer_name: string
           customer_phone: string
+          customer_user_id: string | null
           destination: string | null
+          driver_id: string | null
           duration_hours: number | null
           id: string
           notes: string | null
@@ -70,6 +110,7 @@ export type Database = {
           status: string
           transmission: string
           trip_type: string | null
+          updated_at: string
           vehicle_type: string | null
         }
         Insert: {
@@ -77,7 +118,9 @@ export type Database = {
           created_at?: string
           customer_name: string
           customer_phone: string
+          customer_user_id?: string | null
           destination?: string | null
+          driver_id?: string | null
           duration_hours?: number | null
           id?: string
           notes?: string | null
@@ -89,6 +132,7 @@ export type Database = {
           status?: string
           transmission?: string
           trip_type?: string | null
+          updated_at?: string
           vehicle_type?: string | null
         }
         Update: {
@@ -96,7 +140,9 @@ export type Database = {
           created_at?: string
           customer_name?: string
           customer_phone?: string
+          customer_user_id?: string | null
           destination?: string | null
+          driver_id?: string | null
           duration_hours?: number | null
           id?: string
           notes?: string | null
@@ -108,9 +154,18 @@ export type Database = {
           status?: string
           transmission?: string
           trip_type?: string | null
+          updated_at?: string
           vehicle_type?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "bookings_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       contact_messages: {
         Row: {
@@ -157,6 +212,9 @@ export type Database = {
           police_verification: string
           preferred_areas: string | null
           reference: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           services: string[]
           status: string
           transmissions: string[]
@@ -178,6 +236,9 @@ export type Database = {
           police_verification?: string
           preferred_areas?: string | null
           reference: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           services?: string[]
           status?: string
           transmissions?: string[]
@@ -199,11 +260,58 @@ export type Database = {
           police_verification?: string
           preferred_areas?: string | null
           reference?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           services?: string[]
           status?: string
           transmissions?: string[]
         }
         Relationships: []
+      }
+      drivers: {
+        Row: {
+          active: boolean
+          application_id: string | null
+          approved_by: string | null
+          city: string
+          created_at: string
+          full_name: string
+          id: string
+          phone: string
+          transmissions: string[]
+        }
+        Insert: {
+          active?: boolean
+          application_id?: string | null
+          approved_by?: string | null
+          city: string
+          created_at?: string
+          full_name: string
+          id?: string
+          phone: string
+          transmissions?: string[]
+        }
+        Update: {
+          active?: boolean
+          application_id?: string | null
+          approved_by?: string | null
+          city?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          transmissions?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "drivers_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: true
+            referencedRelation: "driver_applications"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       quote_requests: {
         Row: {
@@ -250,6 +358,48 @@ export type Database = {
         }
         Relationships: []
       }
+      tariffs: {
+        Row: {
+          active: boolean
+          base_amount: number
+          city: string
+          extra_hour_amount: number | null
+          id: string
+          included_hours: number | null
+          night_charge: number | null
+          notes: string | null
+          service_slug: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          active?: boolean
+          base_amount: number
+          city: string
+          extra_hour_amount?: number | null
+          id?: string
+          included_hours?: number | null
+          night_charge?: number | null
+          notes?: string | null
+          service_slug: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          active?: boolean
+          base_amount?: number
+          city?: string
+          extra_hour_amount?: number | null
+          id?: string
+          included_hours?: number | null
+          night_charge?: number | null
+          notes?: string | null
+          service_slug?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -282,7 +432,13 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "staff"
+      app_role:
+        | "admin"
+        | "staff"
+        | "ops"
+        | "verification"
+        | "support"
+        | "finance"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -410,7 +566,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "staff"],
+      app_role: ["admin", "staff", "ops", "verification", "support", "finance"],
     },
   },
 } as const

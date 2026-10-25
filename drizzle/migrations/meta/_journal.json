@@ -15,6 +15,13 @@
       "when": 1792951339115,
       "tag": "0001_staff_roles_and_booking_replies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792953025632,
+      "tag": "0002_phase2_admin",
+      "breakpoints": true
     }
   ]
 }
