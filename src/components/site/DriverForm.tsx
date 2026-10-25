@@ -64,7 +64,7 @@ export function DriverForm() {
             <option value="voter_id">Voter ID</option><option value="passport">Passport</option>
           </select>
         </Field>
-        <Field label="Last 4 characters of ID" error={errors["id_last"]4} hint="We never ask for the full number online."><Input name="id_last4" maxLength={4} /></Field>
+        <Field label="Last 4 characters of ID" error={errors["id_last4"]} hint="We never ask for the full number online."><Input name="id_last4" maxLength={4} /></Field>
         <Field label="Police verification">
           <select name="police_verification" className={selectClass}>
             <option value="not_started">Not started</option><option value="applied">Applied</option><option value="completed">Completed</option>
