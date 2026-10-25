@@ -13,20 +13,6 @@ async function requireStaff(context: Ctx) {
   return supabaseAdmin;
 }
 
-export const listBookingsWithReplies = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const db = await requireStaff(context as unknown as Ctx);
-    const { data: bookings, error } = await db.from("bookings").select("*").order("created_at", { ascending: false }).limit(100);
-    if (error) throw new Error("Could not load bookings");
-    const ids = (bookings ?? []).map((b) => b.id);
-    const { data: replies } = ids.length
-      ? await db.from("booking_replies").select("*").in("booking_id", ids)
-      : { data: [] };
-    const byId = new Map((replies ?? []).map((r) => [r.booking_id, r]));
-    return (bookings ?? []).map((b) => ({ ...b, reply: byId.get(b.id) ?? null }));
-  });
-
 export const draftBookingReply = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ bookingId: z.string().uuid() }).parse(d))
