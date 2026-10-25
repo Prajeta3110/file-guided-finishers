@@ -15,3 +15,5 @@
 
 - Staff access: roles live in public.user_roles checked via has_role(); staff server functions verify role then use the admin client, because booking tables have no public policies.
 - AI reply drafts are generated server-side in src/lib/reply-draft.server.ts and stored in booking_replies; drafts must never state prices.
+- Staff permissions are defined once in src/lib/permissions.ts and enforced in every staff server function (src/lib/admin.functions.ts); UI only hides tabs.
+- Booking status changes follow src/lib/booking-state.ts and are logged to booking_events; drivers are created only when staff approve an application.

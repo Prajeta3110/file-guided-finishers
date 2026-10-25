@@ -1,40 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { can } from "./permissions";
 
-type Ctx = { supabase: { rpc: (fn: "has_role", args: { _user_id: string; _role: "admin" | "staff" }) => PromiseLike<{ data: boolean | null }> }; userId: string };
+type Ctx = { supabase: unknown; userId: string };
 
 async function requireStaff(context: Ctx) {
-  const [a, s] = await Promise.all([
-    context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" }),
-    context.supabase.rpc("has_role", { _user_id: context.userId, _role: "staff" }),
-  ]);
-  if (!a.data && !s.data) throw new Error("Forbidden");
+  const sb = context.supabase as { from: (t: "user_roles") => { select: (c: string) => { eq: (k: string, v: string) => PromiseLike<{ data: { role: string }[] | null }> } } };
+  const { data } = await sb.from("user_roles").select("role").eq("user_id", context.userId);
+  if (!can((data ?? []).map((r) => r.role), "bookings.manage")) throw new Error("Forbidden");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
 }
-
-export const getStaffStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    const { data: staff } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "staff" });
-    return { isStaff: Boolean(data || staff) };
-  });
-
-export const listBookingsWithReplies = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const db = await requireStaff(context as unknown as Ctx);
-    const { data: bookings, error } = await db.from("bookings").select("*").order("created_at", { ascending: false }).limit(100);
-    if (error) throw new Error("Could not load bookings");
-    const ids = (bookings ?? []).map((b) => b.id);
-    const { data: replies } = ids.length
-      ? await db.from("booking_replies").select("*").in("booking_id", ids)
-      : { data: [] };
-    const byId = new Map((replies ?? []).map((r) => [r.booking_id, r]));
-    return (bookings ?? []).map((b) => ({ ...b, reply: byId.get(b.id) ?? null }));
-  });
 
 export const draftBookingReply = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

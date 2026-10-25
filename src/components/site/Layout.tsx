@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Menu, X, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE, SERVICES, PLACEHOLDER, whatsappHref } from "@/lib/site";
@@ -21,8 +22,20 @@ export function Logo() {
   );
 }
 
+function useSignedIn() {
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
+    const { data } = supabase.auth.onAuthStateChange((_e, session) => setSignedIn(Boolean(session)));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return signedIn;
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const signedIn = useSignedIn();
+  const account = signedIn ? { to: "/account" as const, label: "My bookings" } : { to: "/auth" as const, label: "Sign in" };
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between">
@@ -40,6 +53,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
+          <Button asChild variant="ghost" size="sm">
+            <Link to={account.to}>{account.label}</Link>
+          </Button>
           <Button asChild variant="ghost" size="sm">
             <Link to="/become-a-driver">Become a Driver</Link>
           </Button>
@@ -59,6 +75,7 @@ export function SiteHeader() {
                 {n.label}
               </Link>
             ))}
+            <Link to={account.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 font-medium hover:bg-muted">{account.label}</Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button asChild variant="outline"><Link to="/become-a-driver" onClick={() => setOpen(false)}>Become a Driver</Link></Button>
               <Button asChild><Link to="/book" onClick={() => setOpen(false)}>Find a Driver</Link></Button>

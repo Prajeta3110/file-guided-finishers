@@ -1,0 +1,31 @@
+// Who can do what in the staff area. Pure so it can be shared by server and UI.
+export const ROLES = ["admin", "staff", "ops", "verification", "support", "finance"] as const;
+export type Role = (typeof ROLES)[number];
+
+export const ROLE_LABEL: Record<Role, string> = {
+  admin: "Super Admin",
+  staff: "General staff",
+  ops: "Operations",
+  verification: "Verification",
+  support: "Support",
+  finance: "Finance",
+};
+
+export type Permission = "bookings.view" | "bookings.manage" | "drivers.manage" | "tariffs.view" | "tariffs.manage" | "team.manage";
+
+const GRANTS: Record<Permission, Role[]> = {
+  "bookings.view": ["admin", "staff", "ops", "support"],
+  "bookings.manage": ["admin", "staff", "ops"],
+  "drivers.manage": ["admin", "verification"],
+  "tariffs.view": ["admin", "finance", "ops"],
+  "tariffs.manage": ["admin", "finance"],
+  "team.manage": ["admin"],
+};
+
+export function can(roles: readonly string[], p: Permission) {
+  return GRANTS[p].some((r) => roles.includes(r));
+}
+
+export function isStaffRole(roles: readonly string[]) {
+  return roles.some((r) => (ROLES as readonly string[]).includes(r));
+}
