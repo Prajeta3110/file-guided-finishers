@@ -36,7 +36,7 @@ function Contact() {
         <div className="space-y-4 text-sm">
           <Info k="Phone" v={SITE.phone || PLACEHOLDER} />
           <Info k="WhatsApp" v={wa ? <a className="text-primary underline" href={wa}>Chat with us</a> : PLACEHOLDER} />
-          <Info k="Email" v={SITE.email || PLACEHOLDER} />
+          <Info k="Email" v={SITE.email ? <a className="text-primary underline break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a> : PLACEHOLDER} />
           <Info k="Office" v={SITE.address || PLACEHOLDER} />
         </div>
         {sent ? (
