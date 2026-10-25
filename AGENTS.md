@@ -12,3 +12,6 @@
 - Public form writes (bookings, quotes, driver applications, contact) go through server functions in src/lib/forms.functions.ts using the admin client; tables have RLS with no public policies, so the browser never reads or writes them directly.
 - Booking tracking requires both reference and phone, so a leaked reference alone reveals nothing.
 - Business contact details and service catalogue live in src/lib/site.ts; tariffs are not hard-coded and will come from admin-managed tariff tables.
+
+- Staff access: roles live in public.user_roles checked via has_role(); staff server functions verify role then use the admin client, because booking tables have no public policies.
+- AI reply drafts are generated server-side in src/lib/reply-draft.server.ts and stored in booking_replies; drafts must never state prices.
