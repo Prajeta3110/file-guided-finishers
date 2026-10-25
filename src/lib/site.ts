@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "Trusted drivers for your own car, across India",
   phone: "+918087222736",
   whatsapp: "918087222736", // digits only
-  email: "nascentautoinfrasrtucture@gmail.com",
+  email: "nascentautoinfrastructure@gmail.com",
   address: "Bopodi, Pune",
 };
 
