@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
+import { z } from "zod";
+import { estimateFare } from "./pricing";
 import { bookingSchema, contactSchema, driverSchema, normalizePhone, quoteSchema, trackSchema } from "./forms";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -24,6 +26,23 @@ async function admin() {
   return supabaseAdmin;
 }
 
+async function findTariff(db: Awaited<ReturnType<typeof admin>>, city: string, service: string) {
+  const { data } = await db.from("tariffs")
+    .select("city, service_slug, base_amount, included_hours, extra_hour_amount, night_charge, notes, active")
+    .eq("service_slug", service).eq("active", true);
+  const key = city.trim().toLowerCase();
+  return (data ?? []).find((t) => t.city.trim().toLowerCase() === key) ?? null;
+}
+
+// Public: rates are customer-facing prices, so only active tariff figures are returned.
+export const getTariff = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => z.object({ city: z.string().trim().min(2).max(80), service_slug: z.string().min(1).max(60) }).parse(d))
+  .handler(async ({ data }) => {
+    const t = await findTariff(await admin(), data.city, data.service_slug);
+    if (!t) return null;
+    return { base_amount: Number(t.base_amount), included_hours: t.included_hours, extra_hour_amount: t.extra_hour_amount == null ? null : Number(t.extra_hour_amount), night_charge: t.night_charge == null ? null : Number(t.night_charge), notes: t.notes };
+  });
+
 export const submitBooking = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => bookingSchema.parse(d))
   .handler(async ({ data }) => {
@@ -31,7 +50,11 @@ export const submitBooking = createServerFn({ method: "POST" })
     const start = new Date(`${data.date}T${data.time}:00+05:30`);
     if (start.getTime() < Date.now() - 5 * 60_000) throw new Error("Start time must be in the future");
     const reference = makeReference();
+    const tariff = await findTariff(db, data.city, data.service_slug);
+    const istHour = Number(data.time.slice(0, 2));
+    const estimate = tariff ? estimateFare({ base_amount: Number(tariff.base_amount), included_hours: tariff.included_hours, extra_hour_amount: tariff.extra_hour_amount == null ? null : Number(tariff.extra_hour_amount), night_charge: tariff.night_charge == null ? null : Number(tariff.night_charge) }, data.duration_hours, istHour, data.trip_type === "night") : null;
     const { error } = await db.from("bookings").insert({
+      estimated_fare: estimate && !estimate.extraUnpriced ? estimate.total : null,
       reference,
       service_slug: data.service_slug,
       city: data.city,
