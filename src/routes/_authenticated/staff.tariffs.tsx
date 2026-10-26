@@ -27,7 +27,7 @@ function TariffsPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">Prices per city and service. Nothing here is shown to customers yet.</p>
+        <p className="text-sm text-muted-foreground">Prices per city and service. Active tariffs are shown to customers as a price estimate on the booking form.</p>
         {canEdit && <Button size="sm" onClick={() => setEditing("new")}>Add tariff</Button>}
       </div>
       {editing && <TariffForm t={editing === "new" ? null : editing} onDone={() => setEditing(null)} />}
