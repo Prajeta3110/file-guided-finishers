@@ -124,3 +124,19 @@
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
+
+.owner-report h2, .owner-report h3, .owner-report h4 { letter-spacing: 0; }
+.report-progress { appearance: none; border: 0; border-radius: 2px; background: var(--muted); color: var(--charcoal); }
+.report-progress::-webkit-progress-bar { background: var(--muted); border-radius: 2px; }
+.report-progress::-webkit-progress-value { background: var(--charcoal); border-radius: 2px; }
+.report-progress::-moz-progress-bar { background: var(--charcoal); border-radius: 2px; }
+.report-progress-alert::-webkit-progress-value { background: var(--primary); }
+.report-progress-alert::-moz-progress-bar { background: var(--primary); }
+@media print {
+  body:has(.owner-report) header, body:has(.owner-report) footer, body:has(.owner-report) nav, body:has(.owner-report) .report-controls,
+  body:has(.owner-report) a[href^="https://wa.me"], body:has(.owner-report) main > div > div:first-child { display: none !important; }
+  .owner-report { font-size: 10pt; }
+  .owner-report article { break-inside: avoid; }
+  .owner-report [role="tabpanel"] { display: block !important; }
+  .owner-report [role="tabpanel"]:empty { display: none !important; }
+}
