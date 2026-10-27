@@ -1,4 +1,5 @@
 # Prajeta roadmap
+- [ ] Refine ERP with owner-only analytics, period/city reports, exports and a live priority action plan
 - [x] Phase 1: public website, booking, quote, driver application, tracking (saved to database)
 - [x] Real contact details; email clickable
 - [x] Staff page /staff: bookings with AI-drafted replies (WhatsApp / copy)
