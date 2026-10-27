@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ roles: [] as string[], adminRead: vi.fn() }));
-vi.mock("@/tanstack-unused", () => ({}));
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => {
     const builder = {
