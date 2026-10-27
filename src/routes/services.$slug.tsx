@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services/$slug")({
     return { service };
   },
   head: ({ loaderData }) =>
-    loaderData ? seo(`${loaderData.service.title} Service`, loaderData.service.description) : { meta: [{ title: "Service not found | Prajeta" }, { name: "robots", content: "noindex" }] },
+    loaderData ? seo(`${loaderData.service.title} Service`, loaderData.service.description) : seo("Service not found", "The requested Prajeta driver service could not be found."),
   component: ServicePage,
 });
 

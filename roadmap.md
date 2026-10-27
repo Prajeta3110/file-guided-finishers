@@ -1,5 +1,6 @@
 # Prajeta roadmap
-- [ ] Refine ERP with owner-only analytics, period/city reports, exports and a live priority action plan
+- [x] Refine ERP with Super Admin analytics, period/city reports, CSV exports, print reports and a live priority action plan
+- [ ] Verify signed-in owner reporting and exports end to end (blocked: no account exists; owner must sign up and confirm email)
 - [x] Phase 1: public website, booking, quote, driver application, tracking (saved to database)
 - [x] Real contact details; email clickable
 - [x] Staff page /staff: bookings with AI-drafted replies (WhatsApp / copy)

@@ -29,7 +29,9 @@ import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff.index'
+import { Route as AuthenticatedStaffAnalyticsRouteImport } from './routes/_authenticated/staff.analytics'
 import { Route as AuthenticatedStaffDriversRouteImport } from './routes/_authenticated/staff.drivers'
+import { Route as AuthenticatedStaffQuotesRouteImport } from './routes/_authenticated/staff.quotes'
 import { Route as AuthenticatedStaffTariffsRouteImport } from './routes/_authenticated/staff.tariffs'
 import { Route as AuthenticatedStaffTeamRouteImport } from './routes/_authenticated/staff.team'
 
@@ -132,10 +134,22 @@ const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
+const AuthenticatedStaffAnalyticsRoute =
+  AuthenticatedStaffAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
 const AuthenticatedStaffDriversRoute =
   AuthenticatedStaffDriversRouteImport.update({
     id: '/drivers',
     path: '/drivers',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffQuotesRoute =
+  AuthenticatedStaffQuotesRouteImport.update({
+    id: '/quotes',
+    path: '/quotes',
     getParentRoute: () => AuthenticatedStaffRoute,
   } as any)
 const AuthenticatedStaffTariffsRoute =
@@ -169,7 +183,9 @@ export interface FileRoutesByFullPath {
   '/staff': typeof AuthenticatedStaffRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
   '/staff/team': typeof AuthenticatedStaffTeamRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
@@ -192,7 +208,9 @@ export interface FileRoutesByTo {
   '/account': typeof AuthenticatedAccountRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
   '/staff/team': typeof AuthenticatedStaffTeamRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
@@ -218,7 +236,9 @@ export interface FileRoutesById {
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/_authenticated/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/_authenticated/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/_authenticated/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/_authenticated/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
   '/_authenticated/staff/team': typeof AuthenticatedStaffTeamRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
@@ -244,7 +264,9 @@ export interface FileRouteTypes {
     | '/staff'
     | '/services/$slug'
     | '/services/'
+    | '/staff/analytics'
     | '/staff/drivers'
+    | '/staff/quotes'
     | '/staff/tariffs'
     | '/staff/team'
     | '/staff/'
@@ -267,7 +289,9 @@ export interface FileRouteTypes {
     | '/account'
     | '/services/$slug'
     | '/services'
+    | '/staff/analytics'
     | '/staff/drivers'
+    | '/staff/quotes'
     | '/staff/tariffs'
     | '/staff/team'
     | '/staff'
@@ -292,7 +316,9 @@ export interface FileRouteTypes {
     | '/_authenticated/staff'
     | '/services/$slug'
     | '/services/'
+    | '/_authenticated/staff/analytics'
     | '/_authenticated/staff/drivers'
+    | '/_authenticated/staff/quotes'
     | '/_authenticated/staff/tariffs'
     | '/_authenticated/staff/team'
     | '/_authenticated/staff/'
@@ -460,11 +486,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffIndexRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
+    '/_authenticated/staff/analytics': {
+      id: '/_authenticated/staff/analytics'
+      path: '/analytics'
+      fullPath: '/staff/analytics'
+      preLoaderRoute: typeof AuthenticatedStaffAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
+    }
     '/_authenticated/staff/drivers': {
       id: '/_authenticated/staff/drivers'
       path: '/drivers'
       fullPath: '/staff/drivers'
       preLoaderRoute: typeof AuthenticatedStaffDriversRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
+    }
+    '/_authenticated/staff/quotes': {
+      id: '/_authenticated/staff/quotes'
+      path: '/quotes'
+      fullPath: '/staff/quotes'
+      preLoaderRoute: typeof AuthenticatedStaffQuotesRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
     '/_authenticated/staff/tariffs': {
@@ -485,14 +525,18 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedStaffRouteChildren {
+  AuthenticatedStaffAnalyticsRoute: typeof AuthenticatedStaffAnalyticsRoute
   AuthenticatedStaffDriversRoute: typeof AuthenticatedStaffDriversRoute
+  AuthenticatedStaffQuotesRoute: typeof AuthenticatedStaffQuotesRoute
   AuthenticatedStaffTariffsRoute: typeof AuthenticatedStaffTariffsRoute
   AuthenticatedStaffTeamRoute: typeof AuthenticatedStaffTeamRoute
   AuthenticatedStaffIndexRoute: typeof AuthenticatedStaffIndexRoute
 }
 
 const AuthenticatedStaffRouteChildren: AuthenticatedStaffRouteChildren = {
+  AuthenticatedStaffAnalyticsRoute: AuthenticatedStaffAnalyticsRoute,
   AuthenticatedStaffDriversRoute: AuthenticatedStaffDriversRoute,
+  AuthenticatedStaffQuotesRoute: AuthenticatedStaffQuotesRoute,
   AuthenticatedStaffTariffsRoute: AuthenticatedStaffTariffsRoute,
   AuthenticatedStaffTeamRoute: AuthenticatedStaffTeamRoute,
   AuthenticatedStaffIndexRoute: AuthenticatedStaffIndexRoute,
