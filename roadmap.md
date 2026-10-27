@@ -1,5 +1,6 @@
 # Prajeta roadmap
 - [ ] Next phase: customer and driver apps, accessible customer SOS/location sharing, payment gateway and mandatory 40% advance (awaiting app format and seller-country confirmation)
+- [ ] Service-based billing and invoice generation, showing advance paid and remaining balance
 - [x] Refine ERP with Super Admin analytics, period/city reports, CSV exports, print reports and a live priority action plan
 - [ ] Verify signed-in owner reporting and exports end to end (blocked: no account exists; owner must sign up and confirm email)
 - [x] Phase 1: public website, booking, quote, driver application, tracking (saved to database)
