@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccess } from "@/lib/use-access";
 import { ROLE_LABEL, type Permission, type Role } from "@/lib/permissions";
+import { BarChart3, CalendarDays, CarFront, Coins, Users, FileText, LogOut } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/staff")({
   head: () => ({
@@ -20,11 +21,13 @@ export const Route = createFileRoute("/_authenticated/staff")({
   component: StaffLayout,
 });
 
-const TABS: { to: "/staff" | "/staff/drivers" | "/staff/tariffs" | "/staff/team"; label: string; perm: Permission }[] = [
-  { to: "/staff", label: "Bookings", perm: "bookings.view" },
-  { to: "/staff/drivers", label: "Drivers", perm: "drivers.manage" },
-  { to: "/staff/tariffs", label: "Tariffs", perm: "tariffs.view" },
-  { to: "/staff/team", label: "Staff & roles", perm: "team.manage" },
+const TABS: { to: "/staff" | "/staff/analytics" | "/staff/quotes" | "/staff/drivers" | "/staff/tariffs" | "/staff/team"; label: string; perm: Permission; icon: typeof BarChart3 }[] = [
+  { to: "/staff/analytics", label: "Owner overview", perm: "analytics.view", icon: BarChart3 },
+  { to: "/staff", label: "Bookings", perm: "bookings.view", icon: CalendarDays },
+  { to: "/staff/quotes", label: "Quote enquiries", perm: "analytics.view", icon: FileText },
+  { to: "/staff/drivers", label: "Drivers", perm: "drivers.manage", icon: CarFront },
+  { to: "/staff/tariffs", label: "Tariffs", perm: "tariffs.view", icon: Coins },
+  { to: "/staff/team", label: "Staff & roles", perm: "team.manage", icon: Users },
 ];
 
 function StaffLayout() {
@@ -40,18 +43,19 @@ function StaffLayout() {
     <div className="container-page py-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Staff dashboard</h1>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Prajeta · Business workspace</p>
+          <h1 className="text-2xl font-bold">{access.can("analytics.view") ? "Owner’s dashboard" : "Staff dashboard"}</h1>
           {access.roles.length > 0 && <p className="text-sm text-muted-foreground">{access.roles.map((r) => ROLE_LABEL[r as Role] ?? r).join(", ")}</p>}
         </div>
-        <Button variant="outline" size="sm" onClick={signOut}>Sign out</Button>
+        <Button variant="outline" size="sm" onClick={signOut}><LogOut />Sign out</Button>
       </div>
       {access.loading ? <p className="mt-6 text-muted-foreground">Loading…</p>
         : !access.isStaff ? <p className="mt-6 text-muted-foreground">This account doesn't have staff access. <Link to="/account" className="underline">Go to my bookings</Link></p>
         : (
           <>
-            <nav className="mt-6 flex flex-wrap gap-2 border-b pb-3">
+            <nav aria-label="ERP sections" className="mt-6 flex flex-wrap gap-2 border-b pb-3">
               {TABS.filter((t) => access.can(t.perm)).map((t) => (
-                <Link key={t.to} to={t.to} activeOptions={{ exact: true }} className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted" activeProps={{ className: "bg-muted text-foreground" }}>{t.label}</Link>
+                <Button key={t.to} asChild variant="ghost" size="sm"><Link to={t.to} activeOptions={{ exact: true }} className="text-muted-foreground" activeProps={{ className: "bg-ink text-ink-foreground hover:bg-charcoal hover:text-ink-foreground" }}><t.icon />{t.label}</Link></Button>
               ))}
             </nav>
             <div className="mt-6"><Outlet /></div>

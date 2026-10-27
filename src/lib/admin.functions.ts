@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { can, ROLES, type Permission } from "./permissions";
 import { checkTransition } from "./booking-state";
+import { buildOwnerAnalytics, type AnalyticsInput } from "./owner-analytics";
 
 type AuthCtx = { supabase: unknown; userId: string };
 
@@ -22,6 +23,65 @@ async function requirePerm(context: AuthCtx, p: Permission) {
 export const getMyAccess = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => ({ roles: await rolesOf(context) }));
+
+const calendarDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}, "Choose a valid date");
+
+export const getOwnerAnalytics = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ from: calendarDay, to: calendarDay, city: z.string().trim().max(60) })
+    .refine(d => d.from <= d.to && Date.parse(d.to) - Date.parse(d.from) < 366 * 86_400_000, "Select a period of up to 366 days").parse(input))
+  .handler(async ({ data, context }) => {
+    const db = await requirePerm(context, "analytics.view");
+    // Paginate every source: do not silently report only the Data API's first page.
+    const [bookings, quotes, drivers, applications, tariffs] = await Promise.all([
+      (async () => { const rows: AnalyticsInput["bookings"] = []; for (let offset = 0; ; offset += 1000) {
+        const result = await db.from("bookings").select("id, city, service_slug, status, created_at, start_at, driver_id, estimated_fare, customer_phone").order("id").range(offset, offset + 999);
+        if (result.error) throw new Error("Could not load booking analytics"); rows.push(...result.data); if (result.data.length < 1000) return rows;
+      } })(),
+      (async () => { const rows: AnalyticsInput["quotes"] = []; for (let offset = 0; ; offset += 1000) {
+        const result = await db.from("quote_requests").select("city, created_at, status").order("id").range(offset, offset + 999);
+        if (result.error) throw new Error("Could not load quote analytics"); rows.push(...result.data); if (result.data.length < 1000) return rows;
+      } })(),
+      (async () => { const rows: AnalyticsInput["drivers"] = []; for (let offset = 0; ; offset += 1000) {
+        const result = await db.from("drivers").select("id, full_name, city, active").order("id").range(offset, offset + 999);
+        if (result.error) throw new Error("Could not load driver analytics"); rows.push(...result.data); if (result.data.length < 1000) return rows;
+      } })(),
+      (async () => { const rows: AnalyticsInput["applications"] = []; for (let offset = 0; ; offset += 1000) {
+        const result = await db.from("driver_applications").select("city, status, licence_expiry").order("id").range(offset, offset + 999);
+        if (result.error) throw new Error("Could not load verification analytics"); rows.push(...result.data); if (result.data.length < 1000) return rows;
+      } })(),
+      (async () => { const rows: AnalyticsInput["tariffs"] = []; for (let offset = 0; ; offset += 1000) {
+        const result = await db.from("tariffs").select("city, service_slug, active").order("id").range(offset, offset + 999);
+        if (result.error) throw new Error("Could not load rate analytics"); rows.push(...result.data); if (result.data.length < 1000) return rows;
+      } })(),
+    ]);
+    return buildOwnerAnalytics({ bookings, quotes, drivers, applications, tariffs }, data);
+  });
+
+export const listOwnerQuotes = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const db = await requirePerm(context, "analytics.view");
+    const rows = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await db.from("quote_requests").select("*").order("created_at", { ascending: false }).order("id").range(offset, offset + 999);
+      if (error) throw new Error("Could not load quote requests");
+      rows.push(...data); if (data.length < 1000) return rows;
+    }
+  });
+
+export const updateOwnerQuote = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid(), status: z.enum(["NEW", "UNDER_REVIEW", "CONTACTED", "CLOSED"]) }).parse(input))
+  .handler(async ({ data, context }) => {
+    const db = await requirePerm(context, "analytics.view");
+    const result = await db.from("quote_requests").update({ status: data.status }).eq("id", data.id).select("id").single();
+    if (result.error) throw new Error("Could not update quote request");
+    return { ok: true };
+  });
 
 // ---------- Bookings ----------
 export const listStaffBookings = createServerFn({ method: "POST" })

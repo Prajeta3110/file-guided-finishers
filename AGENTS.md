@@ -18,3 +18,5 @@
 - Staff permissions are defined once in src/lib/permissions.ts and enforced in every staff server function (src/lib/admin.functions.ts); UI only hides tabs.
 - Booking status changes follow src/lib/booking-state.ts and are logged to booking_events; drivers are created only when staff approve an application.
 - Fare estimates come only from src/lib/pricing.ts using active tariffs (city matched case-insensitively); the server recomputes and stores estimated_fare, never trusting the browser.
+- Owner analytics use the admin-only analytics.view permission and paginated projected reads in admin.functions.ts; only aggregates leave the analytics endpoint, preventing capped totals and customer-contact exposure.
+- Owner reports use IST booking-creation cohorts with current status, separate live backlog, and estimated booking value rather than revenue; real collections and profit require payment and expense ledgers.
