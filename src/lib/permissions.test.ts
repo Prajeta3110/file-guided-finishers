@@ -3,6 +3,13 @@ import { can } from "./permissions";
 import { checkTransition } from "./booking-state";
 
 describe("staff permissions", () => {
+  it("only the owner can read business analytics", () => {
+    expect(can(["admin"], "analytics.view")).toBe(true);
+    for (const role of ["ops", "finance", "verification", "support", "staff"]) {
+      expect(can([role], "analytics.view")).toBe(false);
+    }
+    expect(can([], "analytics.view")).toBe(false);
+  });
   it("only Super Admin manages staff", () => {
     expect(can(["admin"], "team.manage")).toBe(true);
     expect(can(["ops", "finance", "verification", "support", "staff"], "team.manage")).toBe(false);
