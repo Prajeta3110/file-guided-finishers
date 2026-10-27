@@ -40,7 +40,7 @@ function AccountPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">My bookings</h1>
         <div className="flex gap-2">
-          {access.isStaff && <Button asChild size="sm" variant="outline"><Link to="/staff">Staff dashboard</Link></Button>}
+          {access.isStaff && <Button asChild size="sm" variant="outline"><Link to={access.can("analytics.view") ? "/staff/analytics" : "/staff"}>{access.can("analytics.view") ? "Owner dashboard" : "Staff dashboard"}</Link></Button>}
           <Button asChild size="sm"><Link to="/book">New booking</Link></Button>
           <Button size="sm" variant="ghost" onClick={signOut}>Sign out</Button>
         </div>

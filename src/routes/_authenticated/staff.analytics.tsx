@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/staff/analytics")({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(analyticsQuery(deps)),
   head: () => ({ ...seo("Owner business overview", "Prajeta owner analytics, city and service performance, driver reports and priority business actions."), }),
   pendingComponent: () => <div className="py-16 text-center text-muted-foreground">Loading your business overview…</div>,
-  errorComponent: ({ error }) => <AnalyticsError message={error.message} />,
+  errorComponent: ({ error }) => <AnalyticsError message={error instanceof Error ? error.message : "Could not load the report."} />,
   notFoundComponent: () => <p>This report could not be found.</p>,
   component: OwnerAnalyticsPage,
 });

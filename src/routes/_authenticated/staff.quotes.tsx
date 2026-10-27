@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/staff/quotes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(options),
   head: () => seo("Owner quote enquiries", "Review Prajeta quote requests and follow up corporate, monthly, permanent and event driver enquiries."),
   pendingComponent: () => <p>Loading quote enquiries…</p>,
-  errorComponent: ({ error }) => <QuoteError message={error.message} />,
+  errorComponent: ({ error }) => <QuoteError message={error instanceof Error ? error.message : "Could not load quote enquiries."} />,
   notFoundComponent: () => <p>Quote enquiries could not be found.</p>,
   component: QuotesPage,
 });

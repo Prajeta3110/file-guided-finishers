@@ -11,8 +11,9 @@ import { BOOKING_TRANSITIONS } from "@/lib/booking-state";
 import { listStaffBookings, updateBooking } from "@/lib/admin.functions";
 import { draftBookingReply, saveBookingReply } from "@/lib/staff.functions";
 import { useAccess } from "@/lib/use-access";
+import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/_authenticated/staff/")({ component: BookingsPage });
+export const Route = createFileRoute("/_authenticated/staff/")({ head: () => seo("Manage bookings", "Review Prajeta bookings, assign drivers and edit customer reply drafts."), component: BookingsPage });
 
 type Data = Awaited<ReturnType<typeof listStaffBookings>>;
 type Row = Data["bookings"][number];

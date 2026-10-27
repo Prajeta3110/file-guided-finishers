@@ -9,8 +9,9 @@ import { Input } from "@/components/ui/input";
 import { BOOKING_STATUS_LABEL } from "@/lib/site";
 import { listDriverData, reviewApplication, setDriverActive } from "@/lib/admin.functions";
 import { useAccess } from "@/lib/use-access";
+import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/_authenticated/staff/drivers")({ component: DriversPage });
+export const Route = createFileRoute("/_authenticated/staff/drivers")({ head: () => seo("Driver verification and team", "Review Prajeta driver applications and manage approved drivers."), component: DriversPage });
 
 type Data = Awaited<ReturnType<typeof listDriverData>>;
 

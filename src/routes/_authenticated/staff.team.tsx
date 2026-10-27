@@ -9,8 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { listTeam, setRole } from "@/lib/admin.functions";
 import { ROLES, ROLE_LABEL, type Role } from "@/lib/permissions";
 import { useAccess } from "@/lib/use-access";
+import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/_authenticated/staff/team")({ component: TeamPage });
+export const Route = createFileRoute("/_authenticated/staff/team")({ head: () => seo("Staff roles and access", "Manage Prajeta staff permissions and business workspace access."), component: TeamPage });
 
 function TeamPage() {
   const access = useAccess();

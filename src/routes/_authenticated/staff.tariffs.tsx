@@ -9,8 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { SERVICES } from "@/lib/site";
 import { deleteTariff, listTariffs, saveTariff } from "@/lib/admin.functions";
 import { useAccess } from "@/lib/use-access";
+import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/_authenticated/staff/tariffs")({ component: TariffsPage });
+export const Route = createFileRoute("/_authenticated/staff/tariffs")({ head: () => seo("Manage city tariffs", "Configure Prajeta city and service fare estimates."), component: TariffsPage });
 
 type Tariff = Awaited<ReturnType<typeof listTariffs>>[number];
 const inr = (n: number | null) => (n == null ? "—" : `₹${Number(n).toLocaleString("en-IN")}`);
