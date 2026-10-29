@@ -614,6 +614,54 @@ export type Database = {
         }
         Relationships: []
       }
+      razorpay_orders: {
+        Row: {
+          amount_paise: number
+          bill_id: string
+          booking_id: string
+          created_at: string
+          id: string
+          provider_order_id: string | null
+          purpose: string
+          status: string
+        }
+        Insert: {
+          amount_paise: number
+          bill_id: string
+          booking_id: string
+          created_at?: string
+          id?: string
+          provider_order_id?: string | null
+          purpose: string
+          status?: string
+        }
+        Update: {
+          amount_paise?: number
+          bill_id?: string
+          booking_id?: string
+          created_at?: string
+          id?: string
+          provider_order_id?: string | null
+          purpose?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "razorpay_orders_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "booking_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "razorpay_orders_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       support_cases: {
         Row: {
           assignee: string
@@ -748,6 +796,14 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      record_razorpay_capture: {
+        Args: { p_amount: number; p_order: string; p_payment: string }
+        Returns: undefined
+      }
+      reserve_razorpay_order: {
+        Args: { p_booking: string; p_purpose: string }
+        Returns: string
       }
       update_booking_atomic: {
         Args: {

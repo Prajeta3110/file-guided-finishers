@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { matchesCapturedPayment, paymentBalance } from "./payment-rules";
+import { verifyHmac } from "./razorpay.server";
+describe("Razorpay verified booking payments", () => {
+  it("requires verified 40% advance and tracks the remaining 60%", () => { expect(paymentBalance(100000, 40000)).toEqual({ total_paise: 100000, received_paise: 40000, advance_paise: 40000, advance_due_paise: 0, remaining_paise: 60000, advance_verified: true }); expect(paymentBalance(100000, 39999).advance_verified).toBe(false); });
+  it("rejects authorized payments until captured", () => { const order = { provider_order_id: "order_1", amount_paise: 40000 }; expect(matchesCapturedPayment({ status: "authorized", currency: "INR", amount: 40000, order_id: "order_1" }, order)).toBe(false); expect(matchesCapturedPayment({ status: "captured", currency: "INR", amount: 40000, order_id: "order_1" }, order)).toBe(true); });
+  it("rejects the wrong amount, currency or order", () => { const o = { provider_order_id: "order_1", amount_paise: 40000 }; for (const mismatch of [{ amount: 39999 }, { currency: "USD" }, { order_id: "order_other" }]) expect(matchesCapturedPayment({ status: "captured", currency: "INR", amount: 40000, order_id: "order_1", ...mismatch }, o)).toBe(false); });
+  it("verifies signatures over the exact body and rejects tampering", async () => { const key = await crypto.subtle.importKey("raw", new TextEncoder().encode("test-only"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("order_1|pay_1")); const signature = Array.from(new Uint8Array(mac), b => b.toString(16).padStart(2, "0")).join(""); expect(await verifyHmac("test-only", "order_1|pay_1", signature)).toBe(true); expect(await verifyHmac("test-only", "order_1|pay_2", signature)).toBe(false); expect(await verifyHmac("test-only", "order_1|pay_1", "bad")).toBe(false); });
+});

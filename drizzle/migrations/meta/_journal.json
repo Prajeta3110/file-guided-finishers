@@ -43,6 +43,13 @@
       "when": 1793274513661,
       "tag": "0005_atomic_booking_updates_and_advance_assignment",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793274924243,
+      "tag": "0006_razorpay_verified_checkout",
+      "breakpoints": true
     }
   ]
 }
