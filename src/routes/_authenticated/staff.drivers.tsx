@@ -10,6 +10,7 @@ import { BOOKING_STATUS_LABEL } from "@/lib/site";
 import { listDriverData, reviewApplication, setDriverActive } from "@/lib/admin.functions";
 import { useAccess } from "@/lib/use-access";
 import { seo } from "@/lib/seo";
+import { linkDriverAccount } from "@/lib/workforce.functions";
 
 export const Route = createFileRoute("/_authenticated/staff/drivers")({ head: () => seo("Driver verification and team", "Review Prajeta driver applications and manage approved drivers."), component: DriversPage });
 
@@ -81,6 +82,7 @@ function Application({ a }: { a: Data["applications"][number] }) {
 function DriverList({ drivers }: { drivers: Data["drivers"] }) {
   const qc = useQueryClient();
   const set = useServerFn(setDriverActive);
+  const link = useServerFn(linkDriverAccount);
   if (!drivers.length) return <p className="text-muted-foreground">No approved drivers yet.</p>;
   return (
     <div className="divide-y rounded-2xl border bg-card">
@@ -91,6 +93,7 @@ function DriverList({ drivers }: { drivers: Data["drivers"] }) {
             <p className="text-muted-foreground">{d.city} · {d.transmissions.join(", ") || "any car"}</p>
           </div>
           <div className="flex items-center gap-3">
+            {d.active&&<Button size="sm" variant="outline" onClick={async()=>{const email=prompt("Verified driver's registered email (confirm identity before linking)");if(!email)return;try{await link({data:{driver_id:d.id,email}});toast.success("Driver web access linked");}catch(e){toast.error(e instanceof Error?e.message:"Could not link account");}}}>Link web account</Button>}
             <Badge variant={d.active ? "default" : "secondary"}>{d.active ? "Active" : "Paused"}</Badge>
             <Button size="sm" variant="outline" onClick={async () => { await set({ data: { driverId: d.id, active: !d.active } }); qc.invalidateQueries({ queryKey: ["staff-drivers"] }); }}>
               {d.active ? "Pause" : "Reactivate"}

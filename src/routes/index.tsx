@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Section } from "@/components/site/Layout";
 import { ServiceGrid } from "@/components/site/ServiceGrid";
-import { SITE, STATES_NOTE, whatsappHref } from "@/lib/site";
+import { SITE, SERVICES, STATES_NOTE, whatsappHref } from "@/lib/site";
 import { FAQS, seo } from "@/lib/seo";
 import hero from "@/assets/hero-driver.jpg";
 import chauffeur from "@/assets/chauffeur-reference.asset.json";
