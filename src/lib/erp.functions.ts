@@ -6,9 +6,11 @@ import { billSchema, expenseSchema, buildFinanceReport } from "./finance";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-type Ctx = { userId: string; supabase: { from: (table: "user_roles") => { select: (columns: string) => { eq: (column: string, value: string) => PromiseLike<{ data: { role: string }[] | null; error: unknown }> } } } };
+type RoleReader = { from: (table: "user_roles") => { select: (columns: string) => { eq: (column: string, value: string) => PromiseLike<{ data: { role: string }[] | null; error: unknown }> } } };
+type Ctx = { userId: string; supabase: unknown };
 async function authorised(context: Ctx, permission: Permission): Promise<SupabaseClient<Database>> {
-  const { data, error } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
+  const roleReader = context.supabase as RoleReader;
+  const { data, error } = await roleReader.from("user_roles").select("role").eq("user_id", context.userId);
   if (error || !can((data ?? []).map(r => r.role), permission)) throw new Error("You don't have permission to do this.");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
