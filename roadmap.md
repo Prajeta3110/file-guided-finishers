@@ -1,4 +1,9 @@
 # Prajeta roadmap
+- [ ] Apply uploaded Stitch reference design across website, customer web pages, driver portal and ERP while preserving integrations
+- [ ] Separate customer, driver and employee login entry points using existing authentication and role-aware destinations
+- [ ] Secure driver web portal with own profile/verification and assigned-booking access only
+- [ ] Employee directory, reporting hierarchy, configurable KRA/KPI reviews and audited approval/task delegation
+- [ ] Integrate authorized employee/department performance into owner BI; validate access and critical end-to-end flows
 - [x] Apply October 29 web-only scope; preserve existing shared resources; add service-area page and accessible browser menu
 - [x] Finance workspace: audited expenses, approved versioned service bills/PDFs, advance/balance calculation, verified-only transaction reporting and owner finance integration
 - [x] Owner action register with reporting evidence, responsibility, deadlines, status/outcomes; isolated cost/pricing simulations
