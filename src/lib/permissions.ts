@@ -17,11 +17,11 @@ export type Permission = "bookings.view" | "bookings.manage" | "drivers.manage" 
 const GRANTS: Record<Permission, Role[]> = {
   "employees.manage": ["owner", "admin"],
   "performance.manage": ["owner", "admin"],
-  "finance.view": ["admin", "finance"],
+  "finance.view": ["owner", "admin", "finance"],
   "finance.manage": ["admin", "finance"],
   "support.manage": ["admin", "support", "ops", "staff"],
   "analytics.view": ["owner", "admin"],
-  "bookings.view": ["admin", "staff", "ops", "support"],
+  "bookings.view": ["owner", "admin", "staff", "ops", "support"],
   "bookings.manage": ["admin", "staff", "ops"],
   "drivers.manage": ["admin", "verification"],
   "tariffs.view": ["admin", "finance", "ops"],
