@@ -38,6 +38,7 @@ import { Route as AuthenticatedStaffFinanceRouteImport } from './routes/_authent
 import { Route as AuthenticatedStaffQuotesRouteImport } from './routes/_authenticated/staff.quotes'
 import { Route as AuthenticatedStaffTariffsRouteImport } from './routes/_authenticated/staff.tariffs'
 import { Route as AuthenticatedStaffTeamRouteImport } from './routes/_authenticated/staff.team'
+import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -189,6 +190,12 @@ const AuthenticatedStaffTeamRoute = AuthenticatedStaffTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
+const ApiPublicRazorpayWebhookRoute =
+  ApiPublicRazorpayWebhookRouteImport.update({
+    id: '/api/public/razorpay-webhook',
+    path: '/api/public/razorpay-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
   '/staff/team': typeof AuthenticatedStaffTeamRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRoutesByTo {
@@ -247,6 +255,7 @@ export interface FileRoutesByTo {
   '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
   '/staff/team': typeof AuthenticatedStaffTeamRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRoutesById {
@@ -279,6 +288,7 @@ export interface FileRoutesById {
   '/_authenticated/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/_authenticated/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
   '/_authenticated/staff/team': typeof AuthenticatedStaffTeamRoute
+  '/api/public/razorpay-webhook': typeof ApiPublicRazorpayWebhookRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRouteTypes {
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
     | '/staff/quotes'
     | '/staff/tariffs'
     | '/staff/team'
+    | '/api/public/razorpay-webhook'
     | '/staff/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -340,6 +351,7 @@ export interface FileRouteTypes {
     | '/staff/quotes'
     | '/staff/tariffs'
     | '/staff/team'
+    | '/api/public/razorpay-webhook'
     | '/staff'
   id:
     | '__root__'
@@ -371,6 +383,7 @@ export interface FileRouteTypes {
     | '/_authenticated/staff/quotes'
     | '/_authenticated/staff/tariffs'
     | '/_authenticated/staff/team'
+    | '/api/public/razorpay-webhook'
     | '/_authenticated/staff/'
   fileRoutesById: FileRoutesById
 }
@@ -393,6 +406,7 @@ export interface RootRouteChildren {
   TrackRoute: typeof TrackRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -600,6 +614,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffTeamRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
+    '/api/public/razorpay-webhook': {
+      id: '/api/public/razorpay-webhook'
+      path: '/api/public/razorpay-webhook'
+      fullPath: '/api/public/razorpay-webhook'
+      preLoaderRoute: typeof ApiPublicRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -662,6 +683,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrackRoute: TrackRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
