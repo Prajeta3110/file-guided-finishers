@@ -1,0 +1,11 @@
+import { Link } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { getFinance } from "@/lib/erp.functions";
+import { formatMoney } from "@/lib/finance";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+export function OwnerFinance({ from, to }: { from: string; to: string }) {
+  const { data } = useSuspenseQuery(queryOptions({ queryKey: ["erp-finance", from, to], queryFn: () => getFinance({ data: { from, to } }) }));
+  const r = data.report;
+  return <section className="space-y-5 border-t pt-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-lg font-semibold">Financial intelligence</h3><p className="mt-1 text-xs text-muted-foreground">All cities and services · {from} — {to} · expenses by recorded date, payments by verification date</p></div><Button asChild variant="outline"><Link to="/staff/finance">Finance workspace<ArrowRight /></Link></Button></div><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[["Verified cash received", r.collections], ["Verified refunds", r.refunds], ["Recorded operating expenses", r.expenses], ["Quoted unpaid balances · all dates", r.quotedBalances]].map(([label, amount]) => <div key={String(label)} className="rounded-md border p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-3 text-xl font-semibold">{formatMoney(Number(amount))}</p></div>)}</div><div className="grid gap-5 md:grid-cols-2"><p className="text-sm text-muted-foreground">{r.unreconciled} verified collections without a recorded settlement. Unpaid recorded expenses: {formatMoney(r.recordedUnpaidExpenses)}. Quoted balances are not recognised accounts receivable.</p><p className="text-sm text-muted-foreground">Recognised revenue and profit: not available. Accounting recognition rules, complete costs, payouts and gateway reconciliation are needed. Cash received and booking estimates are not profit.</p></div><Button asChild variant="ghost"><Link to="/staff/actions">Manage the owner action register<ArrowRight /></Link></Button></section>;
+}
