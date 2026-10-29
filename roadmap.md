@@ -1,17 +1,23 @@
 # Prajeta roadmap
-- [ ] Apply October 29 scope: public website + web ERP + integrated owner BI only; preserve all existing shared resources
-- [ ] Extend finance with expenses, receivables/payables, verified collections, refunds and reconciliation; produce profit only with supporting records
-- [ ] Add evidence-based recommendations, assigned action register and isolated cost/pricing simulations
-- [ ] Audit website/ERP gaps, permissions and end-to-end reporting against the uploaded brief
-- [ ] Service-based billing and invoice generation, showing advance paid and remaining balance
+- [x] Apply October 29 web-only scope; preserve existing shared resources; add service-area page and accessible browser menu
+- [x] Finance workspace: audited expenses, approved versioned service bills/PDFs, advance/balance calculation, verified-only transaction reporting and owner finance integration
+- [x] Owner action register with reporting evidence, responsibility, deadlines, status/outcomes; isolated cost/pricing simulations
+- [x] Customers/support workspace with contact-group history, enquiry views, auditable complaint/incident cases
+- [x] Atomic booking updates/events and new-booking 40% advance guard; existing bookings explicitly exempt; uncapped staff booking reads and operational queues
+- [x] Signed-in tests: expense/action/support save and readback, owner finance view, service bill PDF, unpaid assignment rejection; 35 automated tests passed; temporary records cleaned
+- [ ] Connect payment provider, checkout, verified callbacks, refunds and settlement reconciliation (blocked: explicit gateway approval and secure provider setup)
+- [ ] Legal invoice settings and numbered immutable tax invoices/credit notes (blocked: legal business identity, full billing address and applicable tax registration/treatment)
+- [ ] Full receivables/payables, payouts, accounting recognition, profit/budget/forecast reports (blocked: payment integration and business accounting/cost/payout policies)
+- [ ] Remaining comprehensive ERP: private driver documents, availability/service areas, richer corporate accounts/admin; complete remaining website/operational acceptance checks
 - [x] Refine ERP with Super Admin analytics, period/city reports, CSV exports, print reports and a live priority action plan
-- [ ] Verify signed-in owner reporting and exports end to end (blocked: no account exists; owner must sign up and confirm email)
+- [x] Verify signed-in owner overview and integrated financial reporting access
 - [x] Phase 1: public website, booking, quote, driver application, tracking (saved to database)
 - [x] Real contact details; email clickable
 - [x] Staff page /staff: bookings with AI-drafted replies (WhatsApp / copy)
 - [x] Phase 2: customer & staff sign-in, staff dashboard (bookings status + driver assignment, driver approvals, tariffs, staff roles)
 - [x] Booking form shows price breakdown from tariffs; "quoted on confirmation" when none
-- [ ] Phase 3: driver document uploads (private), payments (Razorpay), invoices, support tickets
+- [x] Support tickets/cases
+- [ ] Phase 3 remaining: private driver documents, approved gateway, legal invoices
 - Android customer/driver development stopped by October 29 scope; no removal of existing resources authorised
 - [ ] Legal pages reviewed by a lawyer
 - [ ] Email owner on each new booking / quote request (blocked: needs a sender email domain the owner owns)

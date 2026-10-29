@@ -11,9 +11,12 @@ export const ROLE_LABEL: Record<Role, string> = {
   finance: "Finance",
 };
 
-export type Permission = "bookings.view" | "bookings.manage" | "drivers.manage" | "tariffs.view" | "tariffs.manage" | "team.manage" | "analytics.view";
+export type Permission = "bookings.view" | "bookings.manage" | "drivers.manage" | "tariffs.view" | "tariffs.manage" | "team.manage" | "analytics.view" | "finance.view" | "finance.manage" | "support.manage";
 
 const GRANTS: Record<Permission, Role[]> = {
+  "finance.view": ["admin", "finance"],
+  "finance.manage": ["admin", "finance"],
+  "support.manage": ["admin", "support", "ops", "staff"],
   "analytics.view": ["admin"],
   "bookings.view": ["admin", "staff", "ops", "support"],
   "bookings.manage": ["admin", "staff", "ops"],

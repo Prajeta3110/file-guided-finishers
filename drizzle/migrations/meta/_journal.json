@@ -29,6 +29,20 @@
       "when": 1792953647178,
       "tag": "0003_booking_estimated_fare",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793274092347,
+      "tag": "0004_web_erp_finance_support_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793274513661,
+      "tag": "0005_atomic_booking_updates_and_advance_assignment",
+      "breakpoints": true
     }
   ]
 }

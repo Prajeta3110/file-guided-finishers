@@ -20,3 +20,6 @@
 - Fare estimates come only from src/lib/pricing.ts using active tariffs (city matched case-insensitively); the server recomputes and stores estimated_fare, never trusting the browser.
 - Owner analytics use the admin-only analytics.view permission and paginated projected reads in admin.functions.ts; only aggregates leave the analytics endpoint, preventing capped totals and customer-contact exposure.
 - Owner reports use IST booking-creation cohorts with current status, separate live backlog, and estimated booking value rather than revenue; real collections and profit require payment and expense ledgers.
+- Web ERP extensions use erp.functions.ts with the existing permission map; finance amounts use integer paise and approved service bill versions, because estimates and client payment flags are not accounting evidence.
+- New bookings require a database-enforced verified advance before driver-dependent statuses; existing bookings keep an explicit exemption for backwards compatibility.
+- ERP action, expense, bill and support writes are audited by database triggers; scenario calculations are pure and cannot mutate live financial records.

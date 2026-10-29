@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/staff/")({ head: () => seo
 
 type Data = Awaited<ReturnType<typeof listStaffBookings>>;
 type Row = Data["bookings"][number];
-const FILTERS = ["OPEN", "ALL", "COMPLETED", "CANCELLED"] as const;
+const FILTERS = ["OPEN", "UNASSIGNED", "SCHEDULED", "ACTIVE", "ALL", "COMPLETED", "CANCELLED"] as const;
 
 function BookingsPage() {
   const access = useAccess();
@@ -27,12 +27,18 @@ function BookingsPage() {
   if (!access.can("bookings.view")) return <p className="text-muted-foreground">You don't have access to bookings.</p>;
   if (q.isLoading) return <p className="text-muted-foreground">Loading bookings…</p>;
   if (q.error || !q.data) return <p className="text-destructive">Could not load bookings.</p>;
-  const rows = q.data.bookings.filter((b) =>
-    filter === "ALL" ? true : filter === "OPEN" ? !["COMPLETED", "CANCELLED"].includes(b.status) : b.status === filter);
+  const rows = q.data.bookings.filter((b) => {
+    if (filter === "ALL") return true;
+    if (filter === "OPEN") return !["COMPLETED", "CANCELLED"].includes(b.status);
+    if (filter === "UNASSIGNED") return !b.driver_id && !["COMPLETED", "CANCELLED"].includes(b.status);
+    if (filter === "SCHEDULED") return new Date(b.start_at).getTime() > Date.now() && !["COMPLETED", "CANCELLED"].includes(b.status);
+    if (filter === "ACTIVE") return ["DRIVER_ARRIVED", "IN_PROGRESS"].includes(b.status);
+    return b.status === filter;
+  });
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {FILTERS.map((f) => <Button key={f} size="sm" variant={f === filter ? "default" : "outline"} onClick={() => setFilter(f)}>{f === "OPEN" ? "Open" : f === "ALL" ? "All" : BOOKING_STATUS_LABEL[f]}</Button>)}
+        {FILTERS.map((f) => <Button key={f} size="sm" variant={f === filter ? "default" : "outline"} onClick={() => setFilter(f)}>{({ OPEN: "Open", UNASSIGNED: "Unassigned", SCHEDULED: "Scheduled", ACTIVE: "Active trips", ALL: "All", COMPLETED: "Completed", CANCELLED: "Cancelled" })[f]}</Button>)}
       </div>
       {!rows.length ? <p className="mt-6 text-muted-foreground">No bookings here.</p>
         : <div className="mt-6 space-y-6">{rows.map((b) => <BookingCard key={b.id} b={b} drivers={q.data.drivers} canManage={access.can("bookings.manage")} />)}</div>}
@@ -71,6 +77,7 @@ function BookingCard({ b, drivers, canManage }: { b: Row; drivers: Data["drivers
         {b.destination && <p>Destination: {b.destination}</p>}
         <p>Car: {b.transmission}{b.vehicle_type ? ` · ${b.vehicle_type}` : ""}</p>
         <p>Estimated fare: {b.estimated_fare != null ? `₹${Number(b.estimated_fare).toLocaleString("en-IN")}` : "To be quoted"}</p>
+        <p className="text-xs text-muted-foreground">{b.advance_required ? "Verified 40% advance required before driver assignment or confirmation." : "Existing booking — advance enforcement exemption."}</p>
         {b.notes && <p className="text-muted-foreground">Notes: {b.notes}</p>}
         <p className="pt-2">Driver: <strong>{b.driver ? `${b.driver.full_name} · ${b.driver.phone}` : "Not assigned"}</strong></p>
         {canManage && (

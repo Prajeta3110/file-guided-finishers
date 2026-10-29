@@ -11,6 +11,7 @@ import { getOwnerAnalytics } from "@/lib/admin.functions";
 import { istDay, toCsv } from "@/lib/owner-analytics";
 import { BOOKING_STATUS_LABEL, SERVICES } from "@/lib/site";
 import { seo } from "@/lib/seo";
+import { OwnerFinance } from "@/components/site/OwnerFinance";
 
 type Filters = { from: string; to: string; city: string };
 function defaultPeriod(days = 30): Filters {
@@ -135,7 +136,7 @@ function OwnerAnalyticsPage() {
       </Tabs>
     </section>
 
-    <section className="grid gap-6 border-t pt-6 md:grid-cols-2"><div><h3 className="text-base font-semibold tracking-normal">Financial reporting readiness</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Recorded fare estimates support demand planning. Collections, outstanding balances, driver payouts, expenses, profit and tax reports require verified payment and accounting records; those are not connected yet.</p></div><div className="grid grid-cols-2 gap-4"><div><p className="text-xs text-muted-foreground">Completed booking estimates</p><p className="mt-2 text-xl font-semibold">{money(k.completedEstimatedValue)}</p><p className="mt-1 text-xs text-muted-foreground">Not collected revenue</p></div><div><p className="text-xs text-muted-foreground">Actual revenue / profit</p><p className="mt-2 text-xl font-semibold">Not available</p><p className="mt-1 text-xs text-muted-foreground">Payment & expense records needed</p></div></div></section>
+    <OwnerFinance from={filters.from} to={filters.to} />
     <p className="text-xs text-muted-foreground">Updated {new Date(report.generatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST · Restricted to Super Admin accounts</p>
   </div>;
 }
