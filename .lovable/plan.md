@@ -1,60 +1,71 @@
-# Prajeta — customer, driver, safety and billing phase
+# Prajeta — website, web ERP and integrated owner intelligence
 
-## Delivery boundary
-The requested destination is **two Play Store Android apps**, sharing Prajeta’s existing records and ERP. This Lovable project supports web software, not native Android app development or Play Store packaging. Build the shared services and ERP modules here, and prepare an Android-app implementation handoff for a separate native project. Do not substitute installable web apps or present mockups as completed Android apps.
+## Existing project
+- The public website already provides service pages, booking/enquiry/contact forms, driver applications and reference-plus-phone tracking.
+- The web ERP already has authenticated staff roles, bookings and assignment, manual driver approval, tariffs, quote enquiries and editable AI reply drafts.
+- The owner overview uses actual booking, tariff and driver records for trends, reports, exports and operational priorities. Monetary figures are estimates, not recognised revenue or profit.
+- All of these share the existing Lovable Cloud records and TanStack routing. The current investigation found no implemented payment ledger, invoice module, gateway checkout or native Android app.
 
-## 1. Customer experience
-- Service selection, trip details, fare review, booking requests, trip status, payment history and downloadable bills/invoices.
-- Use configured tariffs; when none exists, save an enquiry and let staff approve the fare before requesting payment.
-- Show the approved fare, **mandatory 40% advance**, amount paid and remaining balance clearly. An enquiry is not a confirmed booking.
-- Confirm a booking only after the provider verifies receipt of the required advance. Driver allocation still requires manual operational approval.
+## Scope reset and preservation
+**Deliver only the public website, web ERP and integrated Business Owner Dashboard/BI.** Stop Android, Expo, native screens and mobile-specific workflows, including the proposed customer-app safety work. Keep the website and ERP usable in mobile browsers.
 
-## 2. Driver experience
-- Manually approved drivers receive account access linked to their driver record; no self-approval or automatic verification.
-- Assigned trips, trip details, accept/decline, navigation shortcut and permitted arrival/start/completion updates.
-- Drivers see only trips assigned to them, with customer details restricted to operational need. Declines return to staff for reassignment.
-- Availability settings and assigned-trip history. Do not invent driver earnings or payout rules.
+Preserve existing files, records, URLs, sign-in, shared services and deployment configuration. Do not rebuild, rename or delete shared resources. Do not add or replace a payment provider without separate explicit approval. The earlier Android plan is superseded.
 
-## 3. Easily accessible safety controls
-- Persistent, clearly labelled **SOS** and **Share location** controls on customer trip screens, with large tap targets and screen-reader names.
-- SOS opens an emergency panel with emergency calling and Prajeta support, plus a recorded alert for staff. Clearly distinguish a recorded alert from a connected emergency call; never imply automatic dispatch or guaranteed response.
-- Location sharing is opt-in, trip-scoped and stoppable. Provide a one-tap current-location share shortcut and permission-denied fallback.
-- Live location links expire and can be revoked; only authorised recipients can view shared trip location. Do not promise background tracking until implemented and tested in the separate Android project.
-- ERP safety queue records alert time, booking, available location and acknowledgement/resolution history.
+## 1. Audit and polish the public website
+- Retain all working enquiry and booking flows connected to the ERP.
+- Audit the uploaded brief against existing pages; add applicable missing service/area content incrementally, without inventing tariffs, availability, reviews or company credentials.
+- Preserve Prajeta’s existing colours and contacts; improve navigation, forms, error states, accessibility and mobile-browser layouts where needed.
+- Separate requests from confirmed bookings. Keep quoted-on-confirmation pricing where no tariff exists.
 
-## 4. Payment gateway and advance enforcement
-Lovable’s built-in providers are not available for this India-based driver-service business. **Propose Razorpay**, consistent with the original brief, subject to your approval and a verified Razorpay account.
+## 2. Complete operational ERP workflows
+- Improve booking queues, scheduling, allocation/reassignment, exceptions and auditable timelines. Staff can record acceptance/rejection without requiring a driver app.
+- Extend approved-driver profiles with private document review, availability/service areas, assignment history and complaint/incident records.
+- Add integrated customer/corporate directories, enquiries, support and complaint resolution using existing booking/customer records, not a disconnected CRM.
+- Extend configured service packages and city pricing where supported. No invented discount, coupon, payout or earning rules.
+- Reuse the current server-enforced permission system; add narrow finance, support and management permissions only where required.
 
-- Start with test payments; live payments require the provider’s verification and live credentials.
-- Calculate payment amounts on the server from the staff-approved fare, in integer paise. Round the 40% advance upward to the next paise; balance equals the final total minus verified collections.
-- Verify payment signatures/webhooks, amount, currency and booking linkage before crediting money. Duplicate callbacks must not double-count collections.
-- Support pending, failed and cancelled checkout, retries, advance receipts, remaining-balance collection and refund records. A checkout success screen alone cannot confirm payment.
-- Protect bookings from assignment/confirmation bypass while the mandatory advance is unpaid; handle existing bookings explicitly rather than silently reclassifying them.
+## 3. Service-based billing and financial records
+- Add staff-approved, versioned fare line items tied to the selected service: packages, overtime, night charges and configured allowances; quote-based services use approved quotations.
+- Retain the earlier **mandatory 40% advance** requirement. Where a fare is unavailable, staff quotes first; a request is not confirmed until the required advance is verified. Preserve existing bookings through an explicit compatibility policy rather than silently changing their status.
+- Track payments, failures/pending attempts, refunds, advance receipts, balance due and gateway settlement/reconciliation records separately from booking status.
+- Generate numbered downloadable PDF invoices from reviewed billing snapshots. Show service/trip details, configured taxes, paid advances and balance; keep advance receipts separate from final invoices.
+- Collect legal billing identity and applicable tax configuration before issuing tax invoices. Do not invent GST registration, rates, legal addresses or accounting policy.
+- Issued invoices are immutable; corrections use auditable adjustments/credit notes.
+- Add expense categories and expense records, fixed/variable classification, driver/partner payable obligations and corporate receivables. Never infer payouts or costs from unsupported assumptions.
+- Gateway integration remains a separate approval dependency. No payment may be labelled successful from a client screen or manual unverified flag.
 
-## 5. Service-based billing and invoices
-- Build ERP billing views tied to the selected service and its configured tariff: hourly/full-day packages, overtime, night charges and configured outstation allowances; quote-based monthly, permanent, corporate and event services use staff-approved line items.
-- Do not invent rates, extra charges, GST percentages or legal business details. Store configurable billing identity, address, tax-registration information and tax treatment before issuing tax invoices.
-- Staff review draft bills; customers see the approved bill, paid advance and balance. Changes to an approved fare require a new version and customer acceptance before additional collection.
-- Generate numbered PDF invoices with service/trip particulars, line items, applicable configured taxes, total, collections and balance; keep advance receipts separate from final invoices.
-- Issued invoices retain an immutable billing snapshot. Corrections use auditable adjustments/credit notes, not silent edits or deletion.
-- Finance/owner staff receive billing permissions; operational staff cannot alter payment records directly.
-- Extend owner reporting with **verified collections and outstanding balances**. Do not label estimated fares as revenue or show profit without an expense ledger.
+## 4. Integrated financial and operational BI
+Extend the existing owner overview, not a separate dashboard, with:
+- Defined, period-labelled KPIs and city/service/status/customer-segment filters.
+- Distinct estimated booking value, approved booking value, recognised revenue, cash received, refunds, operating expenses, receivables/payables and reconciliation coverage.
+- Daily through annual trends, city/service comparisons, booking-level drill-down and exportable reports, subject to permissions.
+- Receivables/payables ageing, direct costs and contribution margin where source records support them.
+- Profit, cash flow, budget comparisons, break-even and forecasts only when the required records and accounting assumptions exist; otherwise display a clear data-quality warning rather than zero or invented values.
+- Driver assignment/activity indicators accurately labelled; do not call assignment counts time-based utilisation without working-time data.
+
+## 5. Recommendations, action register and cost scenarios
+- Extend operational priorities into evidence-backed recommendations showing the issue, reporting period, source metrics, action, assumptions/confidence and success metric.
+- Provide an owner-controlled register with priority, assigned employee/department, start date, deadline, approval/progress, expected benefit, actual result and supporting report.
+- Estimated savings or impacts require evidence; no AI-generated statement is presented as a verified fact.
+- Cost analysis shows classified costs, trends and cost per booking where data supports the calculation.
+- Add isolated pricing/cost scenario comparisons. Clearly label assumptions; simulations never update live tariffs, bookings or financial records automatically.
 
 ## Technical implementation
-- Reuse existing bookings, tariffs, manual driver approvals, permissions and booking-event history; add payment, invoice, safety and account-link records through additive changes.
-- Keep ERP/internal actions in authenticated server functions. Add separately authenticated external endpoints for native apps, verifying caller identity and ownership; payment webhooks verify provider signatures.
-- Link approved drivers to authenticated accounts securely. Never derive staff/driver privileges from user-editable account fields.
-- Keep provider credentials server-only; signed location links must not reveal booking or contact details to unauthorised callers.
-- Provide the separate Android project with screen specifications, data contracts, sign-in flow, payment/safety integration requirements and release checklist. Native source, APK/AAB delivery and Play Store submission are separate work outside this supported project.
+- Apply additive schema changes with explicit grants and restrictive row access; preserve existing tables and generated configuration.
+- Reuse existing bookings, tariffs, roles and event history. Keep internal ERP actions in authenticated server functions and verify permission before privileged access.
+- Financial mutations and booking state/event updates need transactional checks to prevent races and partial audit records.
+- Gateway callbacks, if separately approved, verify signatures, amounts, currency and transaction ownership; idempotency prevents duplicate credits. Keep secrets server-only.
+- Financial reporting uses paginated, projected source reads and authorised drill-downs. Tests document calculation basis and reporting periods.
+- Maintain INR/IST reporting and safe exports. Do not expose customer contacts or private documents through aggregate reporting.
 
-## Validation and acceptance
-- Tests assert the 40% rule, rounding, unpaid-booking rejection, quote-before-payment, driver ownership, permission limits, payment replay protection, invoice totals and location expiry/revocation.
-- Exercise real signed-in customer and approved-driver flows with temporary records; test staff quote → advance checkout → verified payment → assignment → completion → final bill and balance.
-- Test SOS acknowledgement and sharing permission failures. Verify invoice PDF download and unchanged issued invoice history.
-- Clean up test records. Report native Android and live-provider checks as unverified until performed in their actual environments.
+## Validation and delivery
+- Run the existing automated tests and add tests for each introduced financial, access and state rule, including the 40% advance.
+- Test website requests, staff allocation/review, invoice totals/history, expense/payable records, action approvals, role boundaries and owner calculations against source records.
+- Test real signed-in flows with temporary records and clean them up. The preview’s automatic compilation checks must pass; do not claim unperformed tests passed.
+- Deliver incrementally in working web/ERP modules. Report completed items, unverified integrations and dependencies after each implementation batch.
 
-## Approvals and external requirements
-- Approving this plan approves the proposed **Razorpay** approach, not any purchase or live charge. Secure payment setup follows separately; never paste credentials into chat.
-- Razorpay test/live setup and legal billing details are needed before payment/invoice release.
-- A separate Android development environment and Play Store developer account are required for the two native apps; this plan does not claim those apps can be packaged inside Lovable.
-- Existing owner email alerts remain separately blocked on a verified sender domain.
+## External dependencies
+- No payment gateway is currently verified as integrated. Built-in payments were found unavailable for this India-based service; any alternative such as Razorpay requires your explicit approval and secure test/live setup.
+- Legal invoice details, tax treatment, expense/payout policies and accounting recognition rules are needed before compliant financial release.
+- Email alerts still require a verified sender domain.
+- Native apps and Play Store packaging are no longer deliverables.
