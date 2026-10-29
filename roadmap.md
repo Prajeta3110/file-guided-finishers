@@ -1,5 +1,8 @@
 # Prajeta roadmap
-- [ ] Next phase: Play Store Android customer and driver apps, accessible customer SOS/location sharing, payment gateway and mandatory 40% advance; staff quote before payment when no tariff exists
+- [ ] Apply October 29 scope: public website + web ERP + integrated owner BI only; preserve all existing shared resources
+- [ ] Extend finance with expenses, receivables/payables, verified collections, refunds and reconciliation; produce profit only with supporting records
+- [ ] Add evidence-based recommendations, assigned action register and isolated cost/pricing simulations
+- [ ] Audit website/ERP gaps, permissions and end-to-end reporting against the uploaded brief
 - [ ] Service-based billing and invoice generation, showing advance paid and remaining balance
 - [x] Refine ERP with Super Admin analytics, period/city reports, CSV exports, print reports and a live priority action plan
 - [ ] Verify signed-in owner reporting and exports end to end (blocked: no account exists; owner must sign up and confirm email)
@@ -9,6 +12,6 @@
 - [x] Phase 2: customer & staff sign-in, staff dashboard (bookings status + driver assignment, driver approvals, tariffs, staff roles)
 - [x] Booking form shows price breakdown from tariffs; "quoted on confirmation" when none
 - [ ] Phase 3: driver document uploads (private), payments (Razorpay), invoices, support tickets
-- [ ] Phase 4: Expo Android apps for customers and drivers (separate repo)
+- Android customer/driver development stopped by October 29 scope; no removal of existing resources authorised
 - [ ] Legal pages reviewed by a lawyer
 - [ ] Email owner on each new booking / quote request (blocked: needs a sender email domain the owner owns)
