@@ -9,9 +9,10 @@ import type { Database } from "@/integrations/supabase/types";
 type AuthCtx = { supabase: unknown; userId: string };
 
 async function rolesOf(context: AuthCtx): Promise<string[]> {
-  const sb = context.supabase as { from: (t: "user_roles") => { select: (c: string) => { eq: (k: string, v: string) => PromiseLike<{ data: { role: string }[] | null }> } } };
-  const { data } = await sb.from("user_roles").select("role").eq("user_id", context.userId);
-  return (data ?? []).map((r) => r.role);
+  const sb = context.supabase as { rpc: (name: "active_employee_roles") => PromiseLike<{ data: string[] | null; error: unknown }> };
+  const { data, error } = await sb.rpc("active_employee_roles");
+  if (error) throw new Error("Could not verify employee access");
+  return data ?? [];
 }
 
 async function requirePerm(context: AuthCtx, p: Permission) {

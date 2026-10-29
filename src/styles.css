@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -51,9 +51,9 @@
 }
 
 :root {
-  --radius: 0.875rem;
+  --radius: 0.5rem;
   /* Brand: #171717 ink, #292929 charcoal, #6B7280 grey, #F3F4F6 light, #E53935 red */
-  --background: oklch(1 0 0);
+  --background: oklch(0.985 0.002 264);
   --foreground: oklch(0.205 0 0);
   --ink: oklch(0.205 0 0);
   --ink-foreground: oklch(0.985 0 0);
@@ -102,12 +102,25 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: 0;
   }
 }
+
+.erp-workspace .rounded-2xl, .erp-workspace .rounded-xl { border-radius: var(--radius); }
+.erp-workspace .shadow-card { box-shadow: none; }
+.erp-workspace input, .erp-workspace select { min-height: 38px; }
+.erp-workspace table thead { background: var(--muted); }
+.erp-workspace table th { font-size: 11px; }
+.erp-workspace table td { border-bottom: 1px solid var(--border); }
+.erp-workspace { min-height: 100dvh; }
+.concierge-form label { font-size: 12px; }
+.concierge-form input, .concierge-form select { min-height: 46px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
 @utility shadow-card {
   box-shadow: var(--shadow-card);
