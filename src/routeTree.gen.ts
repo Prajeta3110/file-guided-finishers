@@ -33,6 +33,7 @@ import { Route as DriverLoginRouteImport } from './routes/driver.login'
 import { Route as EmployeeLoginRouteImport } from './routes/employee.login'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AuthenticatedDriverPortalRouteImport } from './routes/_authenticated/driver.portal'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff.index'
 import { Route as AuthenticatedStaffActionsRouteImport } from './routes/_authenticated/staff.actions'
 import { Route as AuthenticatedStaffAnalyticsRouteImport } from './routes/_authenticated/staff.analytics'
@@ -163,6 +164,12 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDriverPortalRoute =
+  AuthenticatedDriverPortalRouteImport.update({
+    id: '/driver/portal',
+    path: '/driver/portal',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -245,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
   '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/crm': typeof AuthenticatedStaffCrmRoute
@@ -279,6 +287,7 @@ export interface FileRoutesByTo {
   '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
   '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/crm': typeof AuthenticatedStaffCrmRoute
@@ -316,6 +325,7 @@ export interface FileRoutesById {
   '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/_authenticated/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/_authenticated/staff/actions': typeof AuthenticatedStaffActionsRoute
   '/_authenticated/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/_authenticated/staff/crm': typeof AuthenticatedStaffCrmRoute
@@ -353,6 +363,7 @@ export interface FileRouteTypes {
     | '/employee/login'
     | '/services/$slug'
     | '/services/'
+    | '/driver/portal'
     | '/staff/actions'
     | '/staff/analytics'
     | '/staff/crm'
@@ -387,6 +398,7 @@ export interface FileRouteTypes {
     | '/employee/login'
     | '/services/$slug'
     | '/services'
+    | '/driver/portal'
     | '/staff/actions'
     | '/staff/analytics'
     | '/staff/crm'
@@ -423,6 +435,7 @@ export interface FileRouteTypes {
     | '/employee/login'
     | '/services/$slug'
     | '/services/'
+    | '/_authenticated/driver/portal'
     | '/_authenticated/staff/actions'
     | '/_authenticated/staff/analytics'
     | '/_authenticated/staff/crm'
@@ -631,6 +644,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/driver/portal': {
+      id: '/_authenticated/driver/portal'
+      path: '/driver/portal'
+      fullPath: '/driver/portal'
+      preLoaderRoute: typeof AuthenticatedDriverPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/staff/': {
       id: '/_authenticated/staff/'
       path: '/'
@@ -734,11 +754,13 @@ const AuthenticatedStaffRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRouteWithChildren
+  AuthenticatedDriverPortalRoute: typeof AuthenticatedDriverPortalRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRouteWithChildren,
+  AuthenticatedDriverPortalRoute: AuthenticatedDriverPortalRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
