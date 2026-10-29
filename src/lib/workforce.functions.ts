@@ -25,9 +25,16 @@ async function staffDB(context: Ctx) {
 async function scopedIds(context: Ctx, db: SupabaseClient<Database>, self: Awaited<ReturnType<typeof access>>["self"], company: boolean) {
   if (company) return null;
   if (!self) return [];
-  const { data, error } = await db.from("employees").select("id").eq("manager_id", self.id);
-  if (error) throw new Error("Could not read reporting team");
-  return [self.id, ...(data ?? []).map(e=>e.id)];
+  // Include the full reporting chain (direct and indirect reports); hierarchy cycles are blocked by a DB trigger.
+  const ids = new Set<string>([self.id]);
+  let frontier = [self.id];
+  for (let depth = 0; frontier.length && depth < 20; depth++) {
+    const { data, error } = await db.from("employees").select("id").in("manager_id", frontier);
+    if (error) throw new Error("Could not read reporting team");
+    frontier = (data ?? []).map(e => e.id).filter(id => !ids.has(id));
+    frontier.forEach(id => ids.add(id));
+  }
+  return [...ids];
 }
 export const getWorkforce = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { db, roles, self } = await staffDB(context);
