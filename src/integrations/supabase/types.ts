@@ -14,6 +14,47 @@ export type Database = {
   }
   public: {
     Tables: {
+      booking_bills: {
+        Row: {
+          approved_by: string
+          booking_id: string
+          created_at: string
+          id: string
+          lines: Json
+          status: string
+          total_paise: number
+          version: number
+        }
+        Insert: {
+          approved_by: string
+          booking_id: string
+          created_at?: string
+          id?: string
+          lines: Json
+          status?: string
+          total_paise: number
+          version: number
+        }
+        Update: {
+          approved_by?: string
+          booking_id?: string
+          created_at?: string
+          id?: string
+          lines?: Json
+          status?: string
+          total_paise?: number
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_bills_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       booking_events: {
         Row: {
           actor: string | null
@@ -92,6 +133,7 @@ export type Database = {
       }
       bookings: {
         Row: {
+          advance_required: boolean
           city: string
           created_at: string
           customer_name: string
@@ -115,6 +157,7 @@ export type Database = {
           vehicle_type: string | null
         }
         Insert: {
+          advance_required?: boolean
           city: string
           created_at?: string
           customer_name: string
@@ -138,6 +181,7 @@ export type Database = {
           vehicle_type?: string | null
         }
         Update: {
+          advance_required?: boolean
           city?: string
           created_at?: string
           customer_name?: string
@@ -166,6 +210,62 @@ export type Database = {
             columns: ["driver_id"]
             isOneToOne: false
             referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_expenses: {
+        Row: {
+          amount_paise: number
+          booking_id: string | null
+          category: string
+          city: string
+          classification: string
+          created_at: string
+          created_by: string
+          description: string
+          evidence_reference: string
+          expense_date: string
+          id: string
+          payment_state: string
+          service_slug: string
+        }
+        Insert: {
+          amount_paise: number
+          booking_id?: string | null
+          category: string
+          city?: string
+          classification: string
+          created_at?: string
+          created_by: string
+          description: string
+          evidence_reference: string
+          expense_date: string
+          id?: string
+          payment_state?: string
+          service_slug?: string
+        }
+        Update: {
+          amount_paise?: number
+          booking_id?: string | null
+          category?: string
+          city?: string
+          classification?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          evidence_reference?: string
+          expense_date?: string
+          id?: string
+          payment_state?: string
+          service_slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_expenses_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
             referencedColumns: ["id"]
           },
         ]
@@ -316,6 +416,159 @@ export type Database = {
           },
         ]
       }
+      erp_actions: {
+        Row: {
+          assignee: string
+          assumptions: string
+          created_at: string
+          created_by: string
+          deadline: string | null
+          department: string
+          evidence: string
+          id: string
+          outcome: string
+          priority: string
+          reporting_from: string
+          reporting_to: string
+          status: string
+          success_metric: string
+          title: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          assignee?: string
+          assumptions?: string
+          created_at?: string
+          created_by: string
+          deadline?: string | null
+          department?: string
+          evidence: string
+          id?: string
+          outcome?: string
+          priority?: string
+          reporting_from: string
+          reporting_to: string
+          status?: string
+          success_metric: string
+          title: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          assignee?: string
+          assumptions?: string
+          created_at?: string
+          created_by?: string
+          deadline?: string | null
+          department?: string
+          evidence?: string
+          id?: string
+          outcome?: string
+          priority?: string
+          reporting_from?: string
+          reporting_to?: string
+          status?: string
+          success_metric?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: []
+      }
+      erp_audit: {
+        Row: {
+          actor: string | null
+          created_at: string
+          entity: string
+          entity_id: string
+          id: string
+          operation: string
+          snapshot: Json
+        }
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          entity: string
+          entity_id: string
+          id?: string
+          operation: string
+          snapshot: Json
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          id?: string
+          operation?: string
+          snapshot?: Json
+        }
+        Relationships: []
+      }
+      payment_transactions: {
+        Row: {
+          amount_paise: number
+          bill_id: string
+          booking_id: string
+          created_at: string
+          currency: string
+          id: string
+          kind: string
+          provider: string
+          provider_reference: string
+          settled_at: string | null
+          settlement_reference: string | null
+          status: string
+          verified_at: string | null
+        }
+        Insert: {
+          amount_paise: number
+          bill_id: string
+          booking_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          kind: string
+          provider: string
+          provider_reference: string
+          settled_at?: string | null
+          settlement_reference?: string | null
+          status: string
+          verified_at?: string | null
+        }
+        Update: {
+          amount_paise?: number
+          bill_id?: string
+          booking_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          kind?: string
+          provider?: string
+          provider_reference?: string
+          settled_at?: string | null
+          settlement_reference?: string | null
+          status?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_transactions_bill_id_fkey"
+            columns: ["bill_id"]
+            isOneToOne: false
+            referencedRelation: "booking_bills"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_transactions_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quote_requests: {
         Row: {
           city: string
@@ -360,6 +613,65 @@ export type Database = {
           status?: string
         }
         Relationships: []
+      }
+      support_cases: {
+        Row: {
+          assignee: string
+          booking_id: string | null
+          created_at: string
+          created_by: string
+          customer_name: string
+          customer_phone: string
+          details: string
+          id: string
+          kind: string
+          resolution: string
+          status: string
+          subject: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          assignee?: string
+          booking_id?: string | null
+          created_at?: string
+          created_by: string
+          customer_name: string
+          customer_phone: string
+          details: string
+          id?: string
+          kind: string
+          resolution?: string
+          status?: string
+          subject: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          assignee?: string
+          booking_id?: string | null
+          created_at?: string
+          created_by?: string
+          customer_name?: string
+          customer_phone?: string
+          details?: string
+          id?: string
+          kind?: string
+          resolution?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_cases_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tariffs: {
         Row: {
@@ -426,6 +738,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_booking_bill: {
+        Args: { p_actor: string; p_booking: string; p_lines: Json }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
