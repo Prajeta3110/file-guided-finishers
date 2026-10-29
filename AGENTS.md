@@ -23,3 +23,4 @@
 - Web ERP extensions use erp.functions.ts with the existing permission map; finance amounts use integer paise and approved service bill versions, because estimates and client payment flags are not accounting evidence.
 - New bookings require a database-enforced verified advance before driver-dependent statuses; existing bookings keep an explicit exemption for backwards compatibility.
 - ERP action, expense, bill and support writes are audited by database triggers; scenario calculations are pure and cannot mutate live financial records.
+- Razorpay checkout uses reference-and-phone authorization, approved bills and one active server-reserved order per booking; captured API-verified payments are recorded atomically and idempotently, never from client flags, to prevent duplicate collections and preserve the advance guard.

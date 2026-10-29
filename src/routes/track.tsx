@@ -10,6 +10,7 @@ import { trackSchema } from "@/lib/forms";
 import { trackReference } from "@/lib/forms.functions";
 import { BOOKING_STATUS_LABEL, getService } from "@/lib/site";
 import { seo } from "@/lib/seo";
+import { BookingPayment } from "@/components/site/BookingPayment";
 
 export const Route = createFileRoute("/track")({
   head: () => seo("Track Booking", "Check the status of your Prajeta booking, quote request or driver application."),
@@ -23,6 +24,7 @@ function Track() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<Result | undefined>();
   const [loading, setLoading] = useState(false);
+  const [phone, setPhone] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +32,7 @@ function Track() {
     if (!parsed.success) return setErrors(fieldErrors(parsed.error.issues));
     setErrors({});
     setLoading(true);
-    try { setResult(await track({ data: parsed.data })); } finally { setLoading(false); }
+    try { setResult(await track({ data: parsed.data })); setPhone(parsed.data.phone); } catch { setErrors({ reference: "Could not check this reference. Please try again." }); } finally { setLoading(false); }
   }
 
   return (
@@ -59,6 +61,7 @@ function Track() {
                 <dt className="text-muted-foreground">Payment</dt><dd className="capitalize">{result.payment_status.toLowerCase()}</dd>
               </>)}
             </dl>
+            {result.kind === "booking" && <BookingPayment reference={result.reference} phone={phone} />}
           </div>
         )}
       </Section>

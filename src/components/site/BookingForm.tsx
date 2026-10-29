@@ -62,7 +62,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
   if (reference)
     return (
       <Confirmation title="Booking request received" reference={reference}>
-        This is an enquiry, not a confirmed booking. Our team will confirm availability and the fare. A verified 40% advance is mandatory before driver assignment or booking confirmation; online payment is not available yet.
+        This is an enquiry, not a confirmed booking. Our team will confirm availability and approve the fare. Pay the mandatory 40% advance through Razorpay on the tracking page once your service bill is approved.
         Keep this reference to <Link to="/track" className="font-semibold text-primary underline">track your booking</Link>.
       </Confirmation>
     );
@@ -128,7 +128,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
           </p>
         )}
       </div>
-      <p className="text-sm text-muted-foreground">A mandatory 40% advance applies to the confirmed fare. Submitting this request does not confirm a booking. Online payments are awaiting gateway setup.</p>
+      <p className="text-sm text-muted-foreground">A verified 40% advance applies to the approved fare before booking confirmation. Pay through Razorpay from your booking tracking page after our team approves the service bill.</p>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="accept_terms" className="mt-1 accent-primary" />
         <span>I agree to the <Link to="/terms" className="underline">Terms</Link> and <Link to="/cancellation-policy" className="underline">Cancellation Policy</Link>.</span>
