@@ -16,9 +16,9 @@ const NAV = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">P</span>
-      {SITE.name}
+    <Link to="/" className="flex items-center gap-2 font-display text-xl font-extrabold">
+      <span className="grid h-8 w-8 place-items-center rounded-md bg-ink text-ink-foreground"><ShieldCheck className="h-5 w-5"/></span>
+      <span>{SITE.name.toUpperCase()}<span className="block text-[9px] font-medium text-muted-foreground">DRIVER SERVICES</span></span>
     </Link>
   );
 }
@@ -36,12 +36,12 @@ function useSignedIn() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const signedIn = useSignedIn();
-  const account = signedIn ? { to: "/account" as const, label: "My bookings" } : { to: "/auth" as const, label: "Sign in" };
+  const account = signedIn ? { to: "/account" as const, label: "My bookings" } : { to: "/customer/login" as const, label: "Customer login" };
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between">
         <Logo />
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-4 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -53,23 +53,23 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <Button asChild variant="ghost" size="sm">
             <Link to={account.to}>{account.label}</Link>
           </Button>
           <Button asChild variant="ghost" size="sm">
-            <Link to="/become-a-driver">Become a Driver</Link>
+            <Link to="/driver/login">Driver login</Link>
           </Button>
           <Button asChild size="sm">
             <Link to="/book">Find a Driver</Link>
           </Button>
         </div>
-        <Button variant="ghost" size="icon" className="min-h-11 min-w-11 md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Button variant="ghost" size="icon" className="min-h-11 min-w-11 xl:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </Button>
       </div>
       {open && (
-        <div className="border-t md:hidden">
+        <div className="border-t xl:hidden">
           <div className="container-page flex flex-col gap-1 py-3">
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 font-medium hover:bg-muted">
@@ -77,6 +77,8 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link to={account.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 font-medium hover:bg-muted">{account.label}</Link>
+            <Link to="/driver/login" onClick={()=>setOpen(false)} className="px-2 py-2 font-medium">Driver login</Link>
+            <Link to="/employee/login" onClick={()=>setOpen(false)} className="px-2 py-2 font-medium">Employee login</Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button asChild variant="outline"><Link to="/become-a-driver" onClick={() => setOpen(false)}>Become a Driver</Link></Button>
               <Button asChild><Link to="/book" onClick={() => setOpen(false)}>Find a Driver</Link></Button>
@@ -110,6 +112,9 @@ export function SiteFooter() {
           <Link to="/become-a-driver">Become a Driver</Link>
           <Link to="/corporate">Corporate Enquiry</Link>
           <Link to="/track">Track Booking</Link>
+          <Link to="/customer/login">Customer Login</Link>
+          <Link to="/driver/login">Driver Login</Link>
+          <Link to="/employee/login">Employee Login</Link>
         </FooterCol>
         <FooterCol title="Legal & contact">
           <Link to="/privacy">Privacy Policy</Link>

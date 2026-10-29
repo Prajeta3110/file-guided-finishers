@@ -7,9 +7,11 @@ import { ServiceGrid } from "@/components/site/ServiceGrid";
 import { SITE, STATES_NOTE, whatsappHref } from "@/lib/site";
 import { FAQS, seo } from "@/lib/seo";
 import hero from "@/assets/hero-driver.jpg";
+import chauffeur from "@/assets/chauffeur-reference.asset.json";
+import { BookingForm } from "@/components/site/BookingForm";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("Find a Trusted Driver, Wherever You Need One", "Prajeta connects you with verified professional drivers for your own car — hourly, full-day, night, outstation, monthly and corporate, across India."),
+  head: () => ({...seo("Prajeta — Chauffeurs for Your Own Vehicle", "Book professional drivers for your own car across India. Hourly, full-day, night, outstation and monthly services."),meta:[...seo("Prajeta — Chauffeurs for Your Own Vehicle", "Book professional drivers for your own car across India. Hourly, full-day, night, outstation and monthly services.").meta,{property:"og:image",content:chauffeur.url},{name:"twitter:image",content:chauffeur.url}]}),
   component: Index,
 });
 
@@ -18,14 +20,14 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        <img src={hero} alt="Illustrative image of a uniformed professional driver beside a car" width={1600} height={1008} className="absolute inset-0 h-full w-full object-cover object-right" />
+        <img src={chauffeur.url} alt="Illustrative professional chauffeur opening a car door" width={1376} height={768} className="absolute inset-0 h-full w-full object-cover object-right" />
         <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="container-page relative py-24 md:py-36">
+        <div className="container-page relative py-12 md:py-20">
           <div className="inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-medium">
             <ShieldCheck className="h-4 w-4 text-primary" /> Manually verified driver partners
           </div>
-          <h1 className="mt-5 max-w-2xl text-4xl font-extrabold leading-tight md:text-6xl">
-            Find a Trusted Driver, <span className="text-primary">Wherever You Need One.</span>
+          <h1 className="mt-5 max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">
+            Chauffeurs for Your Own Vehicle
           </h1>
           <p className="mt-5 max-w-xl text-lg opacity-80">
             Professional drivers for your own car — by the hour, for the day, overnight, outstation or on a monthly contract.
@@ -38,10 +40,7 @@ function Index() {
         </div>
       </section>
 
-      <Section>
-        <Heading eyebrow="Services" title="A driver for every kind of journey" />
-        <div className="mt-10"><ServiceGrid /></div>
-      </Section>
+      <section className="container-page grid items-start gap-8 py-8 lg:grid-cols-[1fr_1.15fr]"><div><div className="flex items-center justify-between gap-4"><h2 className="text-lg font-extrabold uppercase">Service categories</h2><Link to="/services" className="text-xs font-semibold text-primary">All services →</Link></div><div className="mt-5 grid grid-cols-2 gap-3">{SERVICES.filter(s=>["hourly-driver","outstation-driver","night-driver","monthly-driver"].includes(s.slug)).map((s,i)=><Link key={s.slug} to="/services/$slug" params={{slug:s.slug}} className={`flex min-h-40 flex-col justify-between rounded-lg border bg-card p-4 ${i===0?'border-primary bg-accent':''}`}><span className="grid h-8 w-8 place-items-center rounded-md bg-muted"><CarFront className="h-4 w-4"/></span><div><h3 className="mt-4 text-base font-bold">{s.title}</h3><p className="mt-2 text-xs text-muted-foreground">{s.short}</p></div></Link>)}</div><div className="mt-5 grid grid-cols-3 gap-3">{[{icon:ShieldCheck,label:"Manual review"},{icon:CarFront,label:"Your own car"},{icon:MapPin,label:"PAN-India"}].map(x=><div key={x.label} className="bg-muted px-2 py-5 text-center"><x.icon className="mx-auto h-5 w-5"/><p className="mt-2 text-xs font-medium">{x.label}</p></div>)}</div><Button asChild variant="outline" className="mt-5"><Link to="/become-a-driver">Become a driver<ArrowRight/></Link></Button></div><div className="concierge-form min-w-0"><h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CarFront className="h-5 w-5 text-primary"/>Book a private chauffeur</h2><BookingForm/></div></section>
 
       <section className="bg-muted">
         <Section>
@@ -104,17 +103,6 @@ function Index() {
         </Section>
       </section>
 
-      <Section>
-        <Heading eyebrow="Testimonials" title="What customers say" />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="rounded-2xl border border-dashed p-6 text-sm text-muted-foreground">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">Placeholder</div>
-              Customer reviews will appear here once real bookings are completed.
-            </div>
-          ))}
-        </div>
-      </Section>
 
       <section className="bg-muted">
         <Section className="grid gap-10 md:grid-cols-[1fr_1.5fr]">
