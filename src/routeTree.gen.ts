@@ -39,6 +39,7 @@ import { Route as AuthenticatedStaffActionsRouteImport } from './routes/_authent
 import { Route as AuthenticatedStaffAnalyticsRouteImport } from './routes/_authenticated/staff.analytics'
 import { Route as AuthenticatedStaffCrmRouteImport } from './routes/_authenticated/staff.crm'
 import { Route as AuthenticatedStaffDriversRouteImport } from './routes/_authenticated/staff.drivers'
+import { Route as AuthenticatedStaffEmployeesRouteImport } from './routes/_authenticated/staff.employees'
 import { Route as AuthenticatedStaffFinanceRouteImport } from './routes/_authenticated/staff.finance'
 import { Route as AuthenticatedStaffQuotesRouteImport } from './routes/_authenticated/staff.quotes'
 import { Route as AuthenticatedStaffTariffsRouteImport } from './routes/_authenticated/staff.tariffs'
@@ -198,6 +199,12 @@ const AuthenticatedStaffDriversRoute =
     path: '/drivers',
     getParentRoute: () => AuthenticatedStaffRoute,
   } as any)
+const AuthenticatedStaffEmployeesRoute =
+  AuthenticatedStaffEmployeesRouteImport.update({
+    id: '/employees',
+    path: '/employees',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
 const AuthenticatedStaffFinanceRoute =
   AuthenticatedStaffFinanceRouteImport.update({
     id: '/finance',
@@ -257,6 +264,7 @@ export interface FileRoutesByFullPath {
   '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/crm': typeof AuthenticatedStaffCrmRoute
   '/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/staff/employees': typeof AuthenticatedStaffEmployeesRoute
   '/staff/finance': typeof AuthenticatedStaffFinanceRoute
   '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
@@ -292,6 +300,7 @@ export interface FileRoutesByTo {
   '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/crm': typeof AuthenticatedStaffCrmRoute
   '/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/staff/employees': typeof AuthenticatedStaffEmployeesRoute
   '/staff/finance': typeof AuthenticatedStaffFinanceRoute
   '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
@@ -330,6 +339,7 @@ export interface FileRoutesById {
   '/_authenticated/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/_authenticated/staff/crm': typeof AuthenticatedStaffCrmRoute
   '/_authenticated/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/_authenticated/staff/employees': typeof AuthenticatedStaffEmployeesRoute
   '/_authenticated/staff/finance': typeof AuthenticatedStaffFinanceRoute
   '/_authenticated/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/_authenticated/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
     | '/staff/analytics'
     | '/staff/crm'
     | '/staff/drivers'
+    | '/staff/employees'
     | '/staff/finance'
     | '/staff/quotes'
     | '/staff/tariffs'
@@ -403,6 +414,7 @@ export interface FileRouteTypes {
     | '/staff/analytics'
     | '/staff/crm'
     | '/staff/drivers'
+    | '/staff/employees'
     | '/staff/finance'
     | '/staff/quotes'
     | '/staff/tariffs'
@@ -440,6 +452,7 @@ export interface FileRouteTypes {
     | '/_authenticated/staff/analytics'
     | '/_authenticated/staff/crm'
     | '/_authenticated/staff/drivers'
+    | '/_authenticated/staff/employees'
     | '/_authenticated/staff/finance'
     | '/_authenticated/staff/quotes'
     | '/_authenticated/staff/tariffs'
@@ -686,6 +699,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffDriversRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
+    '/_authenticated/staff/employees': {
+      id: '/_authenticated/staff/employees'
+      path: '/employees'
+      fullPath: '/staff/employees'
+      preLoaderRoute: typeof AuthenticatedStaffEmployeesRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
+    }
     '/_authenticated/staff/finance': {
       id: '/_authenticated/staff/finance'
       path: '/finance'
@@ -729,6 +749,7 @@ interface AuthenticatedStaffRouteChildren {
   AuthenticatedStaffAnalyticsRoute: typeof AuthenticatedStaffAnalyticsRoute
   AuthenticatedStaffCrmRoute: typeof AuthenticatedStaffCrmRoute
   AuthenticatedStaffDriversRoute: typeof AuthenticatedStaffDriversRoute
+  AuthenticatedStaffEmployeesRoute: typeof AuthenticatedStaffEmployeesRoute
   AuthenticatedStaffFinanceRoute: typeof AuthenticatedStaffFinanceRoute
   AuthenticatedStaffQuotesRoute: typeof AuthenticatedStaffQuotesRoute
   AuthenticatedStaffTariffsRoute: typeof AuthenticatedStaffTariffsRoute
@@ -741,6 +762,7 @@ const AuthenticatedStaffRouteChildren: AuthenticatedStaffRouteChildren = {
   AuthenticatedStaffAnalyticsRoute: AuthenticatedStaffAnalyticsRoute,
   AuthenticatedStaffCrmRoute: AuthenticatedStaffCrmRoute,
   AuthenticatedStaffDriversRoute: AuthenticatedStaffDriversRoute,
+  AuthenticatedStaffEmployeesRoute: AuthenticatedStaffEmployeesRoute,
   AuthenticatedStaffFinanceRoute: AuthenticatedStaffFinanceRoute,
   AuthenticatedStaffQuotesRoute: AuthenticatedStaffQuotesRoute,
   AuthenticatedStaffTariffsRoute: AuthenticatedStaffTariffsRoute,
