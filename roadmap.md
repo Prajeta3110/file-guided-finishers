@@ -5,7 +5,8 @@
 - [x] Customers/support workspace with contact-group history, enquiry views, auditable complaint/incident cases
 - [x] Atomic booking updates/events and new-booking 40% advance guard; existing bookings explicitly exempt; uncapped staff booking reads and operational queues
 - [x] Signed-in tests: expense/action/support save and readback, owner finance view, service bill PDF, unpaid assignment rejection; 35 automated tests passed; temporary records cleaned
-- [ ] Razorpay customer checkout, signature/capture verification and idempotent callbacks; mandatory verified 40% advance and ERP balance tracking (approved; credentials needed)
+- [x] Razorpay customer checkout, signature/capture verification and idempotent callbacks; mandatory verified 40% advance and ERP balance tracking; credentials securely saved; 39 tests pass, customer privacy/phone layout and signed-in ERP checked; temporary records removed
+- [ ] Complete a Razorpay test payment and verify webhook delivery (blocked: confirmed test-mode account and Razorpay webhook configuration; no payment was charged)
 - [ ] Gateway refunds and settlement reconciliation (outside current checkout request; provider and accounting setup needed)
 - [ ] Legal invoice settings and numbered immutable tax invoices/credit notes (blocked: legal business identity, full billing address and applicable tax registration/treatment)
 - [ ] Full receivables/payables, payouts, accounting recognition, profit/budget/forecast reports (blocked: payment integration and business accounting/cost/payout policies)
@@ -18,7 +19,7 @@
 - [x] Phase 2: customer & staff sign-in, staff dashboard (bookings status + driver assignment, driver approvals, tariffs, staff roles)
 - [x] Booking form shows price breakdown from tariffs; "quoted on confirmation" when none
 - [x] Support tickets/cases
-- [ ] Phase 3 remaining: private driver documents, approved gateway, legal invoices
+- [ ] Phase 3 remaining: private driver documents, gateway acceptance check, legal invoices
 - Android customer/driver development stopped by October 29 scope; no removal of existing resources authorised
 - [ ] Legal pages reviewed by a lawyer
 - [ ] Email owner on each new booking / quote request (blocked: needs a sender email domain the owner owns)
