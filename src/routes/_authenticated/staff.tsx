@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccess } from "@/lib/use-access";
 import { ROLE_LABEL, type Permission, type Role } from "@/lib/permissions";
-import { BarChart3, CalendarDays, CarFront, Coins, Users, FileText, LogOut } from "lucide-react";
+import { BarChart3, CalendarDays, CarFront, Coins, Users, FileText, LogOut, ListChecks, LifeBuoy, Wallet } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/staff")({
   head: () => ({
@@ -21,8 +21,11 @@ export const Route = createFileRoute("/_authenticated/staff")({
   component: StaffLayout,
 });
 
-const TABS: { to: "/staff" | "/staff/analytics" | "/staff/quotes" | "/staff/drivers" | "/staff/tariffs" | "/staff/team"; label: string; perm: Permission; icon: typeof BarChart3 }[] = [
+const TABS: { to: "/staff" | "/staff/analytics" | "/staff/quotes" | "/staff/drivers" | "/staff/tariffs" | "/staff/team" | "/staff/finance" | "/staff/actions" | "/staff/crm"; label: string; perm: Permission; icon: typeof BarChart3 }[] = [
   { to: "/staff/analytics", label: "Owner overview", perm: "analytics.view", icon: BarChart3 },
+  { to: "/staff/actions", label: "Action register", perm: "analytics.view", icon: ListChecks },
+  { to: "/staff/finance", label: "Finance & billing", perm: "finance.view", icon: Wallet },
+  { to: "/staff/crm", label: "Customers & support", perm: "support.manage", icon: LifeBuoy },
   { to: "/staff", label: "Bookings", perm: "bookings.view", icon: CalendarDays },
   { to: "/staff/quotes", label: "Quote enquiries", perm: "analytics.view", icon: FileText },
   { to: "/staff/drivers", label: "Drivers", perm: "drivers.manage", icon: CarFront },

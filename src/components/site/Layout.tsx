@@ -7,6 +7,7 @@ import { SITE, SERVICES, PLACEHOLDER, whatsappHref } from "@/lib/site";
 
 const NAV = [
   { to: "/services", label: "Services" },
+  { to: "/service-areas", label: "Service areas" },
   { to: "/safety", label: "Safety" },
   { to: "/corporate", label: "Corporate" },
   { to: "/track", label: "Track" },
@@ -63,9 +64,9 @@ export function SiteHeader() {
             <Link to="/book">Find a Driver</Link>
           </Button>
         </div>
-        <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
+        <Button variant="ghost" size="icon" className="min-h-11 min-w-11 md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
-        </button>
+        </Button>
       </div>
       {open && (
         <div className="border-t md:hidden">
@@ -103,6 +104,7 @@ export function SiteFooter() {
         </FooterCol>
         <FooterCol title="Company">
           <Link to="/about">About Us</Link>
+          <Link to="/service-areas">Service Areas</Link>
           <Link to="/safety">Safety & Verification</Link>
           <Link to="/faqs">FAQs</Link>
           <Link to="/become-a-driver">Become a Driver</Link>
