@@ -749,6 +749,18 @@ export type Database = {
         }
         Returns: boolean
       }
+      update_booking_atomic: {
+        Args: {
+          p_actor: string
+          p_driver: string
+          p_expected_driver: string
+          p_expected_status: string
+          p_id: string
+          p_note: string
+          p_status: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role:
