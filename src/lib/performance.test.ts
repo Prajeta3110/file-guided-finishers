@@ -10,4 +10,5 @@ describe("performance review rules",()=>{
   it("independent authorized reviewer cannot approve their own creation or review",()=>{expect(canApproveReview("owner","owner","subject",null,true)).toBe(false);expect(canApproveReview("subject","creator","subject",null,true)).toBe(false);expect(canApproveReview("manager","creator","subject","manager",false)).toBe(true);expect(canApproveReview("unrelated","creator","subject","manager",false)).toBe(false);});
   it("owner business authority does not confer technical role administration",()=>{expect(can(["owner"],"analytics.view")).toBe(true);expect(can(["owner"],"employees.manage")).toBe(true);expect(can(["owner"],"team.manage")).toBe(false);expect(can(["finance"],"performance.manage")).toBe(false);});
   it("employee destinations respect functional role",()=>{expect(staffDestination(["finance"])).toBe("/staff/finance");expect(staffDestination(["verification"])).toBe("/staff/drivers");expect(staffDestination(["owner"])).toBe("/staff/analytics");});
+  it("rejects impossible reporting dates",()=>{expect(reviewSchema.safeParse({...review,period_from:"2026-02-31"}).success).toBe(false);});
 });
