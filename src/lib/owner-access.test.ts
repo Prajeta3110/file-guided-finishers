@@ -15,7 +15,7 @@ vi.mock("@/integrations/supabase/auth-middleware", () => ({ requireSupabaseAuth:
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from: mocks.adminRead } }));
 import { getOwnerAnalytics, listOwnerQuotes, updateOwnerQuote } from "./admin.functions";
 
-const context = { userId: "test-owner", supabase: { from: () => ({ select: () => ({ eq: async () => ({ data: mocks.roles.map(role => ({ role })) }) }) }) } };
+const context = { userId: "test-owner", supabase: { rpc: async () => ({ data: mocks.roles, error: null }) } };
 const invoke = (fn: unknown, data?: unknown) => (fn as (args: unknown) => Promise<unknown>)({ context, data });
 
 describe("owner endpoint permission enforcement", () => {

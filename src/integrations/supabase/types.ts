@@ -297,6 +297,35 @@ export type Database = {
         }
         Relationships: []
       }
+      driver_accounts: {
+        Row: {
+          created_at: string
+          created_by: string
+          driver_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          driver_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          driver_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_accounts_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: true
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       driver_applications: {
         Row: {
           availability: string | null
@@ -412,6 +441,180 @@ export type Database = {
             columns: ["application_id"]
             isOneToOne: true
             referencedRelation: "driver_applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_reviews: {
+        Row: {
+          created_at: string
+          created_by: string
+          employee_id: string
+          id: string
+          lines: Json
+          period_from: string
+          period_to: string
+          review_comments: string
+          reviewer_id: string | null
+          status: string
+          title: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          employee_id: string
+          id?: string
+          lines?: Json
+          period_from: string
+          period_to: string
+          review_comments?: string
+          reviewer_id?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          employee_id?: string
+          id?: string
+          lines?: Json
+          period_from?: string
+          period_to?: string
+          review_comments?: string
+          reviewer_id?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_reviews_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_tasks: {
+        Row: {
+          approved_by: string | null
+          created_at: string
+          created_by: string
+          deadline: string
+          department: string
+          employee_id: string
+          evidence: string
+          id: string
+          priority: string
+          review_comments: string
+          status: string
+          title: string
+          updated_at: string
+          updated_by: string
+        }
+        Insert: {
+          approved_by?: string | null
+          created_at?: string
+          created_by: string
+          deadline: string
+          department?: string
+          employee_id: string
+          evidence?: string
+          id?: string
+          priority?: string
+          review_comments?: string
+          status?: string
+          title: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string
+          deadline?: string
+          department?: string
+          employee_id?: string
+          evidence?: string
+          id?: string
+          priority?: string
+          review_comments?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_tasks_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employees: {
+        Row: {
+          account_status: string
+          business_owner: boolean
+          created_at: string
+          created_by: string | null
+          department: string
+          designation: string
+          employee_code: string
+          employment_status: string
+          full_name: string
+          id: string
+          manager_id: string | null
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        Insert: {
+          account_status?: string
+          business_owner?: boolean
+          created_at?: string
+          created_by?: string | null
+          department?: string
+          designation?: string
+          employee_code: string
+          employment_status?: string
+          full_name: string
+          id?: string
+          manager_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          account_status?: string
+          business_owner?: boolean
+          created_at?: string
+          created_by?: string | null
+          department?: string
+          designation?: string
+          employee_code?: string
+          employment_status?: string
+          full_name?: string
+          id?: string
+          manager_id?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
             referencedColumns: ["id"]
           },
         ]
@@ -786,6 +989,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      active_employee_roles: {
+        Args: never
+        Returns: Database["public"]["Enums"]["app_role"][]
+      }
       approve_booking_bill: {
         Args: { p_actor: string; p_booking: string; p_lines: Json }
         Returns: string
@@ -826,6 +1033,7 @@ export type Database = {
         | "verification"
         | "support"
         | "finance"
+        | "owner"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -953,7 +1161,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "staff", "ops", "verification", "support", "finance"],
+      app_role: [
+        "admin",
+        "staff",
+        "ops",
+        "verification",
+        "support",
+        "finance",
+        "owner",
+      ],
     },
   },
 } as const

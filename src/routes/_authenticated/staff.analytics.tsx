@@ -12,6 +12,7 @@ import { istDay, toCsv } from "@/lib/owner-analytics";
 import { BOOKING_STATUS_LABEL, SERVICES } from "@/lib/site";
 import { seo } from "@/lib/seo";
 import { OwnerFinance } from "@/components/site/OwnerFinance";
+import { OwnerWorkforce } from "@/components/site/OwnerWorkforce";
 
 type Filters = { from: string; to: string; city: string };
 function defaultPeriod(days = 30): Filters {
@@ -137,7 +138,8 @@ function OwnerAnalyticsPage() {
     </section>
 
     <OwnerFinance from={filters.from} to={filters.to} />
-    <p className="text-xs text-muted-foreground">Updated {new Date(report.generatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST · Restricted to Super Admin accounts</p>
+    <OwnerWorkforce from={filters.from} to={filters.to} />
+    <p className="text-xs text-muted-foreground">Updated {new Date(report.generatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST · Restricted to authorized Owner and Super Admin accounts</p>
   </div>;
 }
 function Metric({ label, value, icon, detail, direction, accent = false }: { label: string; value: string; icon: ReactNode; detail: string; direction?: "up" | "down"; accent?: boolean }) {

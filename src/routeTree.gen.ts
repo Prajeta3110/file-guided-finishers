@@ -21,19 +21,25 @@ import { Route as CorporateRouteImport } from './routes/corporate'
 import { Route as DriverTermsRouteImport } from './routes/driver-terms'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
+import { Route as CustomerLoginRouteImport } from './routes/customer.login'
+import { Route as DriverLoginRouteImport } from './routes/driver.login'
+import { Route as EmployeeLoginRouteImport } from './routes/employee.login'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AuthenticatedDriverPortalRouteImport } from './routes/_authenticated/driver.portal'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff.index'
 import { Route as AuthenticatedStaffActionsRouteImport } from './routes/_authenticated/staff.actions'
 import { Route as AuthenticatedStaffAnalyticsRouteImport } from './routes/_authenticated/staff.analytics'
 import { Route as AuthenticatedStaffCrmRouteImport } from './routes/_authenticated/staff.crm'
 import { Route as AuthenticatedStaffDriversRouteImport } from './routes/_authenticated/staff.drivers'
+import { Route as AuthenticatedStaffEmployeesRouteImport } from './routes/_authenticated/staff.employees'
 import { Route as AuthenticatedStaffFinanceRouteImport } from './routes/_authenticated/staff.finance'
 import { Route as AuthenticatedStaffQuotesRouteImport } from './routes/_authenticated/staff.quotes'
 import { Route as AuthenticatedStaffTariffsRouteImport } from './routes/_authenticated/staff.tariffs'
@@ -99,6 +105,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SafetyRoute = SafetyRouteImport.update({
   id: '/safety',
   path: '/safety',
@@ -129,6 +140,21 @@ const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CustomerLoginRoute = CustomerLoginRouteImport.update({
+  id: '/customer/login',
+  path: '/customer/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriverLoginRoute = DriverLoginRouteImport.update({
+  id: '/driver/login',
+  path: '/driver/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployeeLoginRoute = EmployeeLoginRouteImport.update({
+  id: '/employee/login',
+  path: '/employee/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -139,6 +165,12 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDriverPortalRoute =
+  AuthenticatedDriverPortalRouteImport.update({
+    id: '/driver/portal',
+    path: '/driver/portal',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -165,6 +197,12 @@ const AuthenticatedStaffDriversRoute =
   AuthenticatedStaffDriversRouteImport.update({
     id: '/drivers',
     path: '/drivers',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffEmployeesRoute =
+  AuthenticatedStaffEmployeesRouteImport.update({
+    id: '/employees',
+    path: '/employees',
     getParentRoute: () => AuthenticatedStaffRoute,
   } as any)
 const AuthenticatedStaffFinanceRoute =
@@ -209,18 +247,24 @@ export interface FileRoutesByFullPath {
   '/driver-terms': typeof DriverTermsRoute
   '/faqs': typeof FaqsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
   '/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/customer/login': typeof CustomerLoginRoute
+  '/driver/login': typeof DriverLoginRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
   '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/crm': typeof AuthenticatedStaffCrmRoute
   '/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/staff/employees': typeof AuthenticatedStaffEmployeesRoute
   '/staff/finance': typeof AuthenticatedStaffFinanceRoute
   '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
@@ -240,17 +284,23 @@ export interface FileRoutesByTo {
   '/driver-terms': typeof DriverTermsRoute
   '/faqs': typeof FaqsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/customer/login': typeof CustomerLoginRoute
+  '/driver/login': typeof DriverLoginRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
   '/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/staff/crm': typeof AuthenticatedStaffCrmRoute
   '/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/staff/employees': typeof AuthenticatedStaffEmployeesRoute
   '/staff/finance': typeof AuthenticatedStaffFinanceRoute
   '/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
@@ -272,18 +322,24 @@ export interface FileRoutesById {
   '/driver-terms': typeof DriverTermsRoute
   '/faqs': typeof FaqsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/customer/login': typeof CustomerLoginRoute
+  '/driver/login': typeof DriverLoginRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/_authenticated/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/_authenticated/staff/actions': typeof AuthenticatedStaffActionsRoute
   '/_authenticated/staff/analytics': typeof AuthenticatedStaffAnalyticsRoute
   '/_authenticated/staff/crm': typeof AuthenticatedStaffCrmRoute
   '/_authenticated/staff/drivers': typeof AuthenticatedStaffDriversRoute
+  '/_authenticated/staff/employees': typeof AuthenticatedStaffEmployeesRoute
   '/_authenticated/staff/finance': typeof AuthenticatedStaffFinanceRoute
   '/_authenticated/staff/quotes': typeof AuthenticatedStaffQuotesRoute
   '/_authenticated/staff/tariffs': typeof AuthenticatedStaffTariffsRoute
@@ -305,18 +361,24 @@ export interface FileRouteTypes {
     | '/driver-terms'
     | '/faqs'
     | '/privacy'
+    | '/reset-password'
     | '/safety'
     | '/service-areas'
     | '/terms'
     | '/track'
     | '/account'
     | '/staff'
+    | '/customer/login'
+    | '/driver/login'
+    | '/employee/login'
     | '/services/$slug'
     | '/services/'
+    | '/driver/portal'
     | '/staff/actions'
     | '/staff/analytics'
     | '/staff/crm'
     | '/staff/drivers'
+    | '/staff/employees'
     | '/staff/finance'
     | '/staff/quotes'
     | '/staff/tariffs'
@@ -336,17 +398,23 @@ export interface FileRouteTypes {
     | '/driver-terms'
     | '/faqs'
     | '/privacy'
+    | '/reset-password'
     | '/safety'
     | '/service-areas'
     | '/terms'
     | '/track'
     | '/account'
+    | '/customer/login'
+    | '/driver/login'
+    | '/employee/login'
     | '/services/$slug'
     | '/services'
+    | '/driver/portal'
     | '/staff/actions'
     | '/staff/analytics'
     | '/staff/crm'
     | '/staff/drivers'
+    | '/staff/employees'
     | '/staff/finance'
     | '/staff/quotes'
     | '/staff/tariffs'
@@ -367,18 +435,24 @@ export interface FileRouteTypes {
     | '/driver-terms'
     | '/faqs'
     | '/privacy'
+    | '/reset-password'
     | '/safety'
     | '/service-areas'
     | '/terms'
     | '/track'
     | '/_authenticated/account'
     | '/_authenticated/staff'
+    | '/customer/login'
+    | '/driver/login'
+    | '/employee/login'
     | '/services/$slug'
     | '/services/'
+    | '/_authenticated/driver/portal'
     | '/_authenticated/staff/actions'
     | '/_authenticated/staff/analytics'
     | '/_authenticated/staff/crm'
     | '/_authenticated/staff/drivers'
+    | '/_authenticated/staff/employees'
     | '/_authenticated/staff/finance'
     | '/_authenticated/staff/quotes'
     | '/_authenticated/staff/tariffs'
@@ -400,10 +474,14 @@ export interface RootRouteChildren {
   DriverTermsRoute: typeof DriverTermsRoute
   FaqsRoute: typeof FaqsRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SafetyRoute: typeof SafetyRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
   TermsRoute: typeof TermsRoute
   TrackRoute: typeof TrackRoute
+  CustomerLoginRoute: typeof CustomerLoginRoute
+  DriverLoginRoute: typeof DriverLoginRoute
+  EmployeeLoginRoute: typeof EmployeeLoginRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
@@ -495,6 +573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/safety': {
       id: '/safety'
       path: '/safety'
@@ -537,6 +622,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/customer/login': {
+      id: '/customer/login'
+      path: '/customer/login'
+      fullPath: '/customer/login'
+      preLoaderRoute: typeof CustomerLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/driver/login': {
+      id: '/driver/login'
+      path: '/driver/login'
+      fullPath: '/driver/login'
+      preLoaderRoute: typeof DriverLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employee/login': {
+      id: '/employee/login'
+      path: '/employee/login'
+      fullPath: '/employee/login'
+      preLoaderRoute: typeof EmployeeLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -550,6 +656,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/$slug'
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/driver/portal': {
+      id: '/_authenticated/driver/portal'
+      path: '/driver/portal'
+      fullPath: '/driver/portal'
+      preLoaderRoute: typeof AuthenticatedDriverPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/staff/': {
       id: '/_authenticated/staff/'
@@ -584,6 +697,13 @@ declare module '@tanstack/react-router' {
       path: '/drivers'
       fullPath: '/staff/drivers'
       preLoaderRoute: typeof AuthenticatedStaffDriversRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
+    }
+    '/_authenticated/staff/employees': {
+      id: '/_authenticated/staff/employees'
+      path: '/employees'
+      fullPath: '/staff/employees'
+      preLoaderRoute: typeof AuthenticatedStaffEmployeesRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
     '/_authenticated/staff/finance': {
@@ -629,6 +749,7 @@ interface AuthenticatedStaffRouteChildren {
   AuthenticatedStaffAnalyticsRoute: typeof AuthenticatedStaffAnalyticsRoute
   AuthenticatedStaffCrmRoute: typeof AuthenticatedStaffCrmRoute
   AuthenticatedStaffDriversRoute: typeof AuthenticatedStaffDriversRoute
+  AuthenticatedStaffEmployeesRoute: typeof AuthenticatedStaffEmployeesRoute
   AuthenticatedStaffFinanceRoute: typeof AuthenticatedStaffFinanceRoute
   AuthenticatedStaffQuotesRoute: typeof AuthenticatedStaffQuotesRoute
   AuthenticatedStaffTariffsRoute: typeof AuthenticatedStaffTariffsRoute
@@ -641,6 +762,7 @@ const AuthenticatedStaffRouteChildren: AuthenticatedStaffRouteChildren = {
   AuthenticatedStaffAnalyticsRoute: AuthenticatedStaffAnalyticsRoute,
   AuthenticatedStaffCrmRoute: AuthenticatedStaffCrmRoute,
   AuthenticatedStaffDriversRoute: AuthenticatedStaffDriversRoute,
+  AuthenticatedStaffEmployeesRoute: AuthenticatedStaffEmployeesRoute,
   AuthenticatedStaffFinanceRoute: AuthenticatedStaffFinanceRoute,
   AuthenticatedStaffQuotesRoute: AuthenticatedStaffQuotesRoute,
   AuthenticatedStaffTariffsRoute: AuthenticatedStaffTariffsRoute,
@@ -654,11 +776,13 @@ const AuthenticatedStaffRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRouteWithChildren
+  AuthenticatedDriverPortalRoute: typeof AuthenticatedDriverPortalRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRouteWithChildren,
+  AuthenticatedDriverPortalRoute: AuthenticatedDriverPortalRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -677,10 +801,14 @@ const rootRouteChildren: RootRouteChildren = {
   DriverTermsRoute: DriverTermsRoute,
   FaqsRoute: FaqsRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SafetyRoute: SafetyRoute,
   ServiceAreasRoute: ServiceAreasRoute,
   TermsRoute: TermsRoute,
   TrackRoute: TrackRoute,
+  CustomerLoginRoute: CustomerLoginRoute,
+  DriverLoginRoute: DriverLoginRoute,
+  EmployeeLoginRoute: EmployeeLoginRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,

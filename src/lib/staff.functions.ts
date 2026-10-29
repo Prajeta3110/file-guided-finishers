@@ -6,9 +6,9 @@ import { can } from "./permissions";
 type Ctx = { supabase: unknown; userId: string };
 
 async function requireStaff(context: Ctx) {
-  const sb = context.supabase as { from: (t: "user_roles") => { select: (c: string) => { eq: (k: string, v: string) => PromiseLike<{ data: { role: string }[] | null }> } } };
-  const { data } = await sb.from("user_roles").select("role").eq("user_id", context.userId);
-  if (!can((data ?? []).map((r) => r.role), "bookings.manage")) throw new Error("Forbidden");
+  const sb = context.supabase as { rpc: (name: "active_employee_roles") => PromiseLike<{ data: string[] | null; error: unknown }> };
+  const { data, error } = await sb.rpc("active_employee_roles");
+  if (error || !can(data ?? [], "bookings.manage")) throw new Error("Forbidden");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
 }
