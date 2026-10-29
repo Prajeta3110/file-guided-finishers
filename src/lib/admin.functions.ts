@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { can, ROLES, type Permission } from "./permissions";
 import { checkTransition } from "./booking-state";
 import { buildOwnerAnalytics, type AnalyticsInput } from "./owner-analytics";
+import type { Database } from "@/integrations/supabase/types";
 
 type AuthCtx = { supabase: unknown; userId: string };
 
@@ -136,7 +137,9 @@ export const updateBooking = createServerFn({ method: "POST" })
     } else if (data.driverId && b.status === "AWAITING_ASSIGNMENT") {
       status = "ASSIGNED"; // assigning a driver moves the booking forward
     }
-    const { error } = await db.rpc("update_booking_atomic", { p_id: b.id, p_expected_status: b.status, p_expected_driver: b.driver_id ?? undefined, p_status: status, p_driver: driverId ?? undefined, p_actor: context.userId, p_note: data.note ?? (driverId !== b.driver_id ? "Driver changed" : "Status updated") });
+    // Postgres UUID parameters accept null; generated RPC types omit that nullability.
+    const args = { p_id: b.id, p_expected_status: b.status, p_expected_driver: b.driver_id, p_status: status, p_driver: driverId, p_actor: context.userId, p_note: data.note ?? (driverId !== b.driver_id ? "Driver changed" : "Status updated") };
+    const { error } = await db.rpc("update_booking_atomic", args as unknown as Database["public"]["Functions"]["update_booking_atomic"]["Args"]);
     if (error) return { ok: false as const, error: error.message.includes("advance") ? "The mandatory 40% advance must be verified before assignment or confirmation." : "Booking could not be updated. Refresh and try again." };
     return { ok: true as const };
   });
