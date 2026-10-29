@@ -5,7 +5,8 @@
 - [x] Customers/support workspace with contact-group history, enquiry views, auditable complaint/incident cases
 - [x] Atomic booking updates/events and new-booking 40% advance guard; existing bookings explicitly exempt; uncapped staff booking reads and operational queues
 - [x] Signed-in tests: expense/action/support save and readback, owner finance view, service bill PDF, unpaid assignment rejection; 35 automated tests passed; temporary records cleaned
-- [ ] Connect payment provider, checkout, verified callbacks, refunds and settlement reconciliation (blocked: explicit gateway approval and secure provider setup)
+- [ ] Razorpay customer checkout, signature/capture verification and idempotent callbacks; mandatory verified 40% advance and ERP balance tracking (approved; credentials needed)
+- [ ] Gateway refunds and settlement reconciliation (outside current checkout request; provider and accounting setup needed)
 - [ ] Legal invoice settings and numbered immutable tax invoices/credit notes (blocked: legal business identity, full billing address and applicable tax registration/treatment)
 - [ ] Full receivables/payables, payouts, accounting recognition, profit/budget/forecast reports (blocked: payment integration and business accounting/cost/payout policies)
 - [ ] Remaining comprehensive ERP: private driver documents, availability/service areas, richer corporate accounts/admin; complete remaining website/operational acceptance checks
