@@ -21,12 +21,16 @@ import { Route as CorporateRouteImport } from './routes/corporate'
 import { Route as DriverTermsRouteImport } from './routes/driver-terms'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
+import { Route as CustomerLoginRouteImport } from './routes/customer.login'
+import { Route as DriverLoginRouteImport } from './routes/driver.login'
+import { Route as EmployeeLoginRouteImport } from './routes/employee.login'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff.index'
@@ -99,6 +103,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SafetyRoute = SafetyRouteImport.update({
   id: '/safety',
   path: '/safety',
@@ -128,6 +137,21 @@ const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   id: '/staff',
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CustomerLoginRoute = CustomerLoginRouteImport.update({
+  id: '/customer/login',
+  path: '/customer/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriverLoginRoute = DriverLoginRouteImport.update({
+  id: '/driver/login',
+  path: '/driver/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmployeeLoginRoute = EmployeeLoginRouteImport.update({
+  id: '/employee/login',
+  path: '/employee/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
@@ -209,12 +233,16 @@ export interface FileRoutesByFullPath {
   '/driver-terms': typeof DriverTermsRoute
   '/faqs': typeof FaqsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
   '/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/customer/login': typeof CustomerLoginRoute
+  '/driver/login': typeof DriverLoginRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
@@ -240,11 +268,15 @@ export interface FileRoutesByTo {
   '/driver-terms': typeof DriverTermsRoute
   '/faqs': typeof FaqsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/customer/login': typeof CustomerLoginRoute
+  '/driver/login': typeof DriverLoginRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
@@ -272,12 +304,16 @@ export interface FileRoutesById {
   '/driver-terms': typeof DriverTermsRoute
   '/faqs': typeof FaqsRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/customer/login': typeof CustomerLoginRoute
+  '/driver/login': typeof DriverLoginRoute
+  '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
   '/_authenticated/staff/actions': typeof AuthenticatedStaffActionsRoute
@@ -305,12 +341,16 @@ export interface FileRouteTypes {
     | '/driver-terms'
     | '/faqs'
     | '/privacy'
+    | '/reset-password'
     | '/safety'
     | '/service-areas'
     | '/terms'
     | '/track'
     | '/account'
     | '/staff'
+    | '/customer/login'
+    | '/driver/login'
+    | '/employee/login'
     | '/services/$slug'
     | '/services/'
     | '/staff/actions'
@@ -336,11 +376,15 @@ export interface FileRouteTypes {
     | '/driver-terms'
     | '/faqs'
     | '/privacy'
+    | '/reset-password'
     | '/safety'
     | '/service-areas'
     | '/terms'
     | '/track'
     | '/account'
+    | '/customer/login'
+    | '/driver/login'
+    | '/employee/login'
     | '/services/$slug'
     | '/services'
     | '/staff/actions'
@@ -367,12 +411,16 @@ export interface FileRouteTypes {
     | '/driver-terms'
     | '/faqs'
     | '/privacy'
+    | '/reset-password'
     | '/safety'
     | '/service-areas'
     | '/terms'
     | '/track'
     | '/_authenticated/account'
     | '/_authenticated/staff'
+    | '/customer/login'
+    | '/driver/login'
+    | '/employee/login'
     | '/services/$slug'
     | '/services/'
     | '/_authenticated/staff/actions'
@@ -400,10 +448,14 @@ export interface RootRouteChildren {
   DriverTermsRoute: typeof DriverTermsRoute
   FaqsRoute: typeof FaqsRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SafetyRoute: typeof SafetyRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
   TermsRoute: typeof TermsRoute
   TrackRoute: typeof TrackRoute
+  CustomerLoginRoute: typeof CustomerLoginRoute
+  DriverLoginRoute: typeof DriverLoginRoute
+  EmployeeLoginRoute: typeof EmployeeLoginRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
@@ -495,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/safety': {
       id: '/safety'
       path: '/safety'
@@ -536,6 +595,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/staff'
       preLoaderRoute: typeof AuthenticatedStaffRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/customer/login': {
+      id: '/customer/login'
+      path: '/customer/login'
+      fullPath: '/customer/login'
+      preLoaderRoute: typeof CustomerLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/driver/login': {
+      id: '/driver/login'
+      path: '/driver/login'
+      fullPath: '/driver/login'
+      preLoaderRoute: typeof DriverLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/employee/login': {
+      id: '/employee/login'
+      path: '/employee/login'
+      fullPath: '/employee/login'
+      preLoaderRoute: typeof EmployeeLoginRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/services/': {
       id: '/services/'
@@ -677,10 +757,14 @@ const rootRouteChildren: RootRouteChildren = {
   DriverTermsRoute: DriverTermsRoute,
   FaqsRoute: FaqsRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SafetyRoute: SafetyRoute,
   ServiceAreasRoute: ServiceAreasRoute,
   TermsRoute: TermsRoute,
   TrackRoute: TrackRoute,
+  CustomerLoginRoute: CustomerLoginRoute,
+  DriverLoginRoute: DriverLoginRoute,
+  EmployeeLoginRoute: EmployeeLoginRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
