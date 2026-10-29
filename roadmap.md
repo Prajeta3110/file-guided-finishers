@@ -1,9 +1,11 @@
 # Prajeta roadmap
-- [ ] Apply uploaded Stitch reference design across website, customer web pages, driver portal and ERP while preserving integrations
-- [ ] Separate customer, driver and employee login entry points using existing authentication and role-aware destinations
-- [ ] Secure driver web portal with own profile/verification and assigned-booking access only
-- [ ] Employee directory, reporting hierarchy, configurable KRA/KPI reviews and audited approval/task delegation
-- [ ] Integrate authorized employee/department performance into owner BI; validate access and critical end-to-end flows
+- [x] Apply Stitch visual foundation: Inter tokens, supplied chauffeur photo, booking-first website and ERP sidebar; preserve workflows and omit fictional telemetry/ratings
+- [x] Separate customer, driver and employee web logins with shared identities, supported recovery and role-aware destinations
+- [x] Driver web portal: approved application-matched account links, own verification and assigned duties; signed-in UI link/readback verified and test records removed
+- [x] Employee directory/editing, direct reporting hierarchy, configurable employee KRA/KPI review lines, independent audited approvals and delegated tasks
+- [x] Owner employee/department review reporting with period filters, weighted scores and missing-data warnings; signed-in review and customer support save/readback verified
+- [ ] Remaining master-prompt scope: reusable role responsibility templates, configurable permission/approval matrices, deeper hierarchy views, automated ERP KPI measurements and private driver documents (needs responsibility/approval policies, measurement attribution and document-retention requirements)
+- [ ] Exact operational reference parity for telemetry, duty acceptance and earnings/payout panels (needs real GPS, acceptance and payout data/contracts; reference sample figures are not business records)
 - [x] Apply October 29 web-only scope; preserve existing shared resources; add service-area page and accessible browser menu
 - [x] Finance workspace: audited expenses, approved versioned service bills/PDFs, advance/balance calculation, verified-only transaction reporting and owner finance integration
 - [x] Owner action register with reporting evidence, responsibility, deadlines, status/outcomes; isolated cost/pricing simulations
