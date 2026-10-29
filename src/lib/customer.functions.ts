@@ -1,0 +1,14 @@
+import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { z } from "zod";
+export const getCustomerRecords=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+  const {supabaseAdmin:db}=await import("@/integrations/supabase/client.server");
+  const bookings=[];for(let offset=0;;offset+=1000){const r=await db.from("bookings").select("id,reference,customer_phone").eq("customer_user_id",context.userId).order("id").range(offset,offset+999);if(r.error)throw new Error("Could not load customer records");bookings.push(...r.data);if(r.data.length<1000)break;}
+  const ids=bookings.map(b=>b.id);if(!ids.length)return{bookings,bills:[],payments:[],support:[]};
+  const bills=[];const payments=[];const support=[];
+  for(let start=0;start<ids.length;start+=100){const batch=ids.slice(start,start+100);for(let offset=0;;offset+=1000){const r=await db.from("booking_bills").select("id,booking_id,version,lines,total_paise,created_at").in("booking_id",batch).eq("status","APPROVED").order("id").range(offset,offset+999);if(r.error)throw new Error("Could not load service bills");bills.push(...r.data);if(r.data.length<1000)break;}for(let offset=0;;offset+=1000){const r=await db.from("payment_transactions").select("id,booking_id,kind,status,amount_paise,verified_at").in("booking_id",batch).order("id").range(offset,offset+999);if(r.error)throw new Error("Could not load payments");payments.push(...r.data);if(r.data.length<1000)break;}for(let offset=0;;offset+=1000){const r=await db.from("support_cases").select("id,booking_id,subject,details,status,resolution,created_at").in("booking_id",batch).order("id").range(offset,offset+999);if(r.error)throw new Error("Could not load support cases");support.push(...r.data);if(r.data.length<1000)break;}}
+  return{bookings,bills,payments,support};
+});
+export const customerSupport=createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((d:unknown)=>z.object({booking_id:z.string().uuid(),subject:z.string().trim().min(3).max(150),details:z.string().trim().min(5).max(2000)}).parse(d)).handler(async({data,context})=>{
+  const {supabaseAdmin:db}=await import("@/integrations/supabase/client.server");const r=await db.from("bookings").select("customer_name,customer_phone").eq("id",data.booking_id).eq("customer_user_id",context.userId).single();if(!r.data||r.error)throw new Error("Booking does not belong to this account");const saved=await db.from("support_cases").insert({...data,...r.data,kind:"ENQUIRY",created_by:context.userId,updated_by:context.userId});if(saved.error)throw new Error("Could not submit support request");return{ok:true};
+});

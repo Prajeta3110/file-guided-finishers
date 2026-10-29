@@ -41,7 +41,7 @@ function StaffLayout() {
   async function signOut() {
     await qc.cancelQueries(); qc.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
+    navigate({ to: "/employee/login", replace: true });
   }
   return (
     <div className="erp-workspace grid bg-muted lg:grid-cols-[224px_minmax(0,1fr)]">
