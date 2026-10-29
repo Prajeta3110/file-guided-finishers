@@ -15,16 +15,16 @@ const BOOKABLE = SERVICES.filter((s) => s.flow === "booking");
 
 export function BookingForm({ defaultService }: { defaultService?: string }) {
   const submit = useServerFn(submitBooking);
-  const [service, setService] = useState(defaultService && BOOKABLE.some((s) => s.slug === defaultService) ? defaultService : BOOKABLE[0]!.slug);
+  const [service, setService] = useState(defaultService && BOOKABLE.some((s) => s.slug === defaultService) ? defaultService : BOOKABLE[0]?.slug ?? "hourly-driver");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
-  const svc = BOOKABLE.find((s) => s.slug === service)!;
-  const needsDestination = svc.tripType === "outstation" || svc.tripType === "night";
+  const svc = BOOKABLE.find((s) => s.slug === service) ?? BOOKABLE[0];
+  const needsDestination = svc?.tripType === "outstation" || svc?.tripType === "night";
   const fetchTariff = useServerFn(getTariff);
   const [city, setCity] = useState("");
   const [time, setTime] = useState("");
-  const [hours, setHours] = useState(svc.tripType === "full_day" ? 8 : 4);
+  const [hours, setHours] = useState(svc?.tripType === "full_day" ? 8 : 4);
   const [tariff, setTariff] = useState<Awaited<ReturnType<typeof getTariff>>>(null);
   useEffect(() => {
     const c = city.trim();
@@ -35,10 +35,11 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
     }, 400);
     return () => { cancelled = true; clearTimeout(id); };
   }, [city, service, fetchTariff]);
-  const estimate = tariff ? estimateFare(tariff, hours, time ? Number(time.slice(0, 2)) : null, svc.tripType === "night") : null;
+  const estimate = tariff ? estimateFare(tariff, hours, time ? Number(time.slice(0, 2)) : null, svc?.tripType === "night") : null;
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!svc) return;
     const f = new FormData(e.currentTarget);
     const raw = { ...Object.fromEntries(f), service_slug: service, trip_type: svc.tripType, accept_terms: f.get("accept_terms") === "on" };
     const parsed = bookingSchema.safeParse(raw);
@@ -61,11 +62,12 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
   if (reference)
     return (
       <Confirmation title="Booking request received" reference={reference}>
-        Our team will confirm driver availability and the final tariff by phone before assigning anyone.
+        This is an enquiry, not a confirmed booking. Our team will confirm availability and the fare. A verified 40% advance is mandatory before driver assignment or booking confirmation; online payment is not available yet.
         Keep this reference to <Link to="/track" className="font-semibold text-primary underline">track your booking</Link>.
       </Confirmation>
     );
 
+  if (!svc) return <p>No bookable services are configured.</p>;
   const today = new Date().toISOString().slice(0, 10);
 
   return (
@@ -74,10 +76,10 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
         <div className="text-sm font-medium">Service</div>
         <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4">
           {BOOKABLE.map((s) => (
-            <button type="button" key={s.slug} onClick={() => setService(s.slug)}
-              className={`rounded-lg border px-3 py-2.5 text-sm font-medium transition ${service === s.slug ? "border-primary bg-accent text-accent-foreground" : "hover:bg-muted"}`}>
+            <Button type="button" variant="outline" aria-pressed={service === s.slug} key={s.slug} onClick={() => setService(s.slug)}
+              className={`h-auto min-h-11 whitespace-normal rounded-lg border px-3 py-2.5 text-sm font-medium transition ${service === s.slug ? "border-primary bg-accent text-accent-foreground" : "hover:bg-muted"}`}>
               {s.title.replace(" Driver", "")}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -126,6 +128,7 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
           </p>
         )}
       </div>
+      <p className="text-sm text-muted-foreground">A mandatory 40% advance applies to the confirmed fare. Submitting this request does not confirm a booking. Online payments are awaiting gateway setup.</p>
       <label className="flex items-start gap-2 text-sm">
         <input type="checkbox" name="accept_terms" className="mt-1 accent-primary" />
         <span>I agree to the <Link to="/terms" className="underline">Terms</Link> and <Link to="/cancellation-policy" className="underline">Cancellation Policy</Link>.</span>
