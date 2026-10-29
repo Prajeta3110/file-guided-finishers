@@ -88,8 +88,13 @@ export const listStaffBookings = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const db = await requirePerm(context, "bookings.view");
-    const { data: bookings, error } = await db.from("bookings").select("*").order("created_at", { ascending: false }).limit(200);
-    if (error) throw new Error("Could not load bookings");
+    const bookings = [];
+    for (let offset = 0; ; offset += 1000) {
+      const result = await db.from("bookings").select("*").order("created_at", { ascending: false }).order("id").range(offset, offset + 999);
+      if (result.error) throw new Error("Could not load bookings");
+      bookings.push(...result.data);
+      if (result.data.length < 1000) break;
+    }
     const ids = (bookings ?? []).map((b) => b.id);
     const [{ data: replies }, { data: drivers }] = await Promise.all([
       ids.length ? db.from("booking_replies").select("*").in("booking_id", ids) : Promise.resolve({ data: [] as never[] }),
@@ -131,11 +136,8 @@ export const updateBooking = createServerFn({ method: "POST" })
     } else if (data.driverId && b.status === "AWAITING_ASSIGNMENT") {
       status = "ASSIGNED"; // assigning a driver moves the booking forward
     }
-    const { error } = await db.from("bookings").update({ status, driver_id: driverId, updated_at: new Date().toISOString() }).eq("id", b.id);
-    if (error) throw new Error("Could not update booking");
-    if (status !== b.status || driverId !== b.driver_id) {
-      await db.from("booking_events").insert({ booking_id: b.id, from_status: b.status, to_status: status, note: data.note ?? (driverId !== b.driver_id ? "Driver changed" : null), actor: context.userId });
-    }
+    const { error } = await db.rpc("update_booking_atomic", { p_id: b.id, p_expected_status: b.status, p_expected_driver: b.driver_id ?? undefined, p_status: status, p_driver: driverId ?? undefined, p_actor: context.userId, p_note: data.note ?? (driverId !== b.driver_id ? "Driver changed" : "Status updated") });
+    if (error) return { ok: false as const, error: error.message.includes("advance") ? "The mandatory 40% advance must be verified before assignment or confirmation." : "Booking could not be updated. Refresh and try again." };
     return { ok: true as const };
   });
 
