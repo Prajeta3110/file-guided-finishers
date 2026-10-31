@@ -8,7 +8,7 @@ export const Route = createFileRoute("/corporate")({
   component: () => (
     <>
       <PageHero eyebrow="Corporate" title="Drivers for your business or household">
-        Monthly contracts, permanent hires, fleet staffing and event teams. Tell us what you need and we'll send a quote.
+        Reliable drivers for companies, hotels, residential societies and households — on monthly contracts, permanent placements or for events. Share your requirement and our team will prepare a tailored quote.
       </PageHero>
       <Section className="max-w-4xl"><QuoteForm defaultKind="corporate-driver-staffing" /></Section>
     </>

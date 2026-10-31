@@ -10,6 +10,7 @@ const NAV = [
   { to: "/service-areas", label: "Service areas" },
   { to: "/safety", label: "Safety" },
   { to: "/corporate", label: "Corporate" },
+  { to: "/blog", label: "Blog" },
   { to: "/track", label: "Track" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -108,6 +109,7 @@ export function SiteFooter() {
           <Link to="/service-areas">Service Areas</Link>
           <Link to="/safety">Safety & Verification</Link>
           <Link to="/faqs">FAQs</Link>
+          <Link to="/blog">Blog</Link>
           <Link to="/become-a-driver">Become a Driver</Link>
           <Link to="/corporate">Corporate Enquiry</Link>
           <Link to="/track">Track Booking</Link>

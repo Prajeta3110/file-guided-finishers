@@ -32,3 +32,4 @@
 - [ ] Email owner on each new booking / quote request (blocked: needs a sender email domain the owner owns)
 - [x] Disconnect ERP/staff entry points from the public website
 - [x] Improve public website content: professional, interactive
+- [x] Rewrite public pages (about, services, safety, FAQs, service areas, corporate), add blog and reserved ad spaces
