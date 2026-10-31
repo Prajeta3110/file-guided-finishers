@@ -78,7 +78,6 @@ export function SiteHeader() {
             ))}
             <Link to={account.to} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 font-medium hover:bg-muted">{account.label}</Link>
             <Link to="/driver/login" onClick={()=>setOpen(false)} className="px-2 py-2 font-medium">Driver login</Link>
-            <Link to="/employee/login" onClick={()=>setOpen(false)} className="px-2 py-2 font-medium">Employee login</Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button asChild variant="outline"><Link to="/become-a-driver" onClick={() => setOpen(false)}>Become a Driver</Link></Button>
               <Button asChild><Link to="/book" onClick={() => setOpen(false)}>Find a Driver</Link></Button>
@@ -114,7 +113,6 @@ export function SiteFooter() {
           <Link to="/track">Track Booking</Link>
           <Link to="/customer/login">Customer Login</Link>
           <Link to="/driver/login">Driver Login</Link>
-          <Link to="/employee/login">Employee Login</Link>
         </FooterCol>
         <FooterCol title="Legal & contact">
           <Link to="/privacy">Privacy Policy</Link>
