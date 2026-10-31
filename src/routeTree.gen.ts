@@ -28,6 +28,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CustomerLoginRouteImport } from './routes/customer.login'
 import { Route as DriverLoginRouteImport } from './routes/driver.login'
 import { Route as EmployeeLoginRouteImport } from './routes/employee.login'
@@ -139,6 +141,16 @@ const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   id: '/staff',
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CustomerLoginRoute = CustomerLoginRouteImport.update({
   id: '/customer/login',
@@ -254,10 +266,12 @@ export interface FileRoutesByFullPath {
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
   '/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/customer/login': typeof CustomerLoginRoute
   '/driver/login': typeof DriverLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
@@ -290,10 +304,12 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/customer/login': typeof CustomerLoginRoute
   '/driver/login': typeof DriverLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/services': typeof ServicesIndexRoute
   '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/staff/actions': typeof AuthenticatedStaffActionsRoute
@@ -329,10 +345,12 @@ export interface FileRoutesById {
   '/track': typeof TrackRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/customer/login': typeof CustomerLoginRoute
   '/driver/login': typeof DriverLoginRoute
   '/employee/login': typeof EmployeeLoginRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/_authenticated/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/_authenticated/staff/actions': typeof AuthenticatedStaffActionsRoute
@@ -368,10 +386,12 @@ export interface FileRouteTypes {
     | '/track'
     | '/account'
     | '/staff'
+    | '/blog/$slug'
     | '/customer/login'
     | '/driver/login'
     | '/employee/login'
     | '/services/$slug'
+    | '/blog/'
     | '/services/'
     | '/driver/portal'
     | '/staff/actions'
@@ -404,10 +424,12 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track'
     | '/account'
+    | '/blog/$slug'
     | '/customer/login'
     | '/driver/login'
     | '/employee/login'
     | '/services/$slug'
+    | '/blog'
     | '/services'
     | '/driver/portal'
     | '/staff/actions'
@@ -442,10 +464,12 @@ export interface FileRouteTypes {
     | '/track'
     | '/_authenticated/account'
     | '/_authenticated/staff'
+    | '/blog/$slug'
     | '/customer/login'
     | '/driver/login'
     | '/employee/login'
     | '/services/$slug'
+    | '/blog/'
     | '/services/'
     | '/_authenticated/driver/portal'
     | '/_authenticated/staff/actions'
@@ -479,10 +503,12 @@ export interface RootRouteChildren {
   ServiceAreasRoute: typeof ServiceAreasRoute
   TermsRoute: typeof TermsRoute
   TrackRoute: typeof TrackRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   CustomerLoginRoute: typeof CustomerLoginRoute
   DriverLoginRoute: typeof DriverLoginRoute
   EmployeeLoginRoute: typeof EmployeeLoginRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
 }
@@ -621,6 +647,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/staff'
       preLoaderRoute: typeof AuthenticatedStaffRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/customer/login': {
       id: '/customer/login'
@@ -806,10 +846,12 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceAreasRoute: ServiceAreasRoute,
   TermsRoute: TermsRoute,
   TrackRoute: TrackRoute,
+  BlogSlugRoute: BlogSlugRoute,
   CustomerLoginRoute: CustomerLoginRoute,
   DriverLoginRoute: DriverLoginRoute,
   EmployeeLoginRoute: EmployeeLoginRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
 }
