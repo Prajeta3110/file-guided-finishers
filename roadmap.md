@@ -30,3 +30,5 @@
 - Android customer/driver development stopped by October 29 scope; no removal of existing resources authorised
 - [ ] Legal pages reviewed by a lawyer
 - [ ] Email owner on each new booking / quote request (blocked: needs a sender email domain the owner owns)
+- [ ] Disconnect ERP/staff entry points from the public website
+- [ ] Improve public website content: professional, interactive
