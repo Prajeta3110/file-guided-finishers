@@ -9,6 +9,7 @@ import { FAQS, seo } from "@/lib/seo";
 import hero from "@/assets/hero-driver.jpg";
 import chauffeur from "@/assets/chauffeur-reference.asset.json";
 import { BookingForm } from "@/components/site/BookingForm";
+import { ServiceFinder } from "@/components/site/ServiceFinder";
 
 export const Route = createFileRoute("/")({
   head: () => ({...seo("Prajeta — Chauffeurs for Your Own Vehicle", "Book professional drivers for your own car across India. Hourly, full-day, night, outstation and monthly services."),meta:[...seo("Prajeta — Chauffeurs for Your Own Vehicle", "Book professional drivers for your own car across India. Hourly, full-day, night, outstation and monthly services.").meta,{property:"og:image",content:chauffeur.url},{name:"twitter:image",content:chauffeur.url}]}),
@@ -62,6 +63,27 @@ function Index() {
             ))}
           </div>
         </Section>
+      </section>
+
+      <Section>
+        <Heading eyebrow="Find your service" title="What do you need a driver for?" />
+        <ServiceFinder />
+      </Section>
+
+      <section className="border-y bg-card">
+        <div className="container-page grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { t: "Your car, our driver", d: "No unfamiliar vehicles — you stay in the comfort of your own car." },
+            { t: "Clear confirmation", d: "Charges are confirmed with you before the trip, never sprung later." },
+            { t: "Human support", d: "Speak to a real person on call or WhatsApp when plans change." },
+            { t: "Every city in India", d: "Request a driver anywhere; we confirm local availability." },
+          ].map((x) => (
+            <div key={x.t} className="border-l-2 border-primary pl-4">
+              <div className="font-semibold">{x.t}</div>
+              <p className="mt-1 text-sm text-muted-foreground">{x.d}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <Section className="grid items-center gap-12 md:grid-cols-2">
