@@ -165,7 +165,7 @@ function Index() {
               <Button asChild><Link to="/corporate">Request a corporate quote</Link></Button>
               <Button asChild variant="secondary"><Link to="/book">Check my city</Link></Button>
             </div>
-            <p className="mt-4 text-xs opacity-50">{STATES_NOTE}</p>
+            <p className="mt-4 text-sm opacity-70">{STATES_NOTE}</p>
           </div>
         </Section>
       </section>

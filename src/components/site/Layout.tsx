@@ -19,8 +19,8 @@ const NAV = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-display text-xl font-extrabold">
-      <span className="grid h-8 w-8 place-items-center rounded-md bg-ink text-ink-foreground"><ShieldCheck className="h-5 w-5"/></span>
-      <span>{SITE.name.toUpperCase()}<span className="block text-[9px] font-medium text-muted-foreground">DRIVER SERVICES</span></span>
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"><ShieldCheck className="h-5 w-5"/></span>
+      <span className="leading-none text-primary">{SITE.name.toUpperCase()}<span className="mt-1 block whitespace-nowrap text-[10px] font-medium normal-case text-muted-foreground">Your Journey, in Trusted Hands.</span></span>
     </Link>
   );
 }
