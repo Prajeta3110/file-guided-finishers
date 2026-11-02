@@ -1,7 +1,7 @@
 // Business configuration. Contact details supplied by the business.
 export const SITE = {
   name: "Prajeta",
-  tagline: "Your Journey, In Trusted Hands",
+  tagline: "Your Journey, in Trusted Hands",
   phone: "+918087222736",
   whatsapp: "918087222736", // digits only
   email: "nascentautoinfrastructure@gmail.com",
