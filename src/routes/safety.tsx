@@ -4,6 +4,7 @@ import { FileText, Search, BadgeCheck, KeyRound, LifeBuoy, ArrowRight } from "lu
 import { PageHero, Section } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
+import heroVerification from "@/assets/hero-verification.jpg";
 
 export const Route = createFileRoute("/safety")({
   head: () => seo("Driver Verification", "Prajeta driver onboarding includes third-party background checks, police verification and PAN, Aadhaar and driving licence verification."),
@@ -23,7 +24,7 @@ function Safety() {
   const S = STEPS[step]!;
   return (
     <>
-      <PageHero eyebrow="Our driver verification process" title="Because Trust Should Never Be Left to Chance.">When you hand over your car keys, you are placing your trust in someone. We recognise the responsibility that comes with it. Prajeta follows a structured driver onboarding and verification framework designed to support greater transparency and customer confidence.</PageHero>
+      <PageHero eyebrow="Our driver verification process" title="Because Trust Should Never Be Left to Chance." image={{ src: heroVerification, alt: "A professional driver completing a formal verification process with a verification executive" }}>When you hand over your car keys, you are placing your trust in someone. We recognise the responsibility that comes with it. Prajeta follows a structured driver onboarding and verification framework designed to support greater transparency and customer confidence.</PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <ol className="space-y-2">
           {STEPS.map((s, i) => (

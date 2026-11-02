@@ -3,6 +3,7 @@ import { Check, ShieldCheck } from "lucide-react";
 import { PageHero, Section } from "@/components/site/Layout";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { seo } from "@/lib/seo";
+import heroCorporate from "@/assets/hero-corporate.jpg";
 
 export const Route = createFileRoute("/corporate")({
   head: () => seo("Corporate Driver Solutions", "Professional driver solutions for businesses: executive, contractual, monthly, event and permanent driver arrangements."),
@@ -22,7 +23,7 @@ const ITEMS = [
 function Corporate() {
   return (
     <>
-      <PageHero eyebrow="Corporate solutions" title="Professional Driver Solutions for Your Business.">Prajeta aims to simplify driver requirements for businesses through flexible and organised service arrangements — executive travel, contractual and monthly drivers, events and permanent placement.</PageHero>
+      <PageHero eyebrow="Corporate solutions" title="Professional Driver Solutions for Your Business." image={{ src: heroCorporate, alt: "A chauffeur assisting a corporate executive beside a premium sedan outside a modern office building" }}>Prajeta aims to simplify driver requirements for businesses through flexible and organised service arrangements — executive travel, contractual and monthly drivers, events and permanent placement.</PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="text-2xl font-bold">Our corporate services</h2>

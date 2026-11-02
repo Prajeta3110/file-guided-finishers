@@ -3,6 +3,7 @@ import { Wallet, CalendarClock, ShieldCheck, Users } from "lucide-react";
 import { PageHero, Section } from "@/components/site/Layout";
 import { DriverForm } from "@/components/site/DriverForm";
 import { seo } from "@/lib/seo";
+import heroBecomeDriver from "@/assets/hero-become-driver.jpg";
 
 export const Route = createFileRoute("/become-a-driver")({
   head: () => seo("Become a Driver", "Join Prajeta as a driver partner. Flexible work, regular bookings and transparent payouts."),
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/become-a-driver")({
 function Page() {
   return (
     <>
-      <PageHero eyebrow="Become a driver partner" title="Your Driving Skills. Your Opportunity.">Join the Prajeta driver network and explore opportunities to work with customers who value professional driving services.</PageHero>
+      <PageHero eyebrow="Become a driver partner" title="Your Driving Skills. Your Opportunity." image={{ src: heroBecomeDriver, alt: "A confident professional driver in uniform standing beside a premium vehicle" }}>Join the Prajeta driver network and explore opportunities to work with customers who value professional driving services.</PageHero>
       <Section>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[

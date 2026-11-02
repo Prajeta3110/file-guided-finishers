@@ -3,6 +3,7 @@ import { MessageSquareQuote, ArrowRight } from "lucide-react";
 import { PageHero, Section } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
+import heroReviews from "@/assets/hero-reviews.jpg";
 
 export const Route = createFileRoute("/testimonials")({
   head: () => seo("Customer Reviews", "Trusted journeys, real experiences. Genuine, approved feedback from people who have chosen Prajeta."),
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/testimonials")({
 function Testimonials() {
   return (
     <>
-      <PageHero eyebrow="Customer reviews" title="Trusted Journeys. Real Experiences.">Every customer's experience matters. Discover feedback and experiences shared by people who have chosen Prajeta.</PageHero>
+      <PageHero eyebrow="Customer reviews" title="Trusted Journeys. Real Experiences." image={{ src: heroReviews, alt: "A professional chauffeur chatting warmly with a customer beside their car" }}>Every customer's experience matters. Discover feedback and experiences shared by people who have chosen Prajeta.</PageHero>
       <Section>
         <div className="rounded-2xl border border-dashed bg-muted/50 p-10 text-center">
           <MessageSquareQuote className="mx-auto h-10 w-10 text-primary" />

@@ -156,13 +156,24 @@ export function WhatsAppFab() {
   );
 }
 
-export function PageHero({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, image, children }: { eyebrow?: string; title: string; image?: { src: string; alt: string }; children?: ReactNode }) {
   return (
-    <section className="bg-ink text-ink-foreground">
-      <div className="container-page py-16 md:py-20">
-        {eyebrow && <div className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</div>}
-        <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">{title}</h1>
-        {children && <div className="mt-4 max-w-2xl text-lg opacity-75">{children}</div>}
+    <section className="relative overflow-hidden bg-ink text-ink-foreground">
+      {image && <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[110px]" />}
+      <div className={`container-page py-16 md:py-20 ${image ? "relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14" : ""}`}>
+        <div className="min-w-0">
+          {eyebrow && <div className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</div>}
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">{title}</h1>
+          {children && <div className="mt-4 max-w-2xl text-lg opacity-75">{children}</div>}
+        </div>
+        {image && (
+          <figure className="relative min-w-0">
+            <div className="overflow-hidden rounded-2xl shadow-lift ring-1 ring-ink-foreground/10">
+              <img src={image.src} alt={image.alt} width={1920} height={912} className="aspect-[16/10] w-full object-cover sm:aspect-[4/3] lg:aspect-[5/4]" />
+            </div>
+            <figcaption className="mt-2 text-xs opacity-50">Image is illustrative.</figcaption>
+          </figure>
+        )}
       </div>
     </section>
   );
