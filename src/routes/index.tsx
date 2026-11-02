@@ -8,7 +8,7 @@ import { ServiceGrid } from "@/components/site/ServiceGrid";
 import { SITE, SERVICES, STATES_NOTE, whatsappHref } from "@/lib/site";
 import { FAQS, seo } from "@/lib/seo";
 import hero from "@/assets/hero-driver.jpg";
-import chauffeur from "@/assets/chauffeur-reference.asset.json";
+import chauffeur from "@/assets/hero-home.jpg";
 import familyImg from "@/assets/lifestyle-family.jpg";
 import proImg from "@/assets/lifestyle-professional.jpg";
 import corporateImg from "@/assets/corporate-driver.jpg";
