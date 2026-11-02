@@ -4,6 +4,7 @@ import { PageHero, Section } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { AdSlot } from "@/components/site/AdSlot";
 import { seo } from "@/lib/seo";
+import heroStories from "@/assets/hero-stories.jpg";
 
 export const Route = createFileRoute("/stories")({
   head: () => seo("Stories", "Every journey has a story. Real customer, family and driver partner stories from the Prajeta community."),

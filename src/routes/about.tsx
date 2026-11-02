@@ -4,6 +4,7 @@ import { PageHero, Section } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { AdSlot } from "@/components/site/AdSlot";
 import { seo } from "@/lib/seo";
+import heroAbout from "@/assets/hero-about.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => seo("About Prajeta", "Prajeta is a professional driver-service platform making everyday travel and special journeys easier for individuals, families and businesses."),

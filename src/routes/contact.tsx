@@ -11,6 +11,7 @@ import { contactSchema } from "@/lib/forms";
 import { submitContact } from "@/lib/forms.functions";
 import { PLACEHOLDER, SITE, whatsappHref } from "@/lib/site";
 import { seo } from "@/lib/seo";
+import heroContact from "@/assets/hero-contact.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => seo("Contact Us", "Get in touch with the Prajeta team for bookings, support or partnerships."),

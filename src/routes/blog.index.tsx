@@ -5,6 +5,7 @@ import { PageHero, Section } from "@/components/site/Layout";
 import { AdSlot } from "@/components/site/AdSlot";
 import { BLOG_POSTS } from "@/lib/blog";
 import { seo } from "@/lib/seo";
+import heroBlog from "@/assets/hero-blog.jpg";
 
 export const Route = createFileRoute("/blog/")({
   head: () => seo("Blog — Tips, Guides & Safety", "Practical guides on hiring drivers for your own car, trip preparation, safety and driver staffing for businesses."),

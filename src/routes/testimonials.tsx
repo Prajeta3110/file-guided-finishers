@@ -3,6 +3,7 @@ import { MessageSquareQuote, ArrowRight } from "lucide-react";
 import { PageHero, Section } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
+import heroReviews from "@/assets/hero-reviews.jpg";
 
 export const Route = createFileRoute("/testimonials")({
   head: () => seo("Customer Reviews", "Trusted journeys, real experiences. Genuine, approved feedback from people who have chosen Prajeta."),

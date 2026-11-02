@@ -3,6 +3,7 @@ import { Wallet, CalendarClock, ShieldCheck, Users } from "lucide-react";
 import { PageHero, Section } from "@/components/site/Layout";
 import { DriverForm } from "@/components/site/DriverForm";
 import { seo } from "@/lib/seo";
+import heroBecomeDriver from "@/assets/hero-become-driver.jpg";
 
 export const Route = createFileRoute("/become-a-driver")({
   head: () => seo("Become a Driver", "Join Prajeta as a driver partner. Flexible work, regular bookings and transparent payouts."),

@@ -3,6 +3,7 @@ import { Check, ShieldCheck } from "lucide-react";
 import { PageHero, Section } from "@/components/site/Layout";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { seo } from "@/lib/seo";
+import heroCorporate from "@/assets/hero-corporate.jpg";
 
 export const Route = createFileRoute("/corporate")({
   head: () => seo("Corporate Driver Solutions", "Professional driver solutions for businesses: executive, contractual, monthly, event and permanent driver arrangements."),

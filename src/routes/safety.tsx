@@ -4,6 +4,7 @@ import { FileText, Search, BadgeCheck, KeyRound, LifeBuoy, ArrowRight } from "lu
 import { PageHero, Section } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
+import heroVerification from "@/assets/hero-verification.jpg";
 
 export const Route = createFileRoute("/safety")({
   head: () => seo("Driver Verification", "Prajeta driver onboarding includes third-party background checks, police verification and PAN, Aadhaar and driving licence verification."),
