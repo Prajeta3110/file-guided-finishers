@@ -31,7 +31,7 @@ const VALUES = [
 function About() {
   return (
     <>
-      <PageHero eyebrow="About Prajeta" title="Making Every Journey More Comfortable, Convenient and Dependable.">Prajeta is a professional driver-service platform created to make everyday travel and special journeys easier for individuals, families and businesses.</PageHero>
+      <PageHero eyebrow="About Prajeta" title="Making Every Journey More Comfortable, Convenient and Dependable." image={{ src: heroAbout, alt: "A team of professional Prajeta chauffeurs in navy uniforms standing beside premium sedans" }}>Prajeta is a professional driver-service platform created to make everyday travel and special journeys easier for individuals, families and businesses.</PageHero>
       <Section className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
         <div className="space-y-4 leading-relaxed text-muted-foreground">
           <p>We understand that owning a car is about more than transportation. It represents comfort, convenience, independence and the freedom to travel on your own terms.</p>

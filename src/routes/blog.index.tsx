@@ -19,7 +19,7 @@ function BlogIndex() {
   const posts = BLOG_POSTS.filter((p) => cat === "All" || p.category === cat);
   return (
     <>
-      <PageHero eyebrow="Blog" title="Insights for Every Journey.">Explore useful information, travel advice, driving insights and updates from the world of professional driver services.</PageHero>
+      <PageHero eyebrow="Blog" title="Insights for Every Journey." image={{ src: heroBlog, alt: "A premium sedan travelling along a scenic Indian highway at golden hour" }}>Explore useful information, travel advice, driving insights and updates from the world of professional driver services.</PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1fr_300px]">
         <div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter articles">

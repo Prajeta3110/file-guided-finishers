@@ -32,7 +32,7 @@ function Contact() {
   }
   return (
     <>
-      <PageHero eyebrow="Contact us" title="Let's Make Your Next Journey Easier.">Have a booking requirement, corporate enquiry or question about our services? We would be happy to hear from you — customer support, corporate enquiries and driver partner enquiries are all welcome.</PageHero>
+      <PageHero eyebrow="Contact us" title="Let's Make Your Next Journey Easier." image={{ src: heroContact, alt: "A friendly customer-support executive with a headset at a modern office desk" }}>Have a booking requirement, corporate enquiry or question about our services? We would be happy to hear from you — customer support, corporate enquiries and driver partner enquiries are all welcome.</PageHero>
       <Section className="grid gap-10 md:grid-cols-2">
         <div className="space-y-4 text-sm">
           <Info k="Phone" v={SITE.phone || PLACEHOLDER} />
