@@ -33,3 +33,5 @@
 - [x] Disconnect ERP/staff entry points from the public website
 - [x] Improve public website content: professional, interactive
 - [x] Rewrite public pages (about, services, safety, FAQs, service areas, corporate), add blog and reserved ad spaces
+- [x] Website content upgrade from owner's content brief (home, about, verification, corporate, driver, FAQs, contact, footer, stories, reviews, hidden-until-live promo slots)
+- [ ] Content manager for blog/stories/reviews/promotions — awaiting owner approval of approach
