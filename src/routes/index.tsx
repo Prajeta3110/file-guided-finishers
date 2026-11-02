@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck, FileCheck2, UserCheck, Clock, MapPin, Building2, CarFront, PhoneCall, ArrowRight, MessageCircle } from "lucide-react";
+import { Building2, ShieldCheck, FileCheck2, UserCheck, Clock, MapPin, CarFront, ArrowRight, MessageCircle, BadgeCheck, Layers, Receipt, Headset, Quote } from "lucide-react";
+import { AdSlot } from "@/components/site/AdSlot";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Section } from "@/components/site/Layout";
@@ -12,7 +13,7 @@ import { BookingForm } from "@/components/site/BookingForm";
 import { ServiceFinder } from "@/components/site/ServiceFinder";
 
 export const Route = createFileRoute("/")({
-  head: () => ({...seo("Prajeta — Chauffeurs for Your Own Vehicle", "Book professional drivers for your own car across India. Hourly, full-day, night, outstation and monthly services."),meta:[...seo("Prajeta — Chauffeurs for Your Own Vehicle", "Book professional drivers for your own car across India. Hourly, full-day, night, outstation and monthly services.").meta,{property:"og:image",content:chauffeur.url},{name:"twitter:image",content:chauffeur.url}]}),
+  head: () => ({...seo("Prajeta — Your Journey, In Trusted Hands", "Your car, your schedule, a driver you can rely on. Book verified professional drivers for your own car — hourly, full-day, night, outstation, monthly and corporate."),meta:[...seo("Prajeta — Your Journey, In Trusted Hands", "Your car, your schedule, a driver you can rely on. Book verified professional drivers for your own car — hourly, full-day, night, outstation, monthly and corporate.").meta,{property:"og:image",content:chauffeur.url},{name:"twitter:image",content:chauffeur.url}]}),
   component: Index,
 });
 
@@ -25,88 +26,98 @@ function Index() {
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-page relative py-12 md:py-20">
           <div className="inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-medium">
-            <ShieldCheck className="h-4 w-4 text-primary" /> Manually verified driver partners
+            <ShieldCheck className="h-4 w-4 text-primary" /> PRAJETA · Your Journey, In Trusted Hands.
           </div>
           <h1 className="mt-5 max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">
-            Chauffeurs for Your Own Vehicle
+            Your Car. Your Schedule. A Driver You Can Rely On.
           </h1>
           <p className="mt-5 max-w-xl text-lg opacity-80">
-            Professional drivers for your own car — by the hour, for the day, overnight, outstation or on a monthly contract.
+            Enjoy the freedom of travelling in your own car without having to drive yourself. Whether it is your daily commute, a family outing, an important business meeting, a night out or a long-distance journey, Prajeta helps you arrange professional drivers around your schedule.
           </p>
+          <p className="mt-4 text-sm font-semibold tracking-wide">Professional Drivers. Personal Comfort. Effortless Journeys.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link to="/book">Find a Driver <ArrowRight /></Link></Button>
-            <Button asChild size="lg" variant="secondary"><Link to="/become-a-driver">Become a Driver</Link></Button>
+            <Button asChild size="lg"><Link to="/book">Book a Driver <ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="secondary"><Link to="/services">Explore Our Services</Link></Button>
           </div>
           <p className="mt-6 text-xs opacity-50">Image is illustrative.</p>
         </div>
       </section>
 
-      <section className="container-page grid items-start gap-8 py-8 lg:grid-cols-[1fr_1.15fr]"><div><div className="flex items-center justify-between gap-4"><h2 className="text-lg font-extrabold uppercase">Service categories</h2><Link to="/services" className="text-xs font-semibold text-primary">All services →</Link></div><div className="mt-5 grid grid-cols-2 gap-3">{SERVICES.filter(s=>["hourly-driver","outstation-driver","night-driver","monthly-driver"].includes(s.slug)).map((s,i)=><Link key={s.slug} to="/services/$slug" params={{slug:s.slug}} className={`flex min-h-40 flex-col justify-between rounded-lg border bg-card p-4 ${i===0?'border-primary bg-accent':''}`}><span className="grid h-8 w-8 place-items-center rounded-md bg-muted"><CarFront className="h-4 w-4"/></span><div><h3 className="mt-4 text-base font-bold">{s.title}</h3><p className="mt-2 text-xs text-muted-foreground">{s.short}</p></div></Link>)}</div><div className="mt-5 grid grid-cols-3 gap-3">{[{icon:ShieldCheck,label:"Manual review"},{icon:CarFront,label:"Your own car"},{icon:MapPin,label:"PAN-India"}].map(x=><div key={x.label} className="bg-muted px-2 py-5 text-center"><x.icon className="mx-auto h-5 w-5"/><p className="mt-2 text-xs font-medium">{x.label}</p></div>)}</div><Button asChild variant="outline" className="mt-5"><Link to="/become-a-driver">Become a driver<ArrowRight/></Link></Button></div><div className="concierge-form min-w-0"><h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CarFront className="h-5 w-5 text-primary"/>Book a private chauffeur</h2><BookingForm/></div></section>
+      <Section>
+        <Heading eyebrow="Our driver verification commitment" title="Your Safety Begins with a Verified Driver." />
+        <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">We understand that allowing someone to drive your vehicle requires trust. That is why driver verification is an important part of Prajeta's onboarding process.</p>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {VERIFY.map((v, i) => (
+            <div key={v.t} className="rounded-xl border-t-4 border-primary bg-card p-6 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+              <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-foreground"><v.icon className="h-5 w-5" /></span><span className="text-sm font-bold text-muted-foreground">0{i + 1}</span></div>
+              <h3 className="mt-4 text-lg font-semibold">{v.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{v.d}</p>
+              {v.docs && <div className="mt-4 flex flex-wrap gap-2">{v.docs.map((d) => <span key={d} className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{d}</span>)}</div>}
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center font-semibold">Your vehicle deserves responsible hands. Your journey deserves confidence.</p>
+        <div className="mt-4 text-center"><Button asChild variant="outline"><Link to="/safety">Our verification process <ArrowRight /></Link></Button></div>
+      </Section>
+
+      <section className="container-page grid items-start gap-8 py-8 lg:grid-cols-[1fr_1.15fr]"><div><div className="flex items-center justify-between gap-4"><h2 className="text-lg font-extrabold uppercase">Service categories</h2><Link to="/services" className="text-xs font-semibold text-primary">All services →</Link></div><div className="mt-5 grid grid-cols-2 gap-3">{SERVICES.filter(s=>["on-demand-driver","outstation-driver","night-driver","monthly-driver"].includes(s.slug)).map((s,i)=><Link key={s.slug} to="/services/$slug" params={{slug:s.slug}} className={`flex min-h-40 flex-col justify-between rounded-lg border bg-card p-4 ${i===0?'border-primary bg-accent':''}`}><span className="grid h-8 w-8 place-items-center rounded-md bg-muted"><CarFront className="h-4 w-4"/></span><div><h3 className="mt-4 text-base font-bold">{s.title}</h3><p className="mt-2 text-xs text-muted-foreground">{s.short}</p></div></Link>)}</div><div className="mt-5 grid grid-cols-3 gap-3">{[{icon:ShieldCheck,label:"Verified onboarding"},{icon:CarFront,label:"Your own car"},{icon:MapPin,label:"PAN-India"}].map(x=><div key={x.label} className="bg-muted px-2 py-5 text-center"><x.icon className="mx-auto h-5 w-5"/><p className="mt-2 text-xs font-medium">{x.label}</p></div>)}</div><Button asChild variant="outline" className="mt-5"><Link to="/become-a-driver">Become a driver<ArrowRight/></Link></Button></div><div className="concierge-form min-w-0"><h2 className="mb-4 flex items-center gap-2 text-lg font-bold"><CarFront className="h-5 w-5 text-primary"/>Book a driver</h2><BookingForm/></div></section>
 
       <section className="bg-muted">
         <Section>
-          <Heading eyebrow="How it works" title="Booked in three simple steps" />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              { icon: CarFront, t: "Tell us what you need", d: "Choose a service, city, time and your car's transmission." },
-              { icon: PhoneCall, t: "We confirm", d: "Our team confirms availability and the tariff with you." },
-              { icon: UserCheck, t: "Your driver arrives", d: "A verified driver arrives on time. Share the trip OTP to begin." },
-            ].map((s, i) => (
-              <div key={s.t} className="rounded-2xl bg-card p-6 shadow-card">
-                <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent text-accent-foreground"><s.icon className="h-5 w-5" /></span>
-                  <span className="font-display text-sm font-bold text-muted-foreground">0{i + 1}</span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold">{s.t}</h3>
+          <Heading eyebrow="How Prajeta works" title="Booking a Driver Is Simple." />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {STEPS.map((s, i) => (
+              <div key={s.t} className="rounded-2xl bg-card p-5 shadow-card">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
+                <h3 className="mt-4 font-semibold">{s.t}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{s.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center"><Button asChild><Link to="/book">Book a Driver <ArrowRight /></Link></Button></div>
+        </Section>
+      </section>
+
+      <Section>
+        <Heading eyebrow="Our services" title="The Right Driver for Every Journey." />
+        <ServiceFinder />
+      </Section>
+
+      <Section>
+        <ServiceGrid />
+        <div className="mt-8 text-center"><Button asChild variant="outline"><Link to="/services">Explore All Services <ArrowRight /></Link></Button></div>
+      </Section>
+
+      <section className="border-y bg-card">
+        <Section>
+          <Heading eyebrow="Why choose Prajeta?" title="More Than Just a Driver. A Better Way to Travel." />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY.map((x) => (
+              <div key={x.t} className="flex gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground"><x.icon className="h-5 w-5" /></span>
+                <div><div className="font-semibold">{x.t}</div><p className="mt-1 text-sm text-muted-foreground">{x.d}</p></div>
               </div>
             ))}
           </div>
         </Section>
       </section>
 
-      <Section>
-        <Heading eyebrow="Find your service" title="What do you need a driver for?" />
-        <ServiceFinder />
-      </Section>
-
-      <section className="border-y bg-card">
-        <div className="container-page grid gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { t: "Your car, our driver", d: "No unfamiliar vehicles — you stay in the comfort of your own car." },
-            { t: "Clear confirmation", d: "Charges are confirmed with you before the trip, never sprung later." },
-            { t: "Human support", d: "Speak to a real person on call or WhatsApp when plans change." },
-            { t: "Every city in India", d: "Request a driver anywhere; we confirm local availability." },
-          ].map((x) => (
-            <div key={x.t} className="border-l-2 border-primary pl-4">
-              <div className="font-semibold">{x.t}</div>
-              <p className="mt-1 text-sm text-muted-foreground">{x.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <Section className="grid items-center gap-12 md:grid-cols-2">
+      <Section className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <Heading eyebrow="Safety & verification" title="Approved only after a real review" left />
-          <p className="mt-4 text-muted-foreground">Submitting documents never makes a driver verified. Every application goes through a manual check before a driver can take bookings.</p>
-          <Button asChild variant="outline" className="mt-6"><Link to="/safety">How we verify drivers</Link></Button>
+          <Heading eyebrow="About Prajeta" title="Making Every Journey More Comfortable, Convenient and Dependable." left />
+          <p className="mt-4 leading-relaxed text-muted-foreground">Prajeta is a professional driver-service platform created to make everyday travel and special journeys easier for individuals, families and businesses. From on-demand and hourly bookings to full-day, outstation, monthly and permanent driver arrangements, we aim to provide flexible driving solutions around your requirements.</p>
+          <p className="mt-3 leading-relaxed text-muted-foreground">Our focus is not merely on arranging a driver. It is on making the overall experience more convenient, transparent and dependable.</p>
+          <Button asChild variant="outline" className="mt-6"><Link to="/about">Know More <ArrowRight /></Link></Button>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {[
-            { icon: FileCheck2, t: "Licence checked", d: "Licence and expiry date recorded and tracked." },
-            { icon: UserCheck, t: "Identity verified", d: "ID checked against originals by our team." },
-            { icon: ShieldCheck, t: "Police verification", d: "Status recorded for every driver partner." },
-            { icon: Clock, t: "Trip OTP", d: "Trips start only after you share an OTP." },
-          ].map((c) => (
-            <div key={c.t} className="rounded-xl border p-5">
-              <c.icon className="h-6 w-6 text-primary" />
-              <div className="mt-3 font-semibold">{c.t}</div>
-              <p className="mt-1 text-sm text-muted-foreground">{c.d}</p>
-            </div>
-          ))}
+        <div className="rounded-2xl bg-muted p-8">
+          <Quote className="h-8 w-8 text-primary" />
+          <h3 className="mt-3 text-xl font-bold">Trusted Journeys. Real Experiences.</h3>
+          <p className="mt-2 text-sm text-muted-foreground">Customer reviews will appear here once genuine, approved feedback has been collected. We never publish invented reviews or ratings.</p>
+          <Button asChild variant="link" className="mt-2 px-0"><Link to="/testimonials">View customer reviews →</Link></Button>
         </div>
       </Section>
+
+      <section className="container-page"><AdSlot id="home-mid" /></section>
 
       <section className="bg-ink text-ink-foreground">
         <Section className="grid gap-8 md:grid-cols-2">
@@ -141,10 +152,12 @@ function Index() {
       </section>
 
       <Section className="text-center">
-        <h2 className="text-3xl font-bold md:text-4xl">Need a driver today?</h2>
+        <div className="text-sm font-semibold uppercase tracking-widest text-primary">Our brand promise</div>
+        <h2 className="mt-2 text-3xl font-bold md:text-4xl">Your Comfort. Our Commitment.</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">At Prajeta, we believe a good journey begins with confidence. From structured driver onboarding and document verification to convenient booking and responsive support, we are committed to building a dependable driver-service experience.</p>
         <p className="mt-3 text-muted-foreground">Book online{wa ? " or message us on WhatsApp" : ""}. {SITE.phone && `Call ${SITE.phone}.`}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg"><Link to="/book">Find a Driver</Link></Button>
+          <Button asChild size="lg"><Link to="/book">Book Your Driver Today</Link></Button>
           {wa ? (
             <Button asChild size="lg" variant="outline"><a href={wa} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp us</a></Button>
           ) : (
@@ -155,6 +168,27 @@ function Index() {
     </>
   );
 }
+
+const VERIFY = [
+  { icon: ShieldCheck, t: "Third-Party Background Verification", d: "Driver background checks conducted through a professional third-party verification agency as part of our onboarding process." },
+  { icon: BadgeCheck, t: "Police Verification", d: "Police verification of driver identity and antecedents as part of our driver screening process." },
+  { icon: FileCheck2, t: "Identity & Licence Verification", d: "Verification of essential driver documents, including PAN Card, Aadhaar and Driving Licence.", docs: ["PAN Card", "Aadhaar", "Driving Licence"] },
+];
+const WHY = [
+  { icon: UserCheck, t: "Verified Driver Onboarding", d: "Third-party background checks, police verification and identity and driving licence document verification." },
+  { icon: Clock, t: "Convenience on Your Schedule", d: "Arrange a driver for a few hours, a full day, a planned journey or a longer-term requirement." },
+  { icon: CarFront, t: "Comfort of Your Own Car", d: "Travel in the vehicle you know and prefer, while your assigned driver takes care of the driving." },
+  { icon: Layers, t: "Flexible Services", d: "From on-demand bookings to monthly, permanent and corporate driver requirements." },
+  { icon: Receipt, t: "Transparent Booking", d: "Understand your service requirements, applicable charges and booking details before confirming." },
+  { icon: Headset, t: "Customer Support", d: "Our service team assists with booking coordination, service queries and support." },
+];
+const STEPS = [
+  { t: "Share Your Requirement", d: "Enter your pickup location, destination, date, time and service duration." },
+  { t: "Review Your Booking", d: "Check the available service, estimated fare and applicable terms." },
+  { t: "Confirm Your Booking", d: "Complete the required advance payment." },
+  { t: "Meet Your Driver", d: "View the assigned driver's details and relevant booking updates." },
+  { t: "Enjoy Your Journey", d: "Sit back, relax and travel comfortably in your own vehicle." },
+];
 
 function Heading({ eyebrow, title, left }: { eyebrow: string; title: string; left?: boolean }) {
   return (

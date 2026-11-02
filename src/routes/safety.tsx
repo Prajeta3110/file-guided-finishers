@@ -6,16 +6,16 @@ import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/safety")({
-  head: () => seo("Safety and Driver Verification", "How Prajeta manually reviews every driver partner and keeps each trip safe, from application to the moment your trip starts."),
+  head: () => seo("Driver Verification", "Prajeta driver onboarding includes third-party background checks, police verification and PAN, Aadhaar and driving licence verification."),
   component: Safety,
 });
 
 const STEPS = [
-  { icon: FileText, t: "Application received", d: "A driver applies with their licence, identity and experience details. At this stage they are not verified and cannot take bookings." },
-  { icon: Search, t: "Manual review", d: "Our team reviews the application and checks originals. Licence numbers and expiry dates are recorded, and police verification status is noted." },
-  { icon: BadgeCheck, t: "Approval by our team", d: "Only after a person on our team approves the application can a driver be assigned. Nothing is approved automatically." },
-  { icon: KeyRound, t: "Trip OTP", d: "Your trip begins only after you share the OTP with your driver, so you know the right person has arrived." },
-  { icon: LifeBuoy, t: "Support if anything feels wrong", d: "Raise any concern with your booking reference and our team will look into it. Drivers with expired documents are paused until they renew." },
+  { icon: Search, t: "01. Third-Party Background Checks", d: "We work with a professional third-party verification agency to conduct driver background checks as part of our onboarding process." },
+  { icon: BadgeCheck, t: "02. Police Verification", d: "Police verification of driver identity and antecedents forms an important part of our driver screening framework." },
+  { icon: FileText, t: "03. Identity & Driving Licence Checks", d: "We verify the essential documents required for driver onboarding: PAN Card, Aadhaar (through an applicable consent-based process) and a valid Driving Licence." },
+  { icon: KeyRound, t: "Manual approval & trip OTP", d: "A driver can be assigned only after our team approves them — never automatically. Your trip begins only after you share the OTP with your driver." },
+  { icon: LifeBuoy, t: "Our commitment", d: "We aim to maintain a responsible and documented driver onboarding process, with verification records and appropriate checks as per applicable requirements. Verification status is subject to completion of the applicable checks." },
 ];
 
 function Safety() {
@@ -23,7 +23,7 @@ function Safety() {
   const S = STEPS[step]!;
   return (
     <>
-      <PageHero eyebrow="Safety & verification" title="Your safety comes before every booking">Handing over your car keys takes trust. Here is exactly how a driver goes from applicant to your trip — step by step.</PageHero>
+      <PageHero eyebrow="Our driver verification process" title="Because Trust Should Never Be Left to Chance.">When you hand over your car keys, you are placing your trust in someone. We recognise the responsibility that comes with it. Prajeta follows a structured driver onboarding and verification framework designed to support greater transparency and customer confidence.</PageHero>
       <Section className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <ol className="space-y-2">
           {STEPS.map((s, i) => (
@@ -48,6 +48,7 @@ function Safety() {
           </div>
         </div>
       </Section>
+      <p className="container-page pb-16 text-center text-lg font-semibold">Your vehicle deserves responsible hands. Your journey deserves confidence.</p>
     </>
   );
 }

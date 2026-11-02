@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { SITE, SERVICES, PLACEHOLDER, whatsappHref } from "@/lib/site";
 
 const NAV = [
+  { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/service-areas", label: "Service areas" },
-  { to: "/safety", label: "Safety" },
+  { to: "/safety", label: "Driver Verification" },
   { to: "/corporate", label: "Corporate" },
   { to: "/blog", label: "Blog" },
-  { to: "/track", label: "Track" },
+  { to: "/stories", label: "Stories" },
+  { to: "/testimonials", label: "Reviews" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -62,7 +63,7 @@ export function SiteHeader() {
             <Link to="/driver/login">Driver login</Link>
           </Button>
           <Button asChild size="sm">
-            <Link to="/book">Find a Driver</Link>
+            <Link to="/book">Book a Driver</Link>
           </Button>
         </div>
         <Button variant="ghost" size="icon" className="min-h-11 min-w-11 xl:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -81,7 +82,7 @@ export function SiteHeader() {
             <Link to="/driver/login" onClick={()=>setOpen(false)} className="px-2 py-2 font-medium">Driver login</Link>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button asChild variant="outline"><Link to="/become-a-driver" onClick={() => setOpen(false)}>Become a Driver</Link></Button>
-              <Button asChild><Link to="/book" onClick={() => setOpen(false)}>Find a Driver</Link></Button>
+              <Button asChild><Link to="/book" onClick={() => setOpen(false)}>Book a Driver</Link></Button>
             </div>
           </div>
         </div>
@@ -93,40 +94,43 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="font-display text-xl font-bold">{SITE.name}</div>
           <p className="mt-3 text-sm opacity-70">{SITE.tagline}.</p>
-          <p className="mt-4 flex items-center gap-2 text-xs opacity-60"><ShieldCheck className="h-4 w-4" /> Every driver is reviewed before approval.</p>
+          <p className="mt-4 flex items-center gap-2 text-xs opacity-60"><ShieldCheck className="h-4 w-4" /> Professional driver services for individuals, families and businesses.</p>
         </div>
-        <FooterCol title="Services">
-          {SERVICES.map((s) => (
-            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="hover:opacity-100">{s.title}</Link>
-          ))}
-        </FooterCol>
-        <FooterCol title="Company">
+        <FooterCol title="Quick links">
+          <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>
-          <Link to="/service-areas">Service Areas</Link>
-          <Link to="/safety">Safety & Verification</Link>
-          <Link to="/faqs">FAQs</Link>
+          <Link to="/services">Our Services</Link>
+          <Link to="/safety">Driver Verification</Link>
           <Link to="/blog">Blog</Link>
-          <Link to="/become-a-driver">Become a Driver</Link>
-          <Link to="/corporate">Corporate Enquiry</Link>
+          <Link to="/stories">Stories</Link>
+          <Link to="/testimonials">Customer Reviews</Link>
+          <Link to="/corporate">Corporate Solutions</Link>
+          <Link to="/service-areas">Service Areas</Link>
+          <Link to="/contact">Contact Us</Link>
+        </FooterCol>
+        <FooterCol title="Customer support">
+          <Link to="/faqs">FAQs</Link>
           <Link to="/track">Track Booking</Link>
           <Link to="/customer/login">Customer Login</Link>
-          <Link to="/driver/login">Driver Login</Link>
-        </FooterCol>
-        <FooterCol title="Legal & contact">
-          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/cancellation-policy">Cancellation & Refund Policy</Link>
           <Link to="/terms">Terms & Conditions</Link>
-          <Link to="/cancellation-policy">Cancellation & Refunds</Link>
-          <Link to="/driver-terms">Driver Partner Terms</Link>
-          <span className="mt-2">Phone: {SITE.phone || PLACEHOLDER}</span>
+          <Link to="/privacy">Privacy Policy</Link>
+          <span className="mt-2">Phone: {SITE.phone ? <a className="underline" href={`tel:${SITE.phone}`}>{SITE.phone}</a> : PLACEHOLDER}</span>
           <span>Email: {SITE.email ? <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> : PLACEHOLDER}</span>
+        </FooterCol>
+        <FooterCol title="Driver partners">
+          <Link to="/become-a-driver">Register as a Driver</Link>
+          <Link to="/driver/login">Driver Login</Link>
+          <Link to="/driver-terms">Driver Terms</Link>
+          <Link to="/contact">Partner Support</Link>
         </FooterCol>
       </div>
       <div className="border-t border-charcoal">
-        <div className="container-page py-5 text-xs opacity-60">© {new Date().getFullYear()} {SITE.name}. All rights reserved.</div>
+        <div className="container-page py-5 text-xs opacity-60">© {new Date().getFullYear()} {SITE.name}. All Rights Reserved.</div>
       </div>
     </footer>
   );
