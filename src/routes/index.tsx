@@ -9,6 +9,9 @@ import { SITE, SERVICES, STATES_NOTE, whatsappHref } from "@/lib/site";
 import { FAQS, seo } from "@/lib/seo";
 import hero from "@/assets/hero-driver.jpg";
 import chauffeur from "@/assets/chauffeur-reference.asset.json";
+import familyImg from "@/assets/lifestyle-family.jpg";
+import proImg from "@/assets/lifestyle-professional.jpg";
+import corporateImg from "@/assets/corporate-driver.jpg";
 import { BookingForm } from "@/components/site/BookingForm";
 import { ServiceFinder } from "@/components/site/ServiceFinder";
 
@@ -88,6 +91,35 @@ function Index() {
         <div className="mt-8 text-center"><Button asChild variant="outline"><Link to="/services">Explore All Services <ArrowRight /></Link></Button></div>
       </Section>
 
+      <Section>
+        <Heading eyebrow="Made for everyday life" title="Comfort and Convenience, Wherever the Day Takes You." />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {LIFE.map((l) => (
+            <figure key={l.t} className="group overflow-hidden rounded-xl bg-card shadow-card">
+              <div className="overflow-hidden"><img src={l.img} alt={l.alt} width={1280} height={864} loading="lazy" className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <figcaption className="p-6"><h3 className="text-lg font-semibold">{l.t}</h3><p className="mt-2 text-sm text-muted-foreground">{l.d}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">{["Daily commute","Family outings","Business meetings","Airport runs","Nights out","Long journeys"].map(x=><span key={x} className="rounded-full border bg-card px-4 py-1.5 text-sm">{x}</span>)}</div>
+        <p className="mt-4 text-center text-xs text-muted-foreground">Images are illustrative.</p>
+      </Section>
+
+      <section className="bg-muted">
+        <Section>
+          <Heading eyebrow="Our standards" title="Professionalism You Can Count On." />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {PRO.map((p) => (
+              <div key={p.t} className="rounded-xl bg-card p-6 shadow-card">
+                <p.icon className="h-6 w-6 text-primary" />
+                <h3 className="mt-4 font-semibold">{p.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{p.d}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      </section>
+
       <section className="border-y bg-card">
         <Section>
           <Heading eyebrow="Why choose Prajeta?" title="More Than Just a Driver. A Better Way to Travel." />
@@ -120,21 +152,24 @@ function Index() {
       <section className="container-page"><AdSlot id="home-mid" /></section>
 
       <section className="bg-ink text-ink-foreground">
-        <Section className="grid gap-8 md:grid-cols-2">
-          <div className="rounded-2xl bg-charcoal p-8">
-            <Building2 className="h-8 w-8 text-primary" />
-            <h3 className="mt-4 text-2xl font-bold">Monthly & corporate drivers</h3>
-            <p className="mt-2 opacity-70">Fixed drivers for families, executives, hotels and residential societies — with backup cover and monthly invoicing.</p>
-            <Button asChild className="mt-6"><Link to="/corporate">Request a quote</Link></Button>
-          </div>
-          <div className="rounded-2xl bg-charcoal p-8">
-            <MapPin className="h-8 w-8 text-primary" />
-            <h3 className="mt-4 text-2xl font-bold">Service areas</h3>
-            <p className="mt-2 opacity-70">{STATES_NOTE}</p>
-            <Button asChild variant="secondary" className="mt-6"><Link to="/book">Check my city</Link></Button>
+        <Section className="grid items-center gap-10 md:grid-cols-2">
+          <img src={corporateImg} alt="Uniformed chauffeur beside a sedan at a hotel entrance (illustrative)" width={1280} height={864} loading="lazy" className="w-full rounded-xl object-cover" />
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">For businesses</div>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl">Dedicated Drivers for Companies, Hotels and Institutions.</h2>
+            <p className="mt-4 opacity-75">Structured driver arrangements for executives, guest transport, staff movement and long-term requirements — coordinated by a single point of contact.</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {CORP.map((c) => <li key={c} className="flex items-start gap-2 text-sm"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{c}</li>)}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild><Link to="/corporate">Request a corporate quote</Link></Button>
+              <Button asChild variant="secondary"><Link to="/book">Check my city</Link></Button>
+            </div>
+            <p className="mt-4 text-xs opacity-50">{STATES_NOTE}</p>
           </div>
         </Section>
       </section>
+
 
 
       <section className="bg-muted">
@@ -169,6 +204,16 @@ function Index() {
   );
 }
 
+const LIFE = [
+  { img: familyImg, alt: "Family relaxing in the back seat while a driver drives (illustrative)", t: "Families travel relaxed", d: "Weekend outings, family functions and school runs — everyone sits back while a professional driver handles the road." },
+  { img: proImg, alt: "Professional working on a laptop during a chauffeured commute (illustrative)", t: "Professionals reclaim their time", d: "Turn the daily commute into time for calls, email or simply resting before your next meeting." },
+];
+const PRO = [
+  { icon: UserCheck, t: "Structured driver onboarding", d: "Document checks and screening before any driver is approved — approval is always done manually by our team." },
+  { icon: ShieldCheck, t: "Clear service standards", d: "Courteous conduct, punctuality and responsible driving are expected on every booking." },
+  { icon: Headset, t: "Real customer support", d: "Talk to our team by phone or WhatsApp for booking help and service queries." },
+];
+const CORP = ["Executive and staff drivers", "Hotel and guest transport", "Monthly and permanent arrangements", "Consolidated monthly invoicing"];
 const VERIFY = [
   { icon: ShieldCheck, t: "Third-Party Background Verification", d: "Driver background checks conducted through a professional third-party verification agency as part of our onboarding process." },
   { icon: BadgeCheck, t: "Police Verification", d: "Police verification of driver identity and antecedents as part of our driver screening process." },
