@@ -24,7 +24,9 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
+import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
@@ -122,9 +124,19 @@ const ServiceAreasRoute = ServiceAreasRouteImport.update({
   path: '/service-areas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackRoute = TrackRouteImport.update({
@@ -262,7 +274,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
+  '/stories': typeof StoriesRoute
   '/terms': typeof TermsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
   '/staff': typeof AuthenticatedStaffRouteWithChildren
@@ -301,7 +315,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
+  '/stories': typeof StoriesRoute
   '/terms': typeof TermsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/track': typeof TrackRoute
   '/account': typeof AuthenticatedAccountRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -341,7 +357,9 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/service-areas': typeof ServiceAreasRoute
+  '/stories': typeof StoriesRoute
   '/terms': typeof TermsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/track': typeof TrackRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
@@ -382,7 +400,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/safety'
     | '/service-areas'
+    | '/stories'
     | '/terms'
+    | '/testimonials'
     | '/track'
     | '/account'
     | '/staff'
@@ -421,7 +441,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/safety'
     | '/service-areas'
+    | '/stories'
     | '/terms'
+    | '/testimonials'
     | '/track'
     | '/account'
     | '/blog/$slug'
@@ -460,7 +482,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/safety'
     | '/service-areas'
+    | '/stories'
     | '/terms'
+    | '/testimonials'
     | '/track'
     | '/_authenticated/account'
     | '/_authenticated/staff'
@@ -501,7 +525,9 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SafetyRoute: typeof SafetyRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
+  StoriesRoute: typeof StoriesRoute
   TermsRoute: typeof TermsRoute
+  TestimonialsRoute: typeof TestimonialsRoute
   TrackRoute: typeof TrackRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CustomerLoginRoute: typeof CustomerLoginRoute
@@ -620,11 +646,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiceAreasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -844,7 +884,9 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SafetyRoute: SafetyRoute,
   ServiceAreasRoute: ServiceAreasRoute,
+  StoriesRoute: StoriesRoute,
   TermsRoute: TermsRoute,
+  TestimonialsRoute: TestimonialsRoute,
   TrackRoute: TrackRoute,
   BlogSlugRoute: BlogSlugRoute,
   CustomerLoginRoute: CustomerLoginRoute,
