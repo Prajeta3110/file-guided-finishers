@@ -14,10 +14,15 @@ export function seo(title: string, description: string, image?: string) {
 }
 
 export const FAQS = [
-  { q: "Do you provide the car?", a: "No. Prajeta provides professional drivers for your own vehicle — car, SUV or luxury car." },
-  { q: "How are drivers verified?", a: "Each driver submits licence and ID details, which our team checks against originals. Police verification status is recorded. A driver is only approved after manual review — never automatically." },
-  { q: "How is the fare calculated?", a: "Fares depend on the city, service and duration. Our team confirms the tariff before your booking is accepted, including any night, waiting or outstation charges." },
-  { q: "Which cities do you serve?", a: "We accept requests from across India and confirm availability in your area before assigning a driver." },
-  { q: "Can I hire a monthly or permanent driver?", a: "Yes. Use the quote request on the Monthly, Permanent or Corporate pages and our team will get in touch." },
-  { q: "How do I cancel?", a: "Contact support with your booking reference. Cancellation charges, if any, follow our Cancellation & Refund Policy." },
+  { q: "What is Prajeta?", a: "Prajeta is a professional driver-service platform that helps individuals, families and businesses arrange drivers for their own vehicles." },
+  { q: "Do you provide the car?", a: "No. Prajeta arranges a professional driver for your own vehicle. You travel in the car you know and prefer." },
+  { q: "Are Prajeta drivers verified?", a: "Prajeta's driver onboarding framework includes third-party background checks, police verification and verification of essential identity and driving licence documents. Verification status is subject to completion of the applicable checks." },
+  { q: "What documents are verified?", a: "The driver onboarding process includes PAN Card, Aadhaar and driving licence verification through applicable verification methods." },
+  { q: "Does Prajeta conduct police verification?", a: "Police verification forms part of our driver screening process. The verification status is subject to completion and validation of the applicable process." },
+  { q: "Does Prajeta use a third-party agency for background checks?", a: "Yes. Driver background checks are conducted through a professional third-party verification agency as part of the onboarding framework." },
+  { q: "What types of driver services are available?", a: "Depending on availability, customers can enquire about on-demand, hourly, half-day, full-day, night, outstation, monthly, permanent placement, corporate and event driver services." },
+  { q: "Can I book a driver for a few hours?", a: "Yes. Hourly booking options are intended for customers who need a driver for a limited duration." },
+  { q: "Can I arrange a monthly driver?", a: "Yes. You can submit your monthly driver requirement for coordination." },
+  { q: "How do I confirm my booking?", a: "Select your service, enter the required details, review the fare and booking terms, and complete the required advance payment. Confirmation is subject to successful payment verification and the applicable allocation process." },
+  { q: "Can I cancel or reschedule a booking?", a: "Yes, subject to the applicable cancellation, refund and rescheduling policy." },
 ];

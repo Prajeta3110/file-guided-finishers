@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Clock, Sun, Moon, Route as RouteIcon, CalendarDays, UserRound, Building2, Sparkles, ArrowRight } from "lucide-react";
+import { Zap, Clock, Sun, Moon, Route as RouteIcon, CalendarDays, UserRound, Building2, Sparkles, ArrowRight } from "lucide-react";
 import { SERVICES } from "@/lib/site";
 
 const ICONS: Record<string, typeof Clock> = {
+  "on-demand-driver": Zap,
   "hourly-driver": Clock,
   "full-day-driver": Sun,
   "night-driver": Moon,
@@ -15,7 +16,7 @@ const ICONS: Record<string, typeof Clock> = {
 
 export function ServiceGrid() {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((s) => {
         const Icon = ICONS[s.slug] ?? Clock;
         return (
