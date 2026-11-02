@@ -16,7 +16,7 @@ import { BookingForm } from "@/components/site/BookingForm";
 import { ServiceFinder } from "@/components/site/ServiceFinder";
 
 export const Route = createFileRoute("/")({
-  head: () => ({...seo("Prajeta — Your Journey, In Trusted Hands", "Your car, your schedule, a driver you can rely on. Book verified professional drivers for your own car — hourly, full-day, night, outstation, monthly and corporate."),meta:[...seo("Prajeta — Your Journey, In Trusted Hands", "Your car, your schedule, a driver you can rely on. Book verified professional drivers for your own car — hourly, full-day, night, outstation, monthly and corporate.").meta,{property:"og:image",content:chauffeur.url},{name:"twitter:image",content:chauffeur.url}]}),
+  head: () => seo("Prajeta — Your Journey, In Trusted Hands", "Your car, your schedule, a driver you can rely on. Book verified professional drivers for your own car — hourly, full-day, night, outstation, monthly and corporate."),
   component: Index,
 });
 
@@ -25,7 +25,7 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        <img src={chauffeur.url} alt="Illustrative professional chauffeur opening a car door" width={1376} height={768} className="absolute inset-0 h-full w-full object-cover object-right" />
+        <img src={chauffeur} alt="Illustrative professional chauffeur opening a car door" width={1920} height={912} className="absolute inset-0 h-full w-full object-cover object-right" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-page relative py-12 md:py-20">
           <div className="inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-medium">
