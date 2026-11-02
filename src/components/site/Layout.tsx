@@ -94,7 +94,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="font-display text-xl font-bold">{SITE.name}</div>
           <p className="mt-3 text-sm opacity-70">{SITE.tagline}.</p>
