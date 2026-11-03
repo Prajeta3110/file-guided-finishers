@@ -8,7 +8,7 @@ import { ServiceGrid } from "@/components/site/ServiceGrid";
 import { SITE, SERVICES, STATES_NOTE, whatsappHref } from "@/lib/site";
 import { FAQS, seo } from "@/lib/seo";
 import hero from "@/assets/hero-driver.jpg";
-import chauffeur from "@/assets/hero-home.jpg";
+import chauffeur from "@/assets/chauffeur-welcoming-passenger.jpg.asset.json";
 import familyImg from "@/assets/lifestyle-family.jpg";
 import proImg from "@/assets/lifestyle-professional.jpg";
 import corporateImg from "@/assets/corporate-driver.jpg";
@@ -25,8 +25,9 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        <img src={chauffeur} alt="Illustrative professional chauffeur opening a car door" width={1920} height={912} className="absolute inset-0 h-full w-full object-cover object-right" />
+        <img src={chauffeur.url} alt="Professional chauffeur in a dark suit and white gloves holding open the rear door of a black luxury sedan for a passenger" width={1672} height={941} className="absolute inset-0 h-full w-full object-cover object-[57%_50%] md:object-right" />
         <div className="absolute inset-0 bg-hero-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/35 to-transparent md:hidden" />
         <div className="container-page relative py-12 md:py-20">
           <div className="inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-medium">
             <ShieldCheck className="h-4 w-4 text-primary" /> PRAJETA · Your Journey, In Trusted Hands.
