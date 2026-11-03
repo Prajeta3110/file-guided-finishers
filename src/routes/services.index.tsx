@@ -51,7 +51,6 @@ export const Route = createFileRoute("/services/")({
             <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-lg bg-ink/85 px-3 py-2 text-xs font-semibold shadow-card ring-1 ring-ink-foreground/10 sm:bottom-5 sm:left-5 sm:text-sm">
               <ShieldCheck className="h-4 w-4 shrink-0 text-primary" /> Your car, our professional driver
             </div>
-            <figcaption className="mt-2 text-xs opacity-50">Image is illustrative.</figcaption>
           </figure>
         </div>
       </section>
