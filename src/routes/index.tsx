@@ -152,7 +152,7 @@ function Index() {
 
       <section className="bg-ink text-ink-foreground">
         <Section className="grid items-center gap-10 md:grid-cols-2">
-          <img src={corporateImg} alt="Uniformed chauffeur beside a sedan at a hotel entrance (illustrative)" width={1280} height={864} loading="lazy" className="w-full rounded-xl object-cover" />
+          <img src={corporateImg} alt="Uniformed chauffeur beside a sedan at a hotel entrance" width={1280} height={864} loading="lazy" className="w-full rounded-xl object-cover" />
           <div>
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">For businesses</div>
             <h2 className="mt-2 text-3xl font-bold md:text-4xl">Dedicated Drivers for Companies, Hotels and Institutions.</h2>
@@ -204,8 +204,8 @@ function Index() {
 }
 
 const LIFE = [
-  { img: familyImg, alt: "Family relaxing in the back seat while a driver drives (illustrative)", t: "Families travel relaxed", d: "Weekend outings, family functions and school runs — everyone sits back while a professional driver handles the road." },
-  { img: proImg, alt: "Professional working on a laptop during a chauffeured commute (illustrative)", t: "Professionals reclaim their time", d: "Turn the daily commute into time for calls, email or simply resting before your next meeting." },
+  { img: familyImg, alt: "Family relaxing in the back seat while a driver drives", t: "Families travel relaxed", d: "Weekend outings, family functions and school runs — everyone sits back while a professional driver handles the road." },
+  { img: proImg, alt: "Professional working on a laptop during a chauffeured commute", t: "Professionals reclaim their time", d: "Turn the daily commute into time for calls, email or simply resting before your next meeting." },
 ];
 const PRO = [
   { icon: UserCheck, t: "Structured driver onboarding", d: "Document checks and screening before any driver is approved — approval is always done manually by our team." },
