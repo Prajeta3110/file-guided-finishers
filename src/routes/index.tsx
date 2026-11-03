@@ -43,7 +43,6 @@ function Index() {
             <Button asChild size="lg"><Link to="/book">Book a Driver <ArrowRight /></Link></Button>
             <Button asChild size="lg" variant="secondary"><Link to="/services">Explore Our Services</Link></Button>
           </div>
-          <p className="mt-6 text-xs opacity-50">Image is illustrative.</p>
         </div>
       </section>
 
@@ -103,7 +102,6 @@ function Index() {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">{["Daily commute","Family outings","Business meetings","Airport runs","Nights out","Long journeys"].map(x=><span key={x} className="rounded-full border bg-card px-4 py-1.5 text-sm">{x}</span>)}</div>
-        <p className="mt-4 text-center text-xs text-muted-foreground">Images are illustrative.</p>
       </Section>
 
       <section className="bg-muted">

@@ -171,7 +171,6 @@ export function PageHero({ eyebrow, title, image, children }: { eyebrow?: string
             <div className="overflow-hidden rounded-2xl shadow-lift ring-1 ring-ink-foreground/10">
               <img src={image.src} alt={image.alt} width={1920} height={912} className="aspect-[16/10] w-full object-cover sm:aspect-[4/3] lg:aspect-[5/4]" />
             </div>
-            <figcaption className="mt-2 text-xs opacity-50">Image is illustrative.</figcaption>
           </figure>
         )}
       </div>
