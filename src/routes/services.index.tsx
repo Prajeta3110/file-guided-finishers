@@ -13,9 +13,10 @@ export const Route = createFileRoute("/services/")({
   component: () => (
     <>
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[110px]" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-charcoal blur-[90px]" />
-        <div className="container-page relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-20">
+        <img src={heroImg.url} alt="Chauffeur in a navy suit holding open the rear door of a car for a passenger" width={1672} height={941} loading="eager" className="absolute inset-0 h-full w-full object-cover object-[62%_50%] md:object-right" />
+        <div className="absolute inset-0 bg-hero-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/45 to-ink/20 md:hidden" />
+        <div className="container-page relative py-14 md:py-24">
           <div className="min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
               <ShieldCheck className="h-4 w-4" /> Our services
@@ -37,21 +38,6 @@ export const Route = createFileRoute("/services/")({
               <Button asChild size="lg" variant="secondary"><Link to="/corporate">Request a business quote</Link></Button>
             </div>
           </div>
-          <figure className="relative min-w-0">
-            <div className="overflow-hidden rounded-2xl shadow-lift ring-1 ring-ink-foreground/10">
-              <img
-                src={heroImg.url}
-                alt="Chauffeur in a navy suit holding open the rear door of a car for a passenger"
-                width={1672}
-                height={941}
-                loading="eager"
-                className="aspect-[16/11] w-full object-cover object-[62%_50%] sm:aspect-[4/3] lg:aspect-[5/4]"
-              />
-            </div>
-            <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-lg bg-ink/85 px-3 py-2 text-xs font-semibold shadow-card ring-1 ring-ink-foreground/10 sm:bottom-5 sm:left-5 sm:text-sm">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-primary" /> Your car, our professional driver
-            </div>
-          </figure>
         </div>
       </section>
       <Section>

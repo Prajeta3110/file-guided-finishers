@@ -159,20 +159,19 @@ export function WhatsAppFab() {
 export function PageHero({ eyebrow, title, image, children }: { eyebrow?: string; title: string; image?: { src: string; alt: string }; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-ink text-ink-foreground">
-      {image && <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[110px]" />}
-      <div className={`container-page py-16 md:py-20 ${image ? "relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14" : ""}`}>
+      {image && (
+        <>
+          <img src={image.src} alt={image.alt} width={1920} height={912} className="absolute inset-0 h-full w-full object-cover object-[60%_50%] md:object-right" />
+          <div className="absolute inset-0 bg-hero-overlay" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/45 to-ink/20 md:hidden" />
+        </>
+      )}
+      <div className={`container-page relative ${image ? "py-14 md:py-24" : "py-16 md:py-20"}`}>
         <div className="min-w-0">
           {eyebrow && <div className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</div>}
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">{title}</h1>
-          {children && <div className="mt-4 max-w-2xl text-lg opacity-75">{children}</div>}
+          <h1 className="mt-3 max-w-2xl text-4xl font-bold md:text-5xl">{title}</h1>
+          {children && <div className="mt-4 max-w-xl text-lg opacity-80">{children}</div>}
         </div>
-        {image && (
-          <figure className="relative min-w-0">
-            <div className="overflow-hidden rounded-2xl shadow-lift ring-1 ring-ink-foreground/10">
-              <img src={image.src} alt={image.alt} width={1920} height={912} className="aspect-[16/10] w-full object-cover sm:aspect-[4/3] lg:aspect-[5/4]" />
-            </div>
-          </figure>
-        )}
       </div>
     </section>
   );
