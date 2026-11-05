@@ -13,7 +13,7 @@ export const Route = createFileRoute("/become-a-driver")({
 function Page() {
   return (
     <>
-      <PageHero eyebrow="Become a driver partner" title="Your Driving Skills. Your Opportunity." image={{ src: heroBecomeDriver, alt: "A confident professional driver in uniform standing beside a premium vehicle" }}>Join the Prajeta driver network and explore opportunities to work with customers who value professional driving services.</PageHero>
+      <PageHero eyebrow="Become a driver partner" title="Your Driving Skills. Your Opportunity." image={{ src: heroBecomeDriver, alt: "A confident professional driver in uniform standing beside a premium vehicle", position: "60% 0%" }}>Join the Prajeta driver network and explore opportunities to work with customers who value professional driving services.</PageHero>
       <Section>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[

@@ -156,12 +156,12 @@ export function WhatsAppFab() {
   );
 }
 
-export function PageHero({ eyebrow, title, image, children }: { eyebrow?: string; title: string; image?: { src: string; alt: string }; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, image, children }: { eyebrow?: string; title: string; image?: { src: string; alt: string; position?: string }; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-ink text-ink-foreground">
       {image && (
         <>
-          <img src={image.src} alt={image.alt} width={1920} height={912} className="absolute inset-0 h-full w-full object-cover object-[60%_30%] md:object-[right_30%]" />
+          <img src={image.src} alt={image.alt} width={1920} height={912} className="absolute inset-0 h-full w-full object-cover object-[60%_30%] md:object-[right_30%]" style={image.position ? { objectPosition: image.position } : undefined} />
           <div className="absolute inset-0 bg-hero-overlay" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/45 to-ink/20 md:hidden" />
         </>
