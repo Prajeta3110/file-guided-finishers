@@ -77,7 +77,7 @@ function BookingCard({ b, drivers, canManage }: { b: Row; drivers: Data["drivers
         {b.destination && <p>Destination: {b.destination}</p>}
         <p>Car: {b.transmission}{b.vehicle_type ? ` · ${b.vehicle_type}` : ""}</p>
         <p>Estimated fare: {b.estimated_fare != null ? `₹${Number(b.estimated_fare).toLocaleString("en-IN")}` : "To be quoted"}</p>
-        <p className="text-xs text-muted-foreground">{b.advance_required ? "Verified 40% advance required before driver assignment or confirmation." : "Existing booking — advance enforcement exemption."}</p>
+        <p className="text-xs text-muted-foreground">{b.advance_required ? "Verified 20% booking amount required before driver assignment or confirmation." : "Existing booking — advance enforcement exemption."}</p>
         {b.notes && <p className="text-muted-foreground">Notes: {b.notes}</p>}
         <p className="pt-2">Driver: <strong>{b.driver ? `${b.driver.full_name} · ${b.driver.phone}` : "Not assigned"}</strong></p>
         {canManage && (

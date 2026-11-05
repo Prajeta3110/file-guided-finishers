@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildFinanceReport, parseRupees, requiredAdvance, simulatePricing } from "./finance";
 import { can } from "./permissions";
 describe("web ERP financial rules", () => {
-  it("requires 40 percent advance", () => { expect(requiredAdvance(100000)).toBe(40000); });
-  it("rounds mandatory advance upwards to paise", () => { expect(requiredAdvance(101)).toBe(41); });
+  it("requires 20 percent booking amount", () => { expect(requiredAdvance(100000)).toBe(20000); });
+  it("rounds mandatory advance upwards to paise", () => { expect(requiredAdvance(101)).toBe(21); });
   it("does not create a payable advance without a confirmed amount", () => { expect(() => requiredAdvance(0)).toThrow(); });
   it("parses rupees without floating point rounding", () => { expect(parseRupees("100.01")).toBe(10001); expect(() => parseRupees("100.001")).toThrow(); });
   it("counts only verified collections and refunds, never pending payments", () => {
