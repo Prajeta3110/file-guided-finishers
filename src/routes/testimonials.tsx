@@ -13,7 +13,7 @@ export const Route = createFileRoute("/testimonials")({
 function Testimonials() {
   return (
     <>
-      <PageHero eyebrow="Customer reviews" title="Trusted Journeys. Real Experiences." image={{ src: heroReviews, alt: "A professional chauffeur chatting warmly with a customer beside their car" }}>Every customer's experience matters. Discover feedback and experiences shared by people who have chosen Prajeta.</PageHero>
+      <PageHero eyebrow="Customer reviews" title="Trusted Journeys. Real Experiences." image={{ src: heroReviews, alt: "A professional chauffeur chatting warmly with a customer beside their car", position: "60% 0%" }}>Every customer's experience matters. Discover feedback and experiences shared by people who have chosen Prajeta.</PageHero>
       <Section>
         <div className="rounded-2xl border border-dashed bg-muted/50 p-10 text-center">
           <MessageSquareQuote className="mx-auto h-10 w-10 text-primary" />
