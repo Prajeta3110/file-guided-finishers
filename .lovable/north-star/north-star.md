@@ -6,4 +6,4 @@ Customers get where they need to go, safely driven by a trusted, verified driver
 
 ## Metric
 
-Bookings confirmed with a verified 40% advance paid each week
+Bookings confirmed with a verified 20% booking amount paid each week
