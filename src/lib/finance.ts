@@ -6,7 +6,7 @@ export const billSchema = z.object({ booking_id: z.string().uuid(), lines: z.arr
 export const expenseSchema = z.object({ expense_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), category: z.string().trim().min(2).max(80), classification: z.enum(["fixed", "variable", "unclassified"]), amount_paise: z.number().int().positive().max(10_000_000_000), city: z.string().trim().max(80), service_slug: z.string().max(60), description: z.string().trim().min(3).max(500), evidence_reference: z.string().trim().min(2).max(200), payment_state: z.enum(["UNPAID", "PAID"]) });
 export const requiredAdvance = (totalPaise: number) => {
   if (!Number.isSafeInteger(totalPaise) || totalPaise <= 0) throw new Error("A confirmed positive fare is required");
-  return Math.ceil(totalPaise * 2 / 5);
+  return Math.ceil(totalPaise / 5);
 };
 export function parseRupees(value: string) {
   if (!/^\d+(\.\d{1,2})?$/.test(value.trim())) throw new Error("Enter an amount with up to two decimal places");
