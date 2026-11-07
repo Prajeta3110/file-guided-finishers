@@ -141,7 +141,7 @@ export const updateBooking = createServerFn({ method: "POST" })
     // Postgres UUID parameters accept null; generated RPC types omit that nullability.
     const args = { p_id: b.id, p_expected_status: b.status, p_expected_driver: b.driver_id, p_status: status, p_driver: driverId, p_actor: context.userId, p_note: data.note ?? (driverId !== b.driver_id ? "Driver changed" : "Status updated") };
     const { error } = await db.rpc("update_booking_atomic", args as unknown as Database["public"]["Functions"]["update_booking_atomic"]["Args"]);
-    if (error) return { ok: false as const, error: error.message.includes("advance") ? "The mandatory 40% advance must be verified before assignment or confirmation." : "Booking could not be updated. Refresh and try again." };
+    if (error) return { ok: false as const, error: error.message.includes("advance") ? "The mandatory 20% booking amount must be verified before assignment or confirmation." : "Booking could not be updated. Refresh and try again." };
     return { ok: true as const };
   });
 
